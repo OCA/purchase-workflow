@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from odoo import api, fields, models
+from odoo.tools import float_is_zero
 
 
 class PurchaseOrder(models.Model):
@@ -29,7 +30,7 @@ class PurchaseOrder(models.Model):
                 continue
             if any(line.invoice_status == "to invoice" for line in order.order_line):
                 order.invoice_status = "to invoice"
-            elif all(
+            elif order.invoice_status == "invoiced" or all(
                 line.invoice_status == "invoiced"
                 for line in order.order_line.filtered(
                     lambda line: not line.display_type
@@ -40,15 +41,31 @@ class PurchaseOrder(models.Model):
                 order.invoice_status = "no"
         return True
 
-    @api.depends("order_line.invoice_status", "order_line.force_invoiced")
+    @api.depends(
+        "order_line.force_invoiced",
+        "order_line.qty_invoiced",
+        "order_line.product_qty",
+        "order_line.qty_received",
+        "state",
+    )
     def _compute_force_invoiced(self):
+        precision = self.env["decimal.precision"].precision_get(
+            "Product Unit of Measure"
+        )
         for po in self:
-            po.order_line._compute_invoice_status()
+            if po.state not in ("purchase", "done"):
+                po.force_invoiced = False
+                continue
             non_display_lines = po.order_line.filtered(
                 lambda line: not line.display_type
             )
             all_invoiced = all(
-                line.invoice_status == "invoiced" for line in non_display_lines
+                line.force_invoiced
+                or (
+                    line.qty_invoiced >= line.product_qty
+                    and float_is_zero(line.qty_to_invoice, precision_digits=precision)
+                )
+                for line in non_display_lines
             )
             any_forced = any(line.force_invoiced for line in non_display_lines)
             po.force_invoiced = all_invoiced and any_forced
