@@ -59,6 +59,7 @@ class PurchaseOrder(models.Model):
 
     @api.depends("order_line.product_uom_qty", "order_line.product_id")
     def _compute_total_physical_properties(self):
+<<<<<<< HEAD
         default_weight_uom = (
             self.env["ir.config_parameter"]
             .sudo()
@@ -70,14 +71,17 @@ class PurchaseOrder(models.Model):
             .get_param("product_default_volume_uom_id")
         )
 
+=======
+        product_tmpl = self.env["product.template"]
+        weight_uom = product_tmpl._get_weight_uom_id_from_ir_config_parameter()
+        volume_uom = product_tmpl._get_volume_uom_id_from_ir_config_parameter()
+>>>>>>> 4b5541303 ([IMP] `purchase_order_weight_volume`: resolve total UoM via standard helper)
         for po in self:
             po.total_weight = 0
             po.total_volume = 0
-            if default_weight_uom:
-                po.total_weight_uom_id = int(default_weight_uom)
-            if default_volume_uom:
-                po.total_volume_uom_id = int(default_volume_uom)
-            if po.company_id.display_order_weight_in_po and po.total_weight_uom_id:
+            po.total_weight_uom_id = weight_uom
+            po.total_volume_uom_id = volume_uom
+            if po.company_id.display_order_weight_in_po:
                 po.total_weight = sum(po.mapped("order_line.line_weight"))
-            if po.company_id.display_order_volume_in_po and po.total_volume_uom_id:
+            if po.company_id.display_order_volume_in_po:
                 po.total_volume = sum(po.mapped("order_line.line_volume"))
