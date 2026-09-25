@@ -146,3 +146,9 @@ class PurchaseOrder(models.Model):
             and self.order_type.company_id not in [self.company_id, False]
         ):
             self.order_type = self._get_order_type(self.partner_id, self.company_id)
+
+    def _prepare_invoice(self):
+        res = super()._prepare_invoice()
+        if self.order_type.journal_id:
+            res["journal_id"] = self.order_type.journal_id.id
+        return res

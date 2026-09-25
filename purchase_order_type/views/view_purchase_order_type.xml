@@ -8,6 +8,7 @@
                 <field name="active" column_invisible="1" />
                 <field name="name" />
                 <field name="sequence_id" />
+                <field name="journal_id" />
                 <field name="payment_term_id" />
                 <field name="incoterm_id" />
                 <field name="description" />
@@ -45,6 +46,7 @@
                             <field name="is_default" />
                         </group>
                         <group>
+                            <field name="journal_id" />
                             <field name="payment_term_id" />
                             <field name="incoterm_id" />
                         </group>
@@ -62,6 +64,7 @@
             <search string="Purchase Order Types">
                 <field name="name" />
                 <field name="sequence_id" />
+                <field name="journal_id" />
                 <field name="payment_term_id" />
                 <field name="incoterm_id" />
                 <group expand="0" string="Group By">
@@ -70,6 +73,12 @@
                         name="entry_sequence"
                         domain="[]"
                         context="{'group_by':'sequence_id'}"
+                    />
+                    <filter
+                        string="Billing Journal"
+                        name="billing_journal"
+                        domain="[]"
+                        context="{'group_by':'journal_id'}"
                     />
                     <filter
                         string="Payment Term"
