@@ -4,6 +4,8 @@ from odoo.addons.base.tests.common import BaseCommon
 
 
 class TestPurchaseTag(BaseCommon):
+    _test_user_groups = ("purchase.group_purchase_manager",)
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -23,6 +25,9 @@ class TestPurchaseTag(BaseCommon):
         )
         self.assertEqual(self.tag_child.display_name, "Parent / Child")
         self.assertEqual(self.tag_parent.display_name, "Parent")
+        # Record without name.
+        empty_tag = self.env["purchase.tag"].new({"parent_id": self.tag_parent.id})
+        self.assertEqual(empty_tag.display_name, "Parent")
 
     def test_name_search(self):
         # Perform a search using part of the display_name.
@@ -35,5 +40,10 @@ class TestPurchaseTag(BaseCommon):
 
     def test_recursion_error(self):
         # Trigger recursion to raise a UserError from Odoo's core.
-        with self.assertRaisesRegex(UserError, "Recursion Detected."):
+        with self.assertRaisesRegex(
+            UserError,
+            "You are creating a loop in your 'Purchase Tag' records. "
+            "A record cannot be a child of itself or one of its own sub-items. "
+            "Please select a different parent.",
+        ):
             self.tag_parent.write({"parent_id": self.tag_grandchild.id})
