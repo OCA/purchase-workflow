@@ -2,6 +2,8 @@
 # Copyright 2022 Tecnativa - Pilar Vargas
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+from unittest.mock import patch
+
 from odoo.tests import Form, TransactionCase
 
 
@@ -46,3 +48,40 @@ class TestPurchaseOrderLineInput(TransactionCase):
             order_form.general_discount = 10
             with order_form.order_line.edit(0) as line_form:
                 self.assertEqual(line_form.discount, 10)
+
+    def test_04_get_purchase_discount_fields(self):
+        Company = self.env["res.company"]
+        fields = Company._get_purchase_discount_fields()
+        self.assertIn(("discount", "Discount"), fields)
+
+        po_line_model = type(self.env["purchase.order.line"])
+        patched_fields = {
+            **po_line_model._fields,
+            "discount2": True,
+            "discount3": True,
+        }
+        with patch.object(po_line_model, "_fields", patched_fields):
+            fields_with_triple = Company._get_purchase_discount_fields()
+            self.assertIn(("discount", "Discount"), fields_with_triple)
+            self.assertIn(("discount2", "Discount 2"), fields_with_triple)
+            self.assertIn(("discount3", "Discount 3"), fields_with_triple)
+
+    def test_05_get_view_without_form_or_order_line(self):
+        PurchaseOrder = self.env["purchase.order"]
+        # Non-form views should be returned without modifying order_line context.
+        arch, _view = PurchaseOrder._get_view(view_type="list")
+        self.assertEqual(arch.tag, "list")
+
+        # Form views without an order_line field should be returned unchanged.
+        form_without_lines = self.View.create(
+            {
+                "name": "purchase.order.form.no.lines",
+                "model": "purchase.order",
+                "type": "form",
+                "arch": "<form><field name='partner_id'/></form>",
+            }
+        )
+        arch, _view = PurchaseOrder._get_view(
+            view_id=form_without_lines.id, view_type="form"
+        )
+        self.assertFalse(arch.xpath("//field[@name='order_line']"))
