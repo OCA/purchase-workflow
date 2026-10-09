@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <template
         id="report_purchasequotation_document"
@@ -13,7 +13,7 @@
                             <td>
                                 <strong>Total Weight</strong>
                             </td>
-                            <td class="text-right">
+                            <td class="text-end">
                                 <span t-field="o.total_weight" />
                                 <span t-field="o.total_weight_uom_id" />
                             </td>
@@ -22,7 +22,7 @@
                             <td>
                                 <strong>Total Volume</strong>
                             </td>
-                            <td class="text-right">
+                            <td class="text-end">
                                 <span t-field="o.total_volume" />
                                 <span t-field="o.total_volume_uom_id" />
                             </td>
@@ -35,26 +35,26 @@
         <xpath expr="//th[@name='th_quantity']" position="before">
             <th
                 t-if="o.display_total_weight_in_report"
+                class="text-end"
                 name="th_weight"
-                class="text-right"
             >
                 <strong>Weight</strong>
             </th>
             <th
                 t-if="o.display_total_volume_in_report"
+                class="text-end"
                 name="th_volume"
-                class="text-right"
             >
                 <strong>Volume</strong>
             </th>
         </xpath>
 
         <xpath expr="//span[@t-field='order_line.product_qty']/.." position="before">
-            <td t-if="o.display_total_weight_in_report" class="text-right">
+            <td t-if="o.display_total_weight_in_report" class="text-end">
                 <span t-field="order_line.line_weight" />
                 <span t-field="order_line.order_id.total_weight_uom_id" />
             </td>
-            <td t-if="o.display_total_volume_in_report" class="text-right">
+            <td t-if="o.display_total_volume_in_report" class="text-end">
                 <span t-field="order_line.line_volume" />
                 <span t-field="order_line.order_id.total_volume_uom_id" />
             </td>
@@ -74,7 +74,7 @@
                             <td>
                                 <strong>Total Weight</strong>
                             </td>
-                            <td class="text-right">
+                            <td class="text-end">
                                 <span t-field="o.total_weight" />
                                 <span t-field="o.total_weight_uom_id" />
                             </td>
@@ -83,7 +83,7 @@
                             <td>
                                 <strong>Total Volume</strong>
                             </td>
-                            <td class="text-right">
+                            <td class="text-end">
                                 <span t-field="o.total_volume" />
                                 <span t-field="o.total_volume_uom_id" />
                             </td>
@@ -96,29 +96,35 @@
         <xpath expr="//th[@name='th_quantity']" position="before">
             <th
                 t-if="o.display_total_weight_in_report"
+                class="text-end"
                 name="th_weight"
-                class="text-right"
             >
                 <strong>Weight</strong>
             </th>
             <th
                 t-if="o.display_total_volume_in_report"
+                class="text-end"
                 name="th_volume"
-                class="text-right"
             >
                 <strong>Volume</strong>
             </th>
         </xpath>
 
         <xpath expr="//span[@t-field='line.product_qty']/.." position="before">
-            <td t-if="o.display_total_weight_in_report" class="text-right">
+            <td t-if="o.display_total_weight_in_report" class="text-end">
                 <span t-field="line.line_weight" />
                 <span t-field="line.order_id.total_weight_uom_id" />
             </td>
-            <td t-if="o.display_total_volume_in_report" class="text-right">
+            <td t-if="o.display_total_volume_in_report" class="text-end">
                 <span t-field="line.line_volume" />
                 <span t-field="line.order_id.total_volume_uom_id" />
             </td>
+        </xpath>
+        <xpath expr="//td[@id='section']" position="attributes">
+            <attribute name="colspan" />
+            <attribute
+                name="t-att-colspan"
+            >5 + int(o.display_total_weight_in_report) + int(o.display_total_volume_in_report)</attribute>
         </xpath>
     </template>
 </odoo>
