@@ -65,9 +65,28 @@ class TestPurchaseOrder(TransactionCase):
                 ("company_id", "in", [order.company_id.id, False]),
             ]
         )
+        sequence_id.implementation = "no_gap"
         next_name = sequence_id.get_next_char(sequence_id.number_next_actual)
+        order_err = self.purchase_order_model.create(
+            {
+                "partner_id": self.partner.id,
+                "order_line": [
+                    (
+                        0,
+                        0,
+                        {
+                            "name": "No product",
+                            "product_qty": 1,
+                            "price_unit": 0.0,
+                            "uom_id": self.env.ref("uom.product_uom_unit").id,
+                        },
+                    )
+                ],
+            }
+        )
         try:
-            order.button_confirm()
+            with self.cr.savepoint():
+                order_err.button_confirm()
         except UserError:  # pylint: disable=except-pass
             pass
         order.update({"state": "draft"})
@@ -87,3 +106,37 @@ class TestPurchaseOrder(TransactionCase):
             [("res_model", "=", "purchase.order"), ("res_id", "=", order.id)]
         )
         self.assertEqual(attachment.res_id, order.id)
+
+    def test_no_auto_attachment_rfq(self):
+        self.env.company.auto_attachment_rfq = False
+        order = self.purchase_order_model.create(
+            {
+                "partner_id": self.partner.id,
+                "state": "draft",
+            }
+        )
+        order.button_confirm()
+        attachment = self.env["ir.attachment"].search(
+            [("res_model", "=", "purchase.order"), ("res_id", "=", order.id)]
+        )
+        self.assertFalse(attachment)
+
+    def test_button_draft_restores_rfq_number(self):
+        order = self.purchase_order_model.create({"partner_id": self.partner.id})
+        rfq_name = order.name
+        order.button_confirm()
+        self.assertNotEqual(order.name, rfq_name)
+
+        # Resetting a confirmed order to draft restores its RFQ number as name.
+        order.button_cancel()
+        order.button_draft()
+        self.assertEqual(order.name, rfq_name)
+
+        # Unconfirmed order keeps its name when rfq_number is 'New'.
+        unconfirmed_order = self.purchase_order_model.create(
+            {"partner_id": self.partner.id}
+        )
+        unconfirmed_name = unconfirmed_order.name
+        unconfirmed_order.button_cancel()
+        unconfirmed_order.button_draft()
+        self.assertEqual(unconfirmed_order.name, unconfirmed_name)
