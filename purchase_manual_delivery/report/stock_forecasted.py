@@ -10,13 +10,18 @@ class StockForecastedProductProduct(models.AbstractModel):
             product_template_ids, product_ids, wh_location_ids
         )
         domain = [
-            ("state", "in", ["purchase", "done"]),
+            ("state", "=", "purchase"),
             ("pending_to_receive", "=", True),
         ]
         domain += self._product_purchase_domain(product_template_ids, product_ids)
         warehouse_id = self.env.context.get("warehouse_id", False)
         if warehouse_id:
             domain += [("order_id.picking_type_id.warehouse_id", "=", warehouse_id)]
+            company = self.env["stock.warehouse"].browse(warehouse_id).company_id
+        else:
+            company = self.env.company
+        # Restrict to one company, as sudo() bypasses the multi-company rules
+        domain += [("company_id", "=", company.id)]
         po_lines = (
             self.env["purchase.order.line"].sudo().search(domain).grouped("product_id")
         )
