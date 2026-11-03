@@ -44,6 +44,9 @@ In this new *Approved* state:
 * However, you can go back to draft and pass through the workflow again.
 * The incoming shipments are not created. You can create them by clicking the
   *Convert to Purchase Order* button, also moving to state *Purchase Order*.
+* Its quantities are counted as incoming like RFQs in reordering rules, the
+  Replenishment report and the Forecasted report, so no duplicate RFQs are
+  created for them.
 
 The new state diagram is depicted below:
 
@@ -141,6 +144,7 @@ Contributors
 * Laurent Mignon <laurent.mignon@acsone.eu>
 * Moaad Bourhim <moaad.bourhim@gmail.com>
 * Rolando Duarte <rolando@vauxoo.com>
+* Maciej Wichowski <maciej@versada.eu>
 
 Maintainers
 ~~~~~~~~~~~
