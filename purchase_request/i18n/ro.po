@@ -1429,20 +1429,3 @@ msgstr ""
 #: code:addons/purchase_request/wizard/purchase_request_line_make_purchase_order.py:0
 msgid "You have to select lines from the same company."
 msgstr ""
-
-#, fuzzy
-#~ msgid "Group By"
-#~ msgstr "Grupează după..."
-
-#~ msgid "Group By..."
-#~ msgstr "Grupează după..."
-
-#~ msgid "Last Modified on"
-#~ msgstr "Ultima actualizare în"
-
-#~ msgid "Analytic Account"
-#~ msgstr "Cont analitic"
-
-#, fuzzy
-#~ msgid "Product Template"
-#~ msgstr "Produs"

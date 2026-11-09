@@ -1431,28 +1431,3 @@ msgstr ""
 #: code:addons/purchase_request/wizard/purchase_request_line_make_purchase_order.py:0
 msgid "You have to select lines from the same company."
 msgstr ""
-
-#, fuzzy
-#~ msgid "Group By"
-#~ msgstr "Agrupar por..."
-
-#~ msgid "Group By..."
-#~ msgstr "Agrupar por..."
-
-#~ msgid "Last Modified on"
-#~ msgstr "Modificado por última vez o"
-
-#~ msgid "Analytic Account"
-#~ msgstr "Conta analítica"
-
-#, fuzzy
-#~ msgid "Number of unread messages"
-#~ msgstr "Mensaxes sen ler"
-
-#, fuzzy
-#~ msgid "Product Template"
-#~ msgstr "Produto"
-
-#, fuzzy
-#~ msgid "Unread Messages Counter"
-#~ msgstr "Mensaxes sen ler"
