@@ -1,13 +1,17 @@
 # Copyright 2015-2017 Tecnativa - Pedro M. Baeza
 # Copyright 2021 Tecnativa - Víctor Martínez
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl)
-
 from odoo import Command, fields
 
 from odoo.addons.base.tests.common import BaseCommon
 
 
 class TestProcurementPurchaseNoGrouping(BaseCommon):
+    _test_user_groups = (
+        "base.group_system",
+        "purchase.group_purchase_user",
+    )
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -149,6 +153,20 @@ class TestProcurementPurchaseNoGrouping(BaseCommon):
             3,
             "Procured purchase orders lines are the same",
         )
+        move = self.env["stock.move"].create(
+            {
+                "product_id": self.product_1.id,
+                "uom_id": self.product_1.uom_id.id,
+                "location_id": self.location.id,
+                "location_dest_id": self.location.id,
+            }
+        )
+        domain = self.stock_rule._make_po_get_domain(
+            self.env.company,
+            {**self.values, "grouping": "order", "move_dest_ids": move},
+            self.partner,
+        )
+        self.assertIn(("id", "=", -move.id), domain)
 
     def test_procurement_system_no_grouping_order_purchase(self):
         self.category.procured_purchase_grouping = None
@@ -172,6 +190,32 @@ class TestProcurementPurchaseNoGrouping(BaseCommon):
         orders = self._search_purchases()
         self.assertEqual(len(orders), 1)
         self.assertEqual(len(orders.mapped("order_line")), 2)
+        domain_no_supplier = self.stock_rule._make_po_get_domain(
+            self.env.company,
+            {**self.values, "grouping": "product_category"},
+            self.partner,
+        )
+        self.assertFalse(
+            any(
+                term[0] == "order_line.product_id.categ_id"
+                for term in domain_no_supplier
+            )
+        )
+        domain_no_suppinfo = self.stock_rule._make_po_get_domain(
+            self.env.company,
+            {
+                **self.values,
+                "grouping": "product_category",
+                "supplier": {"delay": 0},
+            },
+            self.partner,
+        )
+        self.assertFalse(
+            any(
+                term[0] == "order_line.product_id.categ_id"
+                for term in domain_no_suppinfo
+            )
+        )
 
     def test_procurement_system_products_same_category(self):
         self.category.procured_purchase_grouping = None
