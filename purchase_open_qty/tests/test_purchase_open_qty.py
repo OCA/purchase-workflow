@@ -2,9 +2,11 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from odoo.fields import Datetime
+from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
 
+@tagged("post_install", "-at_install")
 class TestPurchaseOpenQty(TransactionCase):
     @classmethod
     def setUpClass(cls):
@@ -43,7 +45,7 @@ class TestPurchaseOpenQty(TransactionCase):
             "name": "PO01",
             "order_id": cls.purchase_order_1.id,
             "product_id": cls.product.id,
-            "product_uom": uom_id,
+            "product_uom_id": uom_id,
             "price_unit": 1.0,
             "product_qty": 5.0,
             "analytic_distribution": {cls.analytic_account_1.id: 100},
@@ -65,7 +67,7 @@ class TestPurchaseOpenQty(TransactionCase):
             "name": "PO02",
             "order_id": cls.purchase_order_2.id,
             "product_id": cls.product2.id,
-            "product_uom": uom_id,
+            "product_uom_id": uom_id,
             "price_unit": 1.0,
             "product_qty": 5.0,
             "analytic_distribution": {cls.analytic_account_1.id: 100},
@@ -88,7 +90,7 @@ class TestPurchaseOpenQty(TransactionCase):
             "name": "PO03",
             "order_id": cls.purchase_order_3.id,
             "product_id": cls.product3.id,
-            "product_uom": uom_id,
+            "product_uom_id": uom_id,
             "price_unit": 10.0,
             "product_qty": 5.0,
         }
@@ -144,10 +146,6 @@ class TestPurchaseOpenQty(TransactionCase):
             picking.move_ids.write({"quantity": 5.0})
             picking.button_validate()
 
-        # The value is computed when you run it as at user but not in the test
-        self.purchase_order_2._compute_qty_to_invoice()
-        self.purchase_order_2._compute_qty_to_receive()
-
         self.assertEqual(
             self.purchase_order_line_2.qty_to_invoice,
             5.0,
@@ -191,6 +189,63 @@ class TestPurchaseOpenQty(TransactionCase):
         self.assertFalse(
             self.purchase_order_2.id not in found.ids,
             f"Expected PO {self.purchase_order_2.id} not to be in POs {found.ids}",
+        )
+
+    def test_search_pending_qty_negative(self):
+        """Searching for pending = False excludes orders with pending qties"""
+        pos = self.purchase_order_1 | self.purchase_order_2
+        model = self.purchase_order_model
+        # PO1: pending to bill and to receive. PO2: only pending to receive.
+        self.assertEqual(
+            model.search(
+                [("id", "in", pos.ids), ("pending_qty_to_invoice", "=", True)]
+            ),
+            self.purchase_order_1,
+        )
+        self.assertEqual(
+            model.search(
+                [("id", "in", pos.ids), ("pending_qty_to_invoice", "=", False)]
+            ),
+            self.purchase_order_2,
+        )
+        self.assertEqual(
+            model.search(
+                [("id", "in", pos.ids), ("pending_qty_to_receive", "=", True)]
+            ),
+            pos,
+        )
+        self.assertFalse(
+            model.search(
+                [("id", "in", pos.ids), ("pending_qty_to_receive", "=", False)]
+            )
+        )
+
+    def test_pending_qty_to_invoice_negative(self):
+        """Over-billed orders are pending (refund), both in field and search"""
+        po = self.purchase_order_3
+        line = self.purchase_order_line_3
+        model = self.purchase_order_model
+        line.qty_received = 5.0
+        po.action_create_invoice()
+        self.assertEqual(line.qty_to_invoice, 0.0)
+        self.assertFalse(po.pending_qty_to_invoice)
+        self.assertEqual(
+            model.search([("id", "=", po.id), ("pending_qty_to_invoice", "=", False)]),
+            po,
+        )
+        line.qty_received = 3.0
+        self.assertEqual(line.qty_to_invoice, -2.0)
+        self.assertEqual(po.qty_to_invoice, -2.0)
+        self.assertTrue(po.pending_qty_to_invoice)
+        self.assertEqual(
+            model.search([("id", "=", po.id), ("pending_qty_to_invoice", "=", True)]),
+            po,
+        )
+        self.assertFalse(
+            model.search([("id", "=", po.id), ("pending_qty_to_invoice", "=", False)])
+        )
+        self.assertFalse(
+            model.search([("id", "=", po.id), ("pending_qty_to_invoice", "!=", True)])
         )
 
     def test_03_po_line_with_services(self):
