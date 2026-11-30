@@ -167,47 +167,10 @@ class TestPurchaseOpenQty(TransactionCase):
             "Expected 0 as qty_to_receive in the PO",
         )
 
-    def test_search_qty_to_invoice_and_receive(self):
-        found = self.purchase_order_model.search(
-            [
-                "|",
-                ("pending_qty_to_invoice", "=", True),
-                ("pending_qty_to_receive", "=", True),
-            ]
-        )
-        self.assertTrue(
-            self.purchase_order_1.id in found.ids,
-            f"Expected PO {self.purchase_order_1.id} in POs {found.ids}",
-        )
-        found = self.purchase_order_model.search(
-            [
-                "|",
-                ("pending_qty_to_invoice", "=", False),
-                ("pending_qty_to_receive", "=", False),
-            ]
-        )
-        self.assertFalse(
-            self.purchase_order_2.id not in found.ids,
-            f"Expected PO {self.purchase_order_2.id} not to be in POs {found.ids}",
-        )
-
     def test_search_pending_qty_negative(self):
         """Searching for pending = False excludes orders with pending qties"""
         pos = self.purchase_order_1 | self.purchase_order_2
         model = self.purchase_order_model
-        # PO1: pending to bill and to receive. PO2: only pending to receive.
-        self.assertEqual(
-            model.search(
-                [("id", "in", pos.ids), ("pending_qty_to_invoice", "=", True)]
-            ),
-            self.purchase_order_1,
-        )
-        self.assertEqual(
-            model.search(
-                [("id", "in", pos.ids), ("pending_qty_to_invoice", "=", False)]
-            ),
-            self.purchase_order_2,
-        )
         self.assertEqual(
             model.search(
                 [("id", "in", pos.ids), ("pending_qty_to_receive", "=", True)]
@@ -220,33 +183,17 @@ class TestPurchaseOpenQty(TransactionCase):
             )
         )
 
-    def test_pending_qty_to_invoice_negative(self):
-        """Over-billed orders are pending (refund), both in field and search"""
+    def test_qty_to_invoice_negative(self):
+        """Over-billed orders have a negative quantity to bill (refund)"""
         po = self.purchase_order_3
         line = self.purchase_order_line_3
-        model = self.purchase_order_model
         line.qty_received = 5.0
         po.action_create_invoice()
         self.assertEqual(line.qty_to_invoice, 0.0)
-        self.assertFalse(po.pending_qty_to_invoice)
-        self.assertEqual(
-            model.search([("id", "=", po.id), ("pending_qty_to_invoice", "=", False)]),
-            po,
-        )
+        self.assertEqual(po.qty_to_invoice, 0.0)
         line.qty_received = 3.0
         self.assertEqual(line.qty_to_invoice, -2.0)
         self.assertEqual(po.qty_to_invoice, -2.0)
-        self.assertTrue(po.pending_qty_to_invoice)
-        self.assertEqual(
-            model.search([("id", "=", po.id), ("pending_qty_to_invoice", "=", True)]),
-            po,
-        )
-        self.assertFalse(
-            model.search([("id", "=", po.id), ("pending_qty_to_invoice", "=", False)])
-        )
-        self.assertFalse(
-            model.search([("id", "=", po.id), ("pending_qty_to_invoice", "!=", True)])
-        )
 
     def test_03_po_line_with_services(self):
         self.assertEqual(

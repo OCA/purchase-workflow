@@ -58,9 +58,7 @@ class TestInitHook(TransactionCase):
         cls.service_line.qty_received = 3.0
         # Make sure the stock move is expressed in a different unit than
         # the purchase line, so that the conversion is covered.
-        cls.goods_line.move_ids.write(
-            {"uom_id": cls.unit.id, "product_uom_qty": 24.0}
-        )
+        cls.goods_line.move_ids.write({"uom_id": cls.unit.id, "product_uom_qty": 24.0})
 
     def test_pre_init_hook(self):
         """The init hook recreates the column with the same values as the compute"""

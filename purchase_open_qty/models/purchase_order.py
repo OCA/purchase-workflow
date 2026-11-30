@@ -14,12 +14,6 @@ class PurchaseOrder(models.Model):
         for po in self:
             po.qty_to_invoice = sum(po.order_line.mapped("qty_to_invoice"))
 
-    @api.depends("invoice_status")
-    def _compute_pending_qty_to_invoice(self):
-        """Any non-zero quantity to bill, also negative (needs a refund)"""
-        for po in self:
-            po.pending_qty_to_invoice = po.invoice_status == "to invoice"
-
     @api.depends("order_line.qty_to_receive")
     def _compute_qty_to_receive(self):
         """The order's qty_to_receive is derived from its lines"""
@@ -39,23 +33,10 @@ class PurchaseOrder(models.Model):
             return NotImplemented
         return [("order_line.qty_to_receive", ">", 0.0)]
 
-    @api.model
-    def _search_pending_qty_to_invoice(self, operator, value):
-        if operator != "in" or set(value) != {True}:
-            return NotImplemented
-        return [("invoice_status", "=", "to invoice")]
-
     qty_to_invoice = fields.Float(
         compute="_compute_qty_to_invoice",
         string="Qty to Bill",
         default=0.0,
-    )
-    # Deprecated: use invoice_status == "to invoice" ("Waiting Bills")
-    pending_qty_to_invoice = fields.Boolean(
-        compute="_compute_pending_qty_to_invoice",
-        search="_search_pending_qty_to_invoice",
-        string="Pending Qty to Bill (deprecated)",
-        help="Deprecated, use the Billing Status 'Waiting Bills' instead.",
     )
     qty_to_receive = fields.Float(
         compute="_compute_qty_to_receive",
