@@ -24,6 +24,7 @@ class TestDatePlannedManual(TransactionCase):
             {
                 "name": "Test supplier",
                 "supplier_rank": 1,
+                "buyer_id": self.env.user.id,
             }
         )
 
@@ -56,7 +57,8 @@ class TestDatePlannedManual(TransactionCase):
         product = self.env["product.product"].create(
             {
                 "name": name,
-                "type": "product",
+                "type": "consu",
+                "is_storable": True,
                 "categ_id": category.id,
                 "seller_ids": [(0, 0, {"partner_id": partner.id, "min_qty": 1.0})],
             }
@@ -113,6 +115,19 @@ class TestDatePlannedManual(TransactionCase):
         )
         with self.assertRaises(UserError):
             po_line_1.action_delayed_line()
+
+    def test_manual_date_planned_kept_on_qty_change(self):
+        date_planned = self.next_week_time.replace(microsecond=0)
+        po_line = self.pol_model.create(
+            {
+                "order_id": self.purchase_order.id,
+                "product_id": self.product_1.id,
+                "date_planned": date_planned,
+                "product_qty": 1.0,
+            }
+        )
+        po_line.write({"product_qty": 5.0})
+        self.assertEqual(po_line.date_planned, date_planned)
 
     def test_predicted_arrival_late_transient_false_date_order(self):
         """The compute must not crash when order_id.date_order is
