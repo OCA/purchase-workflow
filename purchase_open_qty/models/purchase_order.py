@@ -2,51 +2,48 @@
 #   (http://www.forgeflow.com)
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.tools import float_is_zero
 
 
 class PurchaseOrder(models.Model):
     _inherit = "purchase.order"
 
+    @api.depends("order_line.qty_to_invoice")
     def _compute_qty_to_invoice(self):
-        dp = self.env["decimal.precision"].precision_get("Product Unit of Measure")
+        """The order's qty_to_invoice is derived from its lines"""
+        dp = self.env["decimal.precision"].precision_get("Product Unit")
         for po in self:
-            qty_to_invoice = sum(po.mapped("order_line.qty_to_invoice"))
-            po.pending_qty_to_invoice = not float_is_zero(
-                qty_to_invoice, precision_digits=dp
+            qties = po.order_line.mapped("qty_to_invoice")
+            po.pending_qty_to_invoice = any(
+                not float_is_zero(qty, precision_digits=dp) for qty in qties
             )
-            po.qty_to_invoice = qty_to_invoice
+            po.qty_to_invoice = sum(qties)
 
+    @api.depends("order_line.qty_to_receive")
     def _compute_qty_to_receive(self):
+        """The order's qty_to_receive is derived from its lines"""
         for po in self:
-            qty_to_receive = sum(po.mapped("order_line.qty_to_receive"))
-            po.pending_qty_to_receive = qty_to_receive > 0.0
-            po.qty_to_receive = qty_to_receive
+            qties = po.order_line.mapped("qty_to_receive")
+            po.pending_qty_to_receive = any(qty > 0.0 for qty in qties)
+            po.qty_to_receive = sum(qties)
 
     @api.model
     def _search_pending_qty_to_receive(self, operator, value):
-        if operator != "=" or not isinstance(value, bool):
-            raise ValueError(_("Unsupported search operator"))
-        po_line_obj = self.env["purchase.order.line"]
-        po_lines = po_line_obj.search([("qty_to_receive", ">", 0.0)])
-        orders = po_lines.mapped("order_id")
-        if value:
-            return [("id", "in", orders.ids)]
-        else:
-            return [("id", "not in", orders.ids)]
+        """Search orders with a quantity to receive.
+
+        We don't need to handle value `False` as the framework rewrites it
+        to `not in {True}`, then negates the result.
+        """
+        if operator != "in" or set(value) != {True}:
+            return NotImplemented
+        return [("order_line.qty_to_receive", ">", 0.0)]
 
     @api.model
     def _search_pending_qty_to_invoice(self, operator, value):
-        if operator != "=" or not isinstance(value, bool):
-            raise ValueError(_("Unsupported search operator"))
-        po_line_obj = self.env["purchase.order.line"]
-        po_lines = po_line_obj.search([("qty_to_invoice", ">", 0.0)])
-        orders = po_lines.mapped("order_id")
-        if value:
-            return [("id", "in", orders.ids)]
-        else:
-            return [("id", "not in", orders.ids)]
+        if operator != "in" or set(value) != {True}:
+            return NotImplemented
+        return [("order_line.qty_to_invoice", "!=", 0.0)]
 
     qty_to_invoice = fields.Float(
         compute="_compute_qty_to_invoice",
