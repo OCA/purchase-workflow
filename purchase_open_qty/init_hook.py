@@ -41,8 +41,8 @@ def store_field_qty_to_receive(env):
                 ELSE COALESCE((
                     SELECT SUM(sm.product_uom_qty * sm_uom.factor / pol_uom.factor)
                     FROM stock_move sm
-                    JOIN uom_uom sm_uom ON sm_uom.id = sm.product_uom
-                    JOIN uom_uom pol_uom ON pol_uom.id = pol.product_uom_id
+                    JOIN uom_uom sm_uom ON sm_uom.id = sm.uom_id
+                    JOIN uom_uom pol_uom ON pol_uom.id = pol.uom_id
                     WHERE sm.purchase_line_id = pol.id
                       AND sm.state NOT IN ('cancel', 'done')
                 ), 0)

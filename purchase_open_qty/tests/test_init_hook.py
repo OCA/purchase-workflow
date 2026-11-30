@@ -35,7 +35,7 @@ class TestInitHook(TransactionCase):
                     Command.create(
                         {
                             "product_id": product.id,
-                            "product_uom_id": cls.dozen.id,
+                            "uom_id": cls.dozen.id,
                             "product_qty": 2.0,
                             "price_unit": 1.0,
                             "date_planned": Datetime.now(),
@@ -44,7 +44,7 @@ class TestInitHook(TransactionCase):
                     Command.create(
                         {
                             "product_id": service.id,
-                            "product_uom_id": cls.unit.id,
+                            "uom_id": cls.unit.id,
                             "product_qty": 5.0,
                             "price_unit": 1.0,
                             "date_planned": Datetime.now(),
@@ -59,7 +59,7 @@ class TestInitHook(TransactionCase):
         # Make sure the stock move is expressed in a different unit than
         # the purchase line, so that the conversion is covered.
         cls.goods_line.move_ids.write(
-            {"product_uom": cls.unit.id, "product_uom_qty": 24.0}
+            {"uom_id": cls.unit.id, "product_uom_qty": 24.0}
         )
 
     def test_pre_init_hook(self):

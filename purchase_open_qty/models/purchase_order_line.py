@@ -10,7 +10,7 @@ class PurchaseOrderLine(models.Model):
 
     @api.depends(
         "move_ids.state",
-        "move_ids.product_uom",
+        "move_ids.uom_id",
         "move_ids.product_uom_qty",
         "product_qty",
         "qty_received",
@@ -23,9 +23,9 @@ class PurchaseOrderLine(models.Model):
             for move in line.move_ids.filtered(
                 lambda m: m.state not in ("cancel", "done")
             ):
-                if move.product_uom != line.product_uom_id:
-                    total += move.product_uom._compute_quantity(
-                        move.product_uom_qty, line.product_uom_id
+                if move.uom_id != line.uom_id:
+                    total += move.uom_id._compute_quantity(
+                        move.product_uom_qty, line.uom_id
                     )
                 else:
                     total += move.product_uom_qty
