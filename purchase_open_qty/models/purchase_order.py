@@ -3,7 +3,6 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
 from odoo import api, fields, models
-from odoo.tools import float_is_zero
 
 
 class PurchaseOrder(models.Model):
@@ -12,13 +11,14 @@ class PurchaseOrder(models.Model):
     @api.depends("order_line.qty_to_invoice")
     def _compute_qty_to_invoice(self):
         """The order's qty_to_invoice is derived from its lines"""
-        dp = self.env["decimal.precision"].precision_get("Product Unit")
         for po in self:
-            qties = po.order_line.mapped("qty_to_invoice")
-            po.pending_qty_to_invoice = any(
-                not float_is_zero(qty, precision_digits=dp) for qty in qties
-            )
-            po.qty_to_invoice = sum(qties)
+            po.qty_to_invoice = sum(po.order_line.mapped("qty_to_invoice"))
+
+    @api.depends("invoice_status")
+    def _compute_pending_qty_to_invoice(self):
+        """Any non-zero quantity to bill, also negative (needs a refund)"""
+        for po in self:
+            po.pending_qty_to_invoice = po.invoice_status == "to invoice"
 
     @api.depends("order_line.qty_to_receive")
     def _compute_qty_to_receive(self):
@@ -43,17 +43,19 @@ class PurchaseOrder(models.Model):
     def _search_pending_qty_to_invoice(self, operator, value):
         if operator != "in" or set(value) != {True}:
             return NotImplemented
-        return [("order_line.qty_to_invoice", "!=", 0.0)]
+        return [("invoice_status", "=", "to invoice")]
 
     qty_to_invoice = fields.Float(
         compute="_compute_qty_to_invoice",
         string="Qty to Bill",
         default=0.0,
     )
+    # Deprecated: use invoice_status == "to invoice" ("Waiting Bills")
     pending_qty_to_invoice = fields.Boolean(
-        compute="_compute_qty_to_invoice",
+        compute="_compute_pending_qty_to_invoice",
         search="_search_pending_qty_to_invoice",
-        string="Pending Qty to Bill",
+        string="Pending Qty to Bill (deprecated)",
+        help="Deprecated, use the Billing Status 'Waiting Bills' instead.",
     )
     qty_to_receive = fields.Float(
         compute="_compute_qty_to_receive",
