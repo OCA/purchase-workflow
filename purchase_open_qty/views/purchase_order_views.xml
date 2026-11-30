@@ -31,11 +31,6 @@
         <field name="arch" type="xml">
             <filter name="invoiced" position="after">
                 <filter
-                    name="pending_qty_to_invoice"
-                    string="Pending Qty to Bill"
-                    domain="[('pending_qty_to_invoice','=',True)]"
-                />
-                <filter
                     name="pending_qty_to_receive"
                     string="Pending Qty to Receive"
                     domain="[('pending_qty_to_receive','=',True)]"

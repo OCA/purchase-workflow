@@ -46,6 +46,12 @@ Usage
 To use this module, you need to go to Purchase Orders and select the new
 filters in the search.
 
+Known issues / Roadmap
+======================
+
+Purchase order's ``pending_qty_to_invoice`` now reflects the PO's
+``invoice_status`` and can be removed in the migration to Odoo 20.
+
 Bug Tracker
 ===========
 
