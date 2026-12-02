@@ -27,12 +27,10 @@ class PurchaseOrder(models.Model):
             if "approval_block_id" in vals and vals["approval_block_id"]:
                 po.message_post(
                     body=self.env._(
-                        'Order "%(order_name)s" blocked with reason "%(block_name)s"'
+                        'Order "%(order_name)s" blocked with reason "%(block_name)s"',
+                        order_name=po.name,
+                        block_name=po.approval_block_id.name,
                     )
-                    % {
-                        "order_name": po.name,
-                        "block_name": po.approval_block_id.name,
-                    }
                 )
         return records
 
@@ -42,16 +40,14 @@ class PurchaseOrder(models.Model):
             if "approval_block_id" in vals and vals["approval_block_id"]:
                 po.message_post(
                     body=self.env._(
-                        'Order "%(order_name)s" blocked with reason "%(block_name)s"'
+                        'Order "%(order_name)s" blocked with reason "%(block_name)s"',
+                        order_name=po.name,
+                        block_name=po.approval_block_id.name,
                     )
-                    % {
-                        "order_name": po.name,
-                        "block_name": po.approval_block_id.name,
-                    }
                 )
             elif "approval_block_id" in vals and not vals["approval_block_id"]:
                 po.message_post(
-                    body=self.env._('Order "%s" approval block released.') % po.name
+                    body=self.env._('Order "%s" approval block released.', po.name)
                 )
         return res
 
