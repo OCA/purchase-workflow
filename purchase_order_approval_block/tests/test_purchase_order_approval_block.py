@@ -10,21 +10,63 @@ from odoo.tools import DEFAULT_SERVER_DATETIME_FORMAT
 class TestPurchaseOrderApprovalBlock(TransactionCase):
     def setUp(self):
         super().setUp()
-        self.env = self.env(context=dict(self.env.context, test_base_exception=True))
+        # company
+        self.company1 = self.env["res.company"].create({"name": "Test Company"})
+        self.env = self.env(
+            context=dict(
+                self.env.context,
+                test_base_exception=True,
+                allowed_company_ids=[self.company1.id],
+            )
+        )
         self.users_obj = self.env["res.users"]
         self.po_obj = self.env["purchase.order"]
         self.po_block_obj = self.env["purchase.approval.block.reason"]
-        # company
-        self.company1 = self.env.ref("base.main_company")
         # groups
         self.group_purchase_user = self.env.ref("purchase.group_purchase_user")
         self.group_purchase_manager = self.env.ref("purchase.group_purchase_manager")
         # Partner
-        self.partner1 = self.env.ref("base.res_partner_1")
+        self.partner1 = self.env["res.partner"].create(
+            {"name": "Partner 1", "email": "partner1@example.com"}
+        )
         # Products
-        self.product1 = self.env.ref("product.product_product_7")
-        self.product2 = self.env.ref("product.product_product_9")
-        self.product3 = self.env.ref("product.product_product_11")
+        product_obj = self.env["product.product"]
+        uom_unit = self.env.ref("uom.product_uom_unit")
+        self.product1 = product_obj.create(
+            {
+                "name": "Storage Box",
+                "standard_price": 14.0,
+                "list_price": 15.8,
+                "type": "consu",
+                "weight": 0.01,
+                "uom_id": uom_unit.id,
+                "default_code": "E-COM08",
+                "description_sale": "Blue plastic bin for flexible office storage",
+            }
+        )
+        self.product2 = product_obj.create(
+            {
+                "name": "Pedal Bin",
+                "standard_price": 10.0,
+                "list_price": 47.0,
+                "type": "consu",
+                "weight": 0.01,
+                "uom_id": uom_unit.id,
+                "default_code": "E-COM10",
+                "description_sale": "Soft-close pedal bin for office use",
+            }
+        )
+        self.product3 = product_obj.create(
+            {
+                "name": "Conference Chair",
+                "standard_price": 28.0,
+                "list_price": 33.0,
+                "type": "consu",
+                "weight": 0.01,
+                "uom_id": uom_unit.id,
+                "default_code": "E-COM12",
+            }
+        )
         # Create users
         self.user1_id = self._create_user(
             "user_1", [self.group_purchase_user], self.company1
@@ -51,7 +93,7 @@ class TestPurchaseOrderApprovalBlock(TransactionCase):
                 "email": "test@yourcompany.com",
                 "company_id": company.id,
                 "company_ids": [(4, company.id)],
-                "groups_id": [(6, 0, group_ids)],
+                "group_ids": [(6, 0, group_ids)],
             }
         )
         return user.id
@@ -66,7 +108,7 @@ class TestPurchaseOrderApprovalBlock(TransactionCase):
                 "name": product.name,
                 "product_id": product.id,
                 "product_qty": qty,
-                "product_uom": product.uom_id.id,
+                "product_uom_id": product.uom_id.id,
                 "price_unit": 100,
                 "date_planned": time.strftime(DEFAULT_SERVER_DATETIME_FORMAT),
             }
