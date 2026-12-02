@@ -18,3 +18,5 @@
 
 - [SolusiAglis](https://solusiaglis.co.id):
   - Hudson Amadeus Leonardy \<<https://solusiaglis.co.id>\>
+- Sudhir Arya\<<sudhir@erpharbor.com>\>
+  

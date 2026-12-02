@@ -1,5 +1,5 @@
 from odoo import fields
-from odoo.tests.common import TransactionCase
+from odoo.tests import Form, TransactionCase
 
 
 class TestPurchasePartnerIncoterm(TransactionCase):
@@ -86,7 +86,8 @@ class TestPurchasePartnerIncoterm(TransactionCase):
 
         values = [
             {
-                "supplier": supplier,
+                "supplier": supplier._get_seller_info(),
+                "procurement_partner": self.partner,
                 "date_planned": fields.Datetime.to_string(fields.Datetime.now()),
                 "reference_ids": self.env["stock.reference"],
             }
@@ -100,3 +101,71 @@ class TestPurchasePartnerIncoterm(TransactionCase):
         self.assertEqual(po_vals.get("incoterm_id"), self.incoterm.id)
         self.assertEqual(po_vals.get("incoterm_address_id"), self.incoterm_address.id)
         self.assertEqual(po_vals.get("incoterm_location"), "Test Location")
+
+        # Skip incoterm assignment when no partner is resolved on the procurement
+        empty_values = [
+            {
+                "supplier": {},
+                "procurement_partner": self.env["res.partner"],
+                "date_planned": fields.Datetime.to_string(fields.Datetime.now()),
+                "reference_ids": self.env["stock.reference"],
+            }
+        ]
+        empty_po_vals = stock_rule._prepare_purchase_order(
+            self.env.company,
+            ["Test Origin"],
+            empty_values,
+        )
+        self.assertFalse(empty_po_vals.get("partner_id"))
+        self.assertNotIn("incoterm_id", empty_po_vals)
+
+        # Empty recordset supplier
+        empty_record_values = [
+            {
+                "supplier": self.env["product.supplierinfo"],
+                "procurement_partner": self.env["res.partner"],
+                "date_planned": fields.Datetime.to_string(fields.Datetime.now()),
+                "date_order": fields.Datetime.to_string(fields.Datetime.now()),
+                "reference_ids": self.env["stock.reference"],
+            }
+        ]
+        empty_record_po_vals = stock_rule._prepare_purchase_order(
+            self.env.company,
+            ["Test Origin"],
+            empty_record_values,
+        )
+        self.assertFalse(empty_record_po_vals.get("partner_id"))
+        self.assertNotIn("incoterm_id", empty_record_po_vals)
+
+    def test_automated_po_creation(self):
+        with Form(self.po_model) as po_form:
+            po_form.partner_id = self.partner
+        auto_po = po_form.save()
+        self.assertEqual(auto_po.incoterm_id, self.partner.purchase_incoterm_id)
+        self.assertEqual(
+            auto_po.incoterm_address_id, self.partner.purchase_incoterm_address_id
+        )
+        self.assertEqual(
+            auto_po.incoterm_location, self.partner.purchase_incoterm_location
+        )
+
+        # Commercial incoterm fields propagate from parent to child contacts
+        child = self.partner_obj.create(
+            {
+                "name": "Child Contact",
+                "parent_id": self.partner.id,
+            }
+        )
+        self.assertEqual(child.purchase_incoterm_id, self.incoterm)
+        self.assertEqual(child.purchase_incoterm_address_id, self.incoterm_address)
+        self.assertEqual(child.purchase_incoterm_location, "Test Location")
+
+    def test_user_override_preserved(self):
+        custom_incoterm = self.env.ref("account.incoterm_FCA")
+        po_with_custom = self.po_model.create(
+            {
+                "partner_id": self.partner.id,
+                "incoterm_id": custom_incoterm.id,
+            }
+        )
+        self.assertEqual(po_with_custom.incoterm_id, custom_incoterm)
