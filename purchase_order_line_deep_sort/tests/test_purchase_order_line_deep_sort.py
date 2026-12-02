@@ -30,7 +30,7 @@ class TestPurchaseOrderLineDeepSort(common.TransactionCase):
                 "date_planned": "2018-11-01",
                 "name": "Test 1",
                 "product_qty": 3.0,
-                "product_uom_id": cls.product_1.uom_id.id,
+                "uom_id": cls.product_1.uom_id.id,
                 "price_unit": 10.0,
             }
         )
@@ -41,7 +41,7 @@ class TestPurchaseOrderLineDeepSort(common.TransactionCase):
                 "date_planned": "2018-11-05",
                 "name": "Test 2",
                 "product_qty": 4.0,
-                "product_uom_id": cls.product_2.uom_id.id,
+                "uom_id": cls.product_2.uom_id.id,
                 "price_unit": 6.0,
             }
         )
@@ -52,7 +52,7 @@ class TestPurchaseOrderLineDeepSort(common.TransactionCase):
                 "date_planned": "2018-11-03",
                 "name": "Test 3",
                 "product_qty": 2.0,
-                "product_uom_id": cls.product_3.uom_id.id,
+                "uom_id": cls.product_3.uom_id.id,
                 "price_unit": 3.0,
             }
         )
@@ -186,3 +186,54 @@ class TestPurchaseOrderLineDeepSort(common.TransactionCase):
         purchase_config.po_line_order_default = False
         purchase_config.onchange_po_line_order_default()
         self.assertFalse(purchase_config.po_line_direction_default)
+
+    def test_line_sections_at_start_and_end(self):
+        """Sections at start/end or consecutive sections leave empty sortable chunks."""
+        self.po_line_1.sequence = 20
+        self.po_line_2.sequence = 30
+        self.po_line_3.sequence = 40
+        section_start = self.po_line_model.create(
+            {
+                "order_id": self.po.id,
+                "display_type": "line_section",
+                "name": "Start Section",
+                "product_qty": 0.0,
+                "sequence": 10,
+            }
+        )
+        note_end = self.po_line_model.create(
+            {
+                "order_id": self.po.id,
+                "display_type": "line_note",
+                "name": "End Note",
+                "product_qty": 0.0,
+                "sequence": 50,
+            }
+        )
+        self.po.write({"line_order": "price_unit", "line_direction": "asc"})
+        lines = self.po.order_line
+        self.assertEqual(lines[0], section_start)
+        self.assertEqual(lines[1], self.po_line_3)
+        self.assertEqual(lines[2], self.po_line_2)
+        self.assertEqual(lines[3], self.po_line_1)
+        self.assertEqual(lines[4], note_end)
+
+    def test_get_line_sort_key_relational(self):
+        """Test _get_line_sort_key when sorting by a relational field."""
+        field = self.po._fields["line_order"]
+        self.patch(field, "selection", [*field.selection, ("product_id", "Product")])
+        self.patch(field, "_selection", {**field._selection, "product_id": "Product"})
+        self.po.write({"line_order": "product_id", "line_direction": "asc"})
+        self.assertEqual(
+            self.po._get_line_sort_key(self.po_line_1),
+            self.product_1.display_name,
+        )
+
+    def test_onchange_line_order(self):
+        """Test onchange_line_order clears direction only when line_order is empty."""
+        self.po.write({"line_order": "name", "line_direction": "desc"})
+        self.po.onchange_line_order()
+        self.assertEqual(self.po.line_direction, "desc")
+        self.po.line_order = False
+        self.po.onchange_line_order()
+        self.assertFalse(self.po.line_direction)
