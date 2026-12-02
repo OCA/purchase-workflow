@@ -52,7 +52,7 @@ class TestPoAmountBlock(TransactionCase):
                 "email": "test@yourcompany.com",
                 "company_id": company.id,
                 "company_ids": [(4, company.id)],
-                "groups_id": [(6, 0, group_ids)],
+                "group_ids": [(6, 0, group_ids)],
             }
         )
         return user.id
@@ -67,7 +67,7 @@ class TestPoAmountBlock(TransactionCase):
                 "name": product.name,
                 "product_id": product.id,
                 "product_qty": qty,
-                "product_uom": product.uom_id.id,
+                "product_uom_id": product.uom_id.id,
                 "price_unit": 100,
                 "date_planned": time.strftime(DEFAULT_SERVER_DATETIME_FORMAT),
             }
