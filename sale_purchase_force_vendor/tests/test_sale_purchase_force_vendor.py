@@ -14,8 +14,7 @@ class TestSalePurchaseForceVendor(TestSalePurchaseForceVendorBase):
         self.assertEqual(len(purchase_orders), 1)
         self.assertEqual(purchase_orders.partner_id, self.vendor_b)
         self.assertEqual(len(self.product_a.seller_ids), 2)
-        self.assertNotIn(self.vendor_a, self.product_b.seller_ids.mapped("partner_id"))
-        self.assertIn(self.vendor_b, self.product_b.seller_ids.mapped("partner_id"))
+        self.assertFalse(self.product_b.seller_ids)
 
     def test_misc_force_vendor_restrict(self):
         self.env.company.sale_purchase_force_vendor_restrict = True
@@ -26,8 +25,7 @@ class TestSalePurchaseForceVendor(TestSalePurchaseForceVendorBase):
         self.assertIn(self.vendor_b, partners_sol_a)
         partners_sol_b = self.env["res.partner"].search(self.sol_b.vendor_id_domain)
         self.assertNotIn(self.partner, partners_sol_b)
-        self.assertNotIn(self.vendor_a, partners_sol_b)
-        self.assertIn(self.vendor_b, partners_sol_b)
+        self.assertFalse(partners_sol_b)
 
     def test_misc_not_force_vendor_restrict(self):
         self.env.company.sale_purchase_force_vendor_restrict = False
@@ -67,10 +65,22 @@ class TestSalePurchaseForceVendor(TestSalePurchaseForceVendorBase):
         self.assertEqual(len(purchases), 2)
         self.assertEqual(purchases.partner_id, self.vendor_a | self.vendor_b)
 
-    def test_service_vendor_without_supplierinfo(self):
+    def test_vendor_without_matching_supplierinfo(self):
+        """No zero-price supplierinfo is left behind to win later vendor selection."""
         vendor_c = self.env["res.partner"].create({"name": "Test vendor C"})
-        self.env.company.sale_purchase_force_vendor_restrict = False
-        order = self._create_service_order([vendor_c])
-        order.action_confirm()
-        self.assertEqual(order._get_purchase_orders().partner_id, vendor_c)
-        self.assertIn(vendor_c, self.service.seller_ids.partner_id)
+        products = self.service | self.product_a
+        products.seller_ids.filtered(
+            lambda s: s.partner_id == self.vendor_b
+        ).min_qty = 10
+        sellers = products.seller_ids
+        order = self._create_service_order([vendor_c, self.vendor_b])
+        (order | self.sale_order).action_confirm()
+        purchases = order._get_purchase_orders()
+        self.assertEqual(purchases.partner_id, vendor_c | self.vendor_b)
+        self.assertEqual(purchases.order_line.mapped("price_unit"), [0, 0])
+        mto_line = self.sale_order._get_purchase_orders().order_line.filtered(
+            lambda line: line.product_id == self.product_a
+        )
+        self.assertEqual(mto_line.partner_id, self.vendor_b)
+        self.assertEqual(mto_line.price_unit, 0)
+        self.assertEqual(products.seller_ids, sellers)
