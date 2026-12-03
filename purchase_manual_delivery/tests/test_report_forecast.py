@@ -1,4 +1,4 @@
-from odoo import fields
+from odoo import Command, fields
 
 from odoo.addons.stock.tests.test_report import TestReportsCommon
 
@@ -63,6 +63,48 @@ class TestReportForecast(TestReportsCommon):
         self.assertEqual(self.sum_dicts(docs["product"], "qty")["in"], 7)
         self.assertEqual(product_data["quantity_on_hand"], 12)
         self.assertEqual(product_data["virtual_available"], 35)
+        self.assertEqual(
+            product_data["no_delivery_purchase_orders"],
+            [{"id": self.po1.id, "name": self.po1.name}],
+        )
+
+    def test_report_forecast_multi_company(self):
+        """POs of another company are not mentioned on the forecast report"""
+        self.po1.button_confirm()
+        company2 = self.env["res.company"].create({"name": "Other Company"})
+        company2.purchase_manual_delivery = True
+        po2 = (
+            self.env["purchase.order"]
+            .with_company(company2)
+            .create(
+                {
+                    "partner_id": self.partner.id,
+                    "company_id": company2.id,
+                    "order_line": [
+                        Command.create(
+                            {
+                                "product_id": self.product.id,
+                                "uom_id": self.product.uom_id.id,
+                                "name": self.product.name,
+                                "price_unit": self.product.standard_price,
+                                "date_planned": fields.Datetime.now(),
+                                "product_qty": 10.0,
+                            }
+                        )
+                    ],
+                }
+            )
+        )
+        po2.with_company(company2).button_confirm()
+        self.assertTrue(po2.order_line.pending_to_receive)
+
+        _report_values, docs, _lines = self.get_report_forecast(
+            product_template_ids=self.product_template.ids
+        )
+        product_data = docs["product"][self.product.id]
+        self.assertEqual(
+            self.sum_dicts(docs["product"], "no_delivery_purchase_qty")["in"], 42
+        )
         self.assertEqual(
             product_data["no_delivery_purchase_orders"],
             [{"id": self.po1.id, "name": self.po1.name}],
