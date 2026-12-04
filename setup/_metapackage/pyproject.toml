@@ -1,6 +1,6 @@
 [project]
 name = "odoo-addons-oca-purchase-workflow"
-version = "18.0.20261118.0"
+version = "18.0.20261204.0"
 dependencies = [
     "odoo-addon-partner_supplierinfo_smartbutton==18.0.*",
     "odoo-addon-procurement_purchase_no_grouping==18.0.*",
@@ -20,6 +20,7 @@ dependencies = [
     "odoo-addon-purchase_cancel_reason==18.0.*",
     "odoo-addon-purchase_commercial_partner==18.0.*",
     "odoo-addon-purchase_container==18.0.*",
+    "odoo-addon-purchase_date_planned_manual==18.0.*",
     "odoo-addon-purchase_default_terms_conditions==18.0.*",
     "odoo-addon-purchase_delivery_split_date==18.0.*",
     "odoo-addon-purchase_deposit==18.0.*",
