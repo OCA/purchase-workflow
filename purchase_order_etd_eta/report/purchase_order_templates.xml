@@ -12,11 +12,7 @@
             </div>
             <div t-if="o.shipping_schedule_note" class="col-8">
                 <strong>Shipping Schedule Note:</strong>
-                <p
-                    t-field="o.shipping_schedule_note"
-                    class="m-0"
-                    style="white-space: pre"
-                />
+                <p t-field="o.shipping_schedule_note" class="m-0" />
             </div>
         </div>
     </template>
