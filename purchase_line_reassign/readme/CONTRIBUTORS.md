@@ -3,3 +3,5 @@
   - Carlos Dauden
   - Alexandre Díaz
   - Carlos Roca
+- [Komit](https://komit-consulting.com):
+  - Duc Truong Dinh Minh
