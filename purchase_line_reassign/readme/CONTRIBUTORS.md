@@ -1,0 +1,7 @@
+- [Tecnativa](https://www.tecnativa.com):
+  - Sergio Teruel
+  - Carlos Dauden
+  - Alexandre Díaz
+  - Carlos Roca
+- [Komit](https://komit-consulting.com):
+  - Duc Truong Dinh Minh
