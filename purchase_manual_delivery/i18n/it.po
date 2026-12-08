@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2025-08-20 17:27+0000\n"
+"PO-Revision-Date: 2026-12-08 13:46+0000\n"
 "Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
 "Language-Team: none\n"
 "Language: it\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.10.4\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: purchase_manual_delivery
 #: model:ir.module.module,description:base.module_purchase_manual_delivery
@@ -168,6 +168,154 @@ msgid ""
 "You are welcome to contribute. To learn how please visit https://odoo-"
 "community.org/page/Contribute.\n"
 msgstr ""
+".. image:: https://odoo-community.org/readme-banner-image\n"
+":target: https://odoo-community.org/get-involved?utm_source=readme\n"
+":alt: Odoo Community Association\n"
+"\n"
+"========================\n"
+"Consegna manuale negli acquisti\n"
+"========================\n"
+"\n"
+"..\n"
+"!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! \n"
+"!! Questo file è generato da oca-gen-addon-readme !! \n"
+"!! le modifiche verranno sovrascritte. !! \n"
+"!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! \n"
+"!! source digest: "
+"sha256:102734f75c78fadc123822722ef0f6d5abcdcc78418a72f6ae1f2cdf26fbcdb8\n"
+"!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n"
+"\n"
+".. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png\n"
+":target: https://odoo-community.org/page/development-status\n"
+":alt: Beta\n"
+".. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png\n"
+":target: http://www.gnu.org/licenses/agpl-3.0-standalone.html\n"
+":alt: Licenza: AGPL-3\n"
+".. |badge3| image:: https://img.shields.io/badge/github-OCA%2Fpurchase--"
+"workflow-lightgray.png?logo=github\n"
+":target: https://github.com/OCA/purchase-workflow/tree/20.0/"
+"purchase_manual_delivery\n"
+":alt: OCA/purchase-workflow\n"
+".. |badge4| image:: https://img.shields.io/badge/weblate-Translate%20me-"
+"F47D42.png\n"
+":target: https://translation.odoo-community.org/projects/purchase-workflow-"
+"20-0/purchase-workflow-20-0-purchase_manual_delivery\n"
+":alt: Traduci su Weblate\n"
+".. |badge5| image:: https://img.shields.io/badge/runboat-Try%20me-"
+"875A7B.png\n"
+":target: https://runboat.odoo-community.org/builds?repo=OCA/purchase-"
+"workflow&target_branch=20.0\n"
+":alt: Provalo su Runboat\n"
+"\n"
+"|badge1| |badge2| |badge3| |badge4| |badge5|\n"
+"\n"
+"Lo scopo di questo modulo è consentire la creazione manuale delle spedizioni "
+"in entrata. Una volta installato, un ordine di acquisto non influirà "
+"direttamente sulle giacenze di magazzino; non verranno creati documenti di "
+"movimentazione (picking) al momento della conferma dell'ordine. Ciò permette "
+"di gestire la ricezione e l'aggiornamento delle giacenze manualmente, "
+"secondo necessità. Questa funzionalità è pensata per i casi in cui il "
+"fornitore non conferma l'intero ordine in un'unica soluzione: man mano che "
+"il fornitore conferma le singole righe dell'ordine di acquisto, l'utente può "
+"creare manualmente le spedizioni in entrata per tali righe specifiche.\n"
+"\n"
+"**Indice**\n"
+"\n"
+".. contents::\n"
+":local:\n"
+"\n"
+"Configurazione\n"
+"=============\n"
+"\n"
+"La casella di controllo ``Consegna manuale`` può essere modificata in "
+"qualsiasi richiesta di preventivo (RFQ), all'interno della scheda ``Altre "
+"informazioni``. Per impostare un valore predefinito per i nuovi ordini di "
+"acquisto, andare su Impostazioni -> Acquisti -> Consegna.\n"
+"\n"
+"Utilizzo\n"
+"=====\n"
+"\n"
+"Esistono due modalità principali per utilizzare questo modulo:\n"
+"\n"
+"-  Dall'ordine di acquisto\n"
+"\n"
+"Quando si crea e si conferma un ordine di acquisto, non viene generato "
+"automaticamente alcun documento di movimentazione (picking). Le righe che "
+"presentano quantità ancora da ricevere verranno visualizzate in blu; per "
+"creare manualmente il documento di movimentazione, è sufficiente premere il "
+"pulsante \"Crea spedizione in entrata\":\n"
+"\n"
+".. image:: https://raw.githubusercontent.com/OCA/purchase-workflow/20.0/"
+"purchase_manual_delivery/static/description/"
+"create_incoming_shipment_button.png\n"
+"\n"
+"Questa azione avvia una procedura guidata che consente all'utente di "
+"selezionare le righe da includere nel documento di movimentazione e le "
+"relative quantità. Cliccando su \"Crea e visualizza documento di "
+"movimentazione\", verrà generata la ricezione e l'utente sarà reindirizzato "
+"alla relativa scheda. .. image:: https://raw.githubusercontent.com/OCA/"
+"purchase-workflow/20.0/purchase_manual_delivery/static/description/"
+"create_incoming_shipment_wizard.png\n"
+"\n"
+"-  Dalla riga dell'ordine di acquisto\n"
+"\n"
+"Il modulo aggiunge una nuova vista elenco per le righe degli ordini di "
+"acquisto (nel menu Acquisti). Da qui è possibile selezionare più righe di "
+"ordini di acquisto (in questo modulo base, è possibile selezionare solo "
+"righe appartenenti allo stesso ordine) e creare la consegna manuale. Seguire "
+"gli stessi passaggi descritti sopra per generare manualmente la spedizione "
+"in entrata.\n"
+"\n"
+"Se, in qualità di sviluppatore, si desidera modificare questo comportamento, "
+"è possibile richiamare il metodo ``button_confirm`` di ``purchase.order`` "
+"impostando nel contesto il parametro ``ignore_manual_delivery=True``.\n"
+"\n"
+"Gestione dei bug\n"
+"================\n"
+"\n"
+"I bug vengono tracciati su `GitHub Issues <https://github.com/OCA/purchase-"
+"workflow/issues>`_.\n"
+"In caso di problemi, verificare innanzitutto se la questione è già stata "
+"segnalata.\n"
+"Se si è i primi a riscontrare un problema, si prega di contribuire alla sua "
+"risoluzione fornendo un `feedback <https://github.com/OCA/purchase-workflow/"
+"issues/"
+"new?body=module:%20purchase_manual_delivery%0Aversion:%2020.0%0A%0A**Steps%20to%20reproduce**%0A-"
+"%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_ "
+"dettagliato.\n"
+"\n"
+"Si prega di non contattare direttamente i collaboratori per richieste di "
+"supporto o assistenza su questioni tecniche.\n"
+"\n"
+"Crediti\n"
+"=======\n"
+"\n"
+"Autori\n"
+"-------\n"
+"\n"
+"* ForgeFlow S.L.\n"
+"\n"
+"Collaboratori\n"
+"-------------\n"
+"\n"
+"-  Adria Gil Sorribes <adria.gil@forgeflow.com>\n"
+"-  Stefan Rijnhart <stefan@opener.amsterdam>\n"
+"\n"
+"Manutentori\n"
+"-----------\n"
+"\n"
+"Questo modulo è mantenuto dall'OCA. .. image:: https://odoo-community.org/"
+"logo.png\n"
+":alt: Odoo Community Association\n"
+":target: https://odoo-community.org\n"
+"\n"
+"OCA, ovvero Odoo Community Association, è un'organizzazione senza scopo di "
+"lucro la cui\n"
+"missione è sostenere lo sviluppo collaborativo delle funzionalità di Odoo\n"
+"e promuoverne una diffusione capillare.\n"
+"\n"
+"Questo modulo fa parte di `OCA/purchase-workflow <https://github.com/OCA/"
+"purchase-workflow/tree/20.0/p\n"
 
 #. module: purchase_manual_delivery
 #: model_terms:ir.ui.view,arch_db:purchase_manual_delivery.view_create_stock_picking
@@ -176,9 +324,8 @@ msgstr "Annulla"
 
 #. module: purchase_manual_delivery
 #: model:ir.model,name:purchase_manual_delivery.model_res_company
-#, fuzzy
 msgid "Company"
-msgstr "Aziende"
+msgstr "Azienda"
 
 #. module: purchase_manual_delivery
 #: model:ir.model,name:purchase_manual_delivery.model_res_config_settings
@@ -219,6 +366,7 @@ msgstr "Crea e visualizza prelievo"
 #: model:ir.module.module,summary:base.module_purchase_manual_delivery
 msgid "Create purchase receipts manually instead of on confirmation"
 msgstr ""
+"Crea le ricevute d'acquisto manualmente anziché al momento della conferma"
 
 #. module: purchase_manual_delivery
 #: model:ir.model.fields,field_description:purchase_manual_delivery.field_create_stock_picking_wizard__create_uid
@@ -239,9 +387,10 @@ msgstr "Valuta"
 
 #. module: purchase_manual_delivery
 #: model_terms:ir.ui.view,arch_db:purchase_manual_delivery.res_config_settings_view_form
-#, fuzzy
 msgid "Deliveries on purchase orders should be created manually by default."
-msgstr "Le consegne negli ordini di acquisto devono essere create manualmente."
+msgstr ""
+"Per impostazione predefinita, le consegne degli ordini di acquisto devono "
+"essere create manualmente."
 
 #. module: purchase_manual_delivery
 #: model_terms:ir.ui.view,arch_db:purchase_manual_delivery.res_config_settings_view_form
@@ -332,7 +481,6 @@ msgstr "Consegna manuale"
 
 #. module: purchase_manual_delivery
 #: model:ir.model.fields,field_description:purchase_manual_delivery.field_purchase_order__manual_delivery
-#, fuzzy
 msgid "Manual delivery"
 msgstr "Consegna manuale"
 
@@ -380,15 +528,13 @@ msgstr "Prodotto"
 
 #. module: purchase_manual_delivery
 #: model:ir.model,name:purchase_manual_delivery.model_product_product
-#, fuzzy
 msgid "Product Variant"
-msgstr "Prodotto"
+msgstr "Variante prodotto"
 
 #. module: purchase_manual_delivery
 #: model:ir.module.module,shortdesc:base.module_purchase_manual_delivery
-#, fuzzy
 msgid "Purchase Manual Delivery"
-msgstr "Consegna manuale acquisto?"
+msgstr "Consegna manuale acquisto"
 
 #. module: purchase_manual_delivery
 #: model:ir.model,name:purchase_manual_delivery.model_purchase_order
@@ -429,9 +575,8 @@ msgstr "Consegna manuale acquisto?"
 #. module: purchase_manual_delivery
 #: model:ir.model.fields,field_description:purchase_manual_delivery.field_create_stock_picking_wizard_line__qty_in_receipt
 #: model:ir.model.fields,field_description:purchase_manual_delivery.field_purchase_order_line__qty_in_receipt
-#, fuzzy
 msgid "Qty In Receipt"
-msgstr "Quantità da ricevere"
+msgstr "Q.tà nella ricevuta"
 
 #. module: purchase_manual_delivery
 #: model:ir.model.fields,field_description:purchase_manual_delivery.field_create_stock_picking_wizard_line__product_qty
@@ -443,7 +588,7 @@ msgstr "Quantità"
 #: model:ir.model.fields,help:purchase_manual_delivery.field_create_stock_picking_wizard_line__qty_in_receipt
 #: model:ir.model.fields,help:purchase_manual_delivery.field_purchase_order_line__qty_in_receipt
 msgid "Quantity for which there are pending stock moves"
-msgstr ""
+msgstr "Quantità per la quale ci sono movimenti di magazzino in sospeso"
 
 #. module: purchase_manual_delivery
 #: model:ir.model.fields,field_description:purchase_manual_delivery.field_create_stock_picking_wizard_line__qty
@@ -452,9 +597,8 @@ msgstr "Quantità da ricevere"
 
 #. module: purchase_manual_delivery
 #: model:ir.model.fields,field_description:purchase_manual_delivery.field_create_stock_picking_wizard_line__qty_received
-#, fuzzy
 msgid "Received Qty"
-msgstr "Q.tà ordinata"
+msgstr "Q.tà ricevuta"
 
 #. module: purchase_manual_delivery
 #: model_terms:ir.ui.view,arch_db:purchase_manual_delivery.purchase_order_line_search
@@ -475,7 +619,7 @@ msgstr "Quantità residua"
 #. odoo-javascript
 #: code:addons/purchase_manual_delivery/static/src/purchase_manual_delivery_forecasted/forecasted_details.xml:0
 msgid "Requests without delivery :"
-msgstr ""
+msgstr "Richieste senza consegna:"
 
 #. module: purchase_manual_delivery
 #: model:ir.model.fields,field_description:purchase_manual_delivery.field_create_stock_picking_wizard__scheduled_date
@@ -502,13 +646,15 @@ msgstr "Prelievo di magazzino"
 #. module: purchase_manual_delivery
 #: model:ir.model,name:purchase_manual_delivery.model_stock_forecasted_product_product
 msgid "Stock Replenishment Report"
-msgstr ""
+msgstr "Resoconto rifornimento di magazzino"
 
 #. module: purchase_manual_delivery
 #: model:ir.model.fields,help:purchase_manual_delivery.field_purchase_order__manual_delivery
 msgid ""
 "Stock transfers need to be created manually to receive this PO's products"
 msgstr ""
+"I trasferimenti di magazzino devono essere creati manualmente per ricevere i "
+"prodotti di questo OA"
 
 #. module: purchase_manual_delivery
 #: model:ir.model.fields,field_description:purchase_manual_delivery.field_create_stock_picking_wizard_line__tax_ids
