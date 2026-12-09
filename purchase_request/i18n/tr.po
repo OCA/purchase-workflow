@@ -10,16 +10,16 @@ msgstr ""
 "Project-Id-Version: purchase-workflow (10.0)\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2016-11-17 03:38+0000\n"
-"PO-Revision-Date: 2026-10-16 20:46+0000\n"
+"PO-Revision-Date: 2026-12-10 00:46+0000\n"
 "Last-Translator: Dante5657 <mert.orsman@icloud.com>\n"
-"Language-Team: Turkish (http://www.transifex.com/oca/OCA-purchase-"
-"workflow-10-0/language/tr/)\n"
+"Language-Team: Turkish (http://www.transifex.com/oca/OCA-purchase-workflow-"
+"10-0/language/tr/)\n"
 "Language: tr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: purchase_request
 #: model_terms:ir.ui.view,arch_db:purchase_request.report_purchase_request
@@ -445,7 +445,7 @@ msgstr "Son alıştan sonra bu miktar bu Satın Alma talebine tahsis edilmiştir
 #. module: purchase_request
 #: model_terms:ir.ui.view,arch_db:purchase_request.view_purchase_request_search
 msgid "Future Activities"
-msgstr ""
+msgstr "Gelecek Aktiviteler"
 
 #. module: purchase_request
 #: model:ir.model.fields,field_description:purchase_request.field_purchase_request__has_message
@@ -530,7 +530,7 @@ msgstr "İsim Düzenlenebilir Mi"
 #. module: purchase_request
 #: model:ir.model.fields,field_description:purchase_request.field_purchase_request_line_make_purchase_order__item_ids
 msgid "Item"
-msgstr ""
+msgstr "Kalem"
 
 #. module: purchase_request
 #: model:ir.model.fields,field_description:purchase_request.field_purchase_request__write_uid
@@ -553,7 +553,7 @@ msgstr "Son güncelleme"
 #. module: purchase_request
 #: model_terms:ir.ui.view,arch_db:purchase_request.view_purchase_request_search
 msgid "Late Activities"
-msgstr ""
+msgstr "Geciken Aktiviteler"
 
 #. module: purchase_request
 #: model_terms:ir.ui.view,arch_db:purchase_request.view_purchase_request_form
@@ -680,6 +680,8 @@ msgstr "Sipariş onaylandı %(po_name)s talebiniz için %(pr_name)s"
 msgid ""
 "Ordered quantity %(prl_qty)s %(prl_uom)s, Planned date %(prl_date_planned)s"
 msgstr ""
+"Sipariş edilen miktar %(prl_qty)s %(prl_uom)s, Planlanan tarih %"
+"(prl_date_planned)s"
 
 #. module: purchase_request
 #: model:ir.model.fields,field_description:purchase_request.field_purchase_request_line__orderpoint_id
@@ -819,13 +821,13 @@ msgstr "Satınalma Talebi"
 #. odoo-python
 #: code:addons/purchase_request/models/purchase_order.py:0
 msgid "Purchase Request %(name)s has already been completed"
-msgstr ""
+msgstr "%(name)s satınalma talebi zaten tamamlandı"
 
 #. module: purchase_request
 #. odoo-python
 #: code:addons/purchase_request/wizard/purchase_request_line_make_purchase_order.py:0
 msgid "Purchase Request %(name)s is not approved or in progress"
-msgstr ""
+msgstr "%(name)s satınalma talebi onaylanmamış ya da işlemde değil"
 
 #. module: purchase_request
 #: model:ir.model,name:purchase_request.model_purchase_request_allocation
@@ -1017,13 +1019,13 @@ msgstr "Teklif Talebi/Satınalma Siparişi Miktar"
 #. odoo-python
 #: code:addons/purchase_request/models/stock_move_line.py:0
 msgid "Receipt confirmation %(picking_name)s for your Request %(request_name)s"
-msgstr ""
+msgstr "%(request_name)s talebiniz için %(picking_name)s teslim alma onayı"
 
 #. module: purchase_request
 #. odoo-python
 #: code:addons/purchase_request/models/stock_move_line.py:0
 msgid "Receipt confirmation for Request %(name)s"
-msgstr ""
+msgstr "%(name)s talebi için teslim alma onayı"
 
 #. module: purchase_request
 #: model:mail.message.subtype,description:purchase_request.mt_request_picking_done
@@ -1040,7 +1042,7 @@ msgstr "Teslim alınan miktar"
 #. odoo-python
 #: code:addons/purchase_request/models/purchase_request_allocation.py:0
 msgid "Received quantity %(product_qty)s %(product_uom)s"
-msgstr ""
+msgstr "Teslim alınan miktar %(product_qty)s %(product_uom)s"
 
 #. module: purchase_request
 #: model_terms:ir.ui.view,arch_db:purchase_request.view_purchase_request_form
@@ -1172,7 +1174,7 @@ msgstr "Satın Alma Teklif Satırı Hizmeti"
 #. odoo-python
 #: code:addons/purchase_request/models/purchase_order.py:0
 msgid "Service confirmation for Request %(request_name)s"
-msgstr ""
+msgstr "%(request_name)s talebi için hizmet onayı"
 
 #. module: purchase_request
 #: model:ir.model.fields,help:purchase_request.field_purchase_request_line_make_purchase_order_item__keep_description
@@ -1281,6 +1283,8 @@ msgid ""
 "The following requested items from Purchase Request %(request_name)s have "
 "now been received in %(location_name)s using Picking %(picking_name)s:"
 msgstr ""
+"%(request_name)s satınalma talebindeki şu kalemler %(picking_name)s "
+"transferiyle %(location_name)s konumunda teslim alındı:"
 
 #. module: purchase_request
 #. odoo-python
@@ -1289,6 +1293,8 @@ msgid ""
 "The following requested items from Purchase Request %(request_name)s "
 "requested by %(requestor)s have now been received in %(location_name)s:"
 msgstr ""
+"%(requestor)s tarafından istenen %(request_name)s satınalma talebindeki şu "
+"kalemler %(location_name)s konumunda teslim alındı:"
 
 #. module: purchase_request
 #. odoo-python
@@ -1297,6 +1303,8 @@ msgid ""
 "The following requested services from Purchase Request %(request_name)s "
 "requested by %(requestor)s have now been received:"
 msgstr ""
+"%(requestor)s tarafından istenen %(request_name)s satınalma talebindeki şu "
+"hizmetler teslim alındı:"
 
 #. module: purchase_request
 #. odoo-python
@@ -1328,7 +1336,7 @@ msgstr "Onaylanacak"
 #. module: purchase_request
 #: model_terms:ir.ui.view,arch_db:purchase_request.view_purchase_request_search
 msgid "Today Activities"
-msgstr ""
+msgstr "Bugünkü Aktiviteler"
 
 #. module: purchase_request
 #: model:ir.model.fields,field_description:purchase_request.field_purchase_request__estimated_cost
@@ -1427,7 +1435,7 @@ msgstr ""
 msgid ""
 "You can't request an approval for a purchase request which is empty. (%"
 "(name)s)"
-msgstr ""
+msgstr "Boş bir satınalma talebi için onay istenemez. (%(name)s)"
 
 #. module: purchase_request
 #. odoo-python
