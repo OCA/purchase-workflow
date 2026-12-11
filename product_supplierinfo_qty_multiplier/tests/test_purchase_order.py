@@ -3,7 +3,7 @@
 from odoo.tests import Form, common
 
 
-class TestPurchaseOrder(common.TransactionCase):
+class TestPurchaseOrder(common.SavepointCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()

@@ -4,3 +4,5 @@
   * Pedro M. Baeza
 
 * Sylvain LE GAL (https://twitter.com/legalsylvain)
+
+* `Thomas Arbib <https://github.com/tarbib>`_
