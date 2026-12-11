@@ -1,6 +1,6 @@
 [project]
 name = "odoo-addons-oca-purchase-workflow"
-version = "19.0.20261117.0"
+version = "19.0.20261211.0"
 dependencies = [
     "odoo-addon-account_fiscal_position_allowed_journal_purchase==19.0.*",
     "odoo-addon-partner_supplierinfo_smartbutton==19.0.*",
@@ -24,6 +24,7 @@ dependencies = [
     "odoo-addon-purchase_no_rfq==19.0.*",
     "odoo-addon-purchase_order_approved==19.0.*",
     "odoo-addon-purchase_order_archive==19.0.*",
+    "odoo-addon-purchase_order_etd_eta==19.0.*",
     "odoo-addon-purchase_order_general_discount==19.0.*",
     "odoo-addon-purchase_order_line_deep_sort==19.0.*",
     "odoo-addon-purchase_order_line_description==19.0.*",
