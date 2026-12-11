@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Copyright 2026 Akretion France (https://www.akretion.com/)
+  @author Alexis de Lattre <alexis.delattre@akretion.com>
+  License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+-->
+<odoo>
+
+<record id="purchase_order_line_tree" model="ir.ui.view">
+    <field name="model">purchase.order.line</field>
+    <field name="inherit_id" ref="purchase.purchase_order_line_tree" />
+    <field name="arch" type="xml">
+        <field name="price_subtotal" position="after">
+            <field
+                    name="price_subtotal_company_currency"
+                    groups="base.group_multi_currency"
+                    optional="hide"
+                />
+            <field
+                    name="price_unit_company_currency"
+                    groups="base.group_multi_currency"
+                    optional="hide"
+                />
+            <field name="company_currency_id" invisible="1" />
+        </field>
+    </field>
+</record>
+
+</odoo>
