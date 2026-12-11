@@ -13,3 +13,10 @@ class PurchaseOrderLine(models.Model):
         if product_lang.description_purchase:
             name = product_lang.description_purchase
         return name
+
+    def _compute_label(self):
+        super()._compute_label()
+        # The core puts the product reference and name before the description:
+        # keep only the description, as the printed orders show the label
+        for line in self.filtered(lambda line: line.product_id and line.name):
+            line.label = line.name

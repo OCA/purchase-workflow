@@ -24,6 +24,7 @@ class TestPurchaseOrderLineDescription(BaseCommon):
         cls.product = cls.env["product.product"].create(
             {
                 "name": "Product",
+                "default_code": "REF-1",
                 "standard_price": 10,
                 "description_purchase": "description for purchase",
             }
@@ -63,6 +64,26 @@ class TestPurchaseOrderLineDescription(BaseCommon):
         self.assertEqual(
             self.product.description_purchase, self.order.order_line[0].name
         )
+
+    def test_label_is_the_description(self):
+        line = self.order.order_line[0]
+        line.sudo().onchange_product_id()
+        self.assertEqual(line.label, "description for purchase")
+        # Without a description, the label still shows the product
+        line.sudo().name = False
+        self.assertEqual(line.label, "[REF-1] Product")
+
+    def test_reports_print_description_only(self):
+        # The printed order must not start with the product reference and name
+        self.order.order_line[0].sudo().onchange_product_id()
+        report = self.env["ir.actions.report"]
+        for report_name in (
+            "purchase.report_purchaseorder",
+            "purchase.report_purchasequotation",
+        ):
+            html = report._render_qweb_html(report_name, self.order.ids)[0].decode()
+            self.assertIn("description for purchase", html)
+            self.assertNotIn("REF-1", html)
 
     def test_translated_description(self):
         """PO description rendered in supplier lang."""
