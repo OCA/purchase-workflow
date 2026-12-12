@@ -1,0 +1,1 @@
+odoo-addon-purchase_order_approval_block @ git+https://github.com/OCA/purchase-workflow.git@refs/pull/3340/head#subdirectory=purchase_order_approval_block
