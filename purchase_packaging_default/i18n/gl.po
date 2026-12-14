@@ -6,49 +6,62 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 23:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: purchase_packaging_default
 #: model_terms:ir.ui.view,arch_db:purchase_packaging_default.res_config_settings_view_form_purchase
+#, fuzzy
 msgid ""
 "Assign the first packaging found in product configuration to purchase order"
 msgstr ""
+"Asignar ao pedido de compra o primeiro empaquetado que se atope na "
+"configuración do produto"
 
 #. module: purchase_packaging_default
 #: model:ir.model,name:purchase_packaging_default.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: purchase_packaging_default
 #: model:ir.model.fields,help:purchase_packaging_default.field_res_company__purchase_packaging_default_enabled
 #: model:ir.model.fields,help:purchase_packaging_default.field_res_config_settings__purchase_packaging_default_enabled
+#, fuzzy
 msgid ""
 "In purchase order line get 1st packaging found in product configuration"
 msgstr ""
+"Na liña do pedido de compra, tomar o primeiro empaquetado que se atope na "
+"configuración do produto"
 
 #. module: purchase_packaging_default
 #: model:ir.model,name:purchase_packaging_default.model_res_config_settings
+#, fuzzy
 msgid "Procurement purchase grouping settings"
-msgstr ""
+msgstr "Axustes da agrupación de compras de aprovisionamento"
 
 #. module: purchase_packaging_default
 #: model:ir.model,name:purchase_packaging_default.model_product_packaging
+#, fuzzy
 msgid "Product Packaging"
-msgstr ""
+msgstr "Embalaxe do produto"
 
 #. module: purchase_packaging_default
 #: model:ir.model,name:purchase_packaging_default.model_purchase_order_line
+#, fuzzy
 msgid "Purchase Order Line"
-msgstr ""
+msgstr "Liña de pedido de compra"
 
 #. module: purchase_packaging_default
 #: model:ir.model.fields,field_description:purchase_packaging_default.field_res_company__purchase_packaging_default_enabled
 #: model:ir.model.fields,field_description:purchase_packaging_default.field_res_config_settings__purchase_packaging_default_enabled
+#, fuzzy
 msgid "Purchase Packaging Default Enabled"
-msgstr ""
+msgstr "Empaquetado de compra predeterminado activado"
