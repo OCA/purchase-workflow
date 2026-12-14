@@ -6,81 +6,94 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 23:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: purchase_vendor_promotion
 #: model:ir.model.fields,field_description:purchase_vendor_promotion.field_stock_route__force_vendor_with_best_promotion
+#, fuzzy
 msgid "Force Vendor With Best Promotion"
-msgstr ""
+msgstr "Forzar o provedor coa mellor promoción"
 
 #. module: purchase_vendor_promotion
 #: model:ir.model.fields,help:purchase_vendor_promotion.field_stock_route__force_vendor_with_best_promotion
+#, fuzzy
 msgid "Force the orderpoint to use the vendor with the best promotion."
-msgstr ""
+msgstr "Forzar o punto de pedido a usar o provedor coa mellor promoción."
 
 #. module: purchase_vendor_promotion
 #: model:ir.model,name:purchase_vendor_promotion.model_stock_route
+#, fuzzy
 msgid "Inventory Routes"
-msgstr ""
+msgstr "Rutas de inventario"
 
 #. module: purchase_vendor_promotion
 #: model:ir.model,name:purchase_vendor_promotion.model_stock_warehouse_orderpoint
+#, fuzzy
 msgid "Minimum Inventory Rule"
-msgstr ""
+msgstr "Regra de inventario mínimo"
 
 #. module: purchase_vendor_promotion
 #: model:ir.model.fields,help:purchase_vendor_promotion.field_purchase_order_line__is_promotion
+#, fuzzy
 msgid "Price was calculated based on a vendor promotion."
-msgstr ""
+msgstr "O prezo calculouse a partir dunha promoción do provedor."
 
 #. module: purchase_vendor_promotion
 #: model:ir.model.fields,field_description:purchase_vendor_promotion.field_stock_warehouse_orderpoint__supplier_id
+#, fuzzy
 msgid "Product Supplier"
-msgstr ""
+msgstr "Provedor do produto"
 
 #. module: purchase_vendor_promotion
 #: model:ir.model.fields,field_description:purchase_vendor_promotion.field_product_supplierinfo__is_promotion
 #: model:ir.model.fields,field_description:purchase_vendor_promotion.field_purchase_order_line__is_promotion
 #: model:ir.model.fields,field_description:purchase_vendor_promotion.field_stock_warehouse_orderpoint__promotion_period
+#, fuzzy
 msgid "Promotion"
-msgstr ""
+msgstr "Promoción"
 
 #. module: purchase_vendor_promotion
 #: model:ir.model.fields,field_description:purchase_vendor_promotion.field_stock_warehouse_orderpoint__promotion_date_end
+#, fuzzy
 msgid "Promotion Date End"
-msgstr ""
+msgstr "Data de fin da promoción"
 
 #. module: purchase_vendor_promotion
 #: model:ir.model.fields,field_description:purchase_vendor_promotion.field_stock_warehouse_orderpoint__promotion_date_start
+#, fuzzy
 msgid "Promotion Date Start"
-msgstr ""
+msgstr "Data de inicio da promoción"
 
 #. module: purchase_vendor_promotion
 #. odoo-python
 #: code:addons/purchase_vendor_promotion/models/product_supplierinfo.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Promotion start date must be before end date."
-msgstr ""
+msgstr "A data de inicio da promoción debe ser anterior á data de fin."
 
 #. module: purchase_vendor_promotion
 #: model:ir.model,name:purchase_vendor_promotion.model_purchase_order_line
+#, fuzzy
 msgid "Purchase Order Line"
-msgstr ""
+msgstr "Liña de pedido de compra"
 
 #. module: purchase_vendor_promotion
 #: model:ir.model,name:purchase_vendor_promotion.model_product_supplierinfo
+#, fuzzy
 msgid "Supplier Pricelist"
-msgstr ""
+msgstr "Tarifa do provedor"
 
 #. module: purchase_vendor_promotion
 #. odoo-python
 #: code:addons/purchase_vendor_promotion/models/product_supplierinfo.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Vendor promotion requires start and end dates."
-msgstr ""
+msgstr "A promoción do provedor require datas de inicio e fin."
