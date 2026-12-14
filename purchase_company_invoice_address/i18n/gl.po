@@ -6,36 +6,43 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 23:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: purchase_company_invoice_address
 #: model_terms:ir.ui.view,arch_db:purchase_company_invoice_address.report_company_invoice_address
+#, fuzzy
 msgid "<strong>Invoicing address:</strong>"
-msgstr ""
+msgstr "<strong>Enderezo de facturación:</strong>"
 
 #. module: purchase_company_invoice_address
 #: model:ir.model.fields,help:purchase_company_invoice_address.field_purchase_order__company_invoice_address_id
+#, fuzzy
 msgid ""
 "Address of your own company to which the vendor should send the invoice."
-msgstr ""
+msgstr "Enderezo da súa propia empresa ao que o provedor debe enviar a factura."
 
 #. module: purchase_company_invoice_address
 #: model:ir.model.fields,field_description:purchase_company_invoice_address.field_purchase_order__company_invoice_address_id
+#, fuzzy
 msgid "Company Invoice Address"
-msgstr ""
+msgstr "Enderezo de facturación da empresa"
 
 #. module: purchase_company_invoice_address
 #: model:ir.model.fields,field_description:purchase_company_invoice_address.field_purchase_order__company_partner_id
+#, fuzzy
 msgid "Partner"
-msgstr ""
+msgstr "Contacto"
 
 #. module: purchase_company_invoice_address
 #: model:ir.model,name:purchase_company_invoice_address.model_purchase_order
+#, fuzzy
 msgid "Purchase Order"
-msgstr ""
+msgstr "Pedido de compra"
