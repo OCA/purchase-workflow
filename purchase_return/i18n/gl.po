@@ -6,27 +6,32 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 23:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: purchase_return
 #: model:ir.actions.report,print_report_name:purchase_return.report_purchase_return_order
+#, fuzzy
 msgid "'Purchase Return - %s' % (object.name)"
-msgstr ""
+msgstr "'Devolución de compra - %s' % (object.name)"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.track_po_line_qty_received_template
 #: model_terms:ir.ui.view,arch_db:purchase_return.track_po_line_template
+#, fuzzy
 msgid "-&gt;"
-msgstr ""
+msgstr "-&gt;"
 
 #. module: purchase_return
 #: model:mail.template,body_html:purchase_return.email_template_edi_purchase_return
+#, fuzzy
 msgid ""
 "<div style=\"margin: 0px; padding: 0px;\">\n"
 "    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
@@ -47,738 +52,917 @@ msgid ""
 "    </p>\n"
 "</div>"
 msgstr ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"        Estimado/a <t t-out=\"object.partner_id.name or ''\">Brandon "
+"Freeman</t>\n"
+"        <t t-if=\"object.partner_id.parent_id\">\n"
+"            (<t t-out=\"object.partner_id.parent_id.name or ''\">Azure "
+"Interior</t>)\n"
+"        </t>\n"
+"        <br><br>\n"
+"        Aquí ten en anexo a orde de devolución <span style=\"font-"
+"weight:bold;\" t-out=\"object.name or ''\">P00015</span>\n"
+"        <t t-if=\"object.partner_ref\">\n"
+"            coa referencia: <t t-out=\"object.partner_ref or ''\">REF_XXX</t>"
+"\n"
+"        </t>\n"
+"        de <t t-out=\"object.company_id.name or ''\">YourCompany</t>.\n"
+"        <br><br>\n"
+"        Se ten algunha dúbida, non dubide en contactar connosco.\n"
+"        <br><br>\n"
+"        Un saúdo,\n"
+"    </p>\n"
+"</div>"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_form
+#, fuzzy
 msgid ""
 "<span class=\"o_form_label\" attrs=\"{'invisible': [('state','not in',('draft','sent'))]}\">Draft </span>\n"
 "                        <span class=\"o_form_label\" attrs=\"{'invisible': [('state','in',('draft','sent'))]}\">Purchase Return Order </span>"
 msgstr ""
+"<span class=\"o_form_label\" attrs=\"{'invisible': [('state','not in',"
+"('draft','sent'))]}\">Borrador </span>\n"
+"                        <span class=\"o_form_label\" attrs=\"{'invisible': ["
+"('state','in',('draft','sent'))]}\">Orde de devolución de compra </span>"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.report_purchasereturnorder_document
+#, fuzzy
 msgid "<strong class=\"mr16\">Subtotal</strong>"
-msgstr ""
+msgstr "<strong class=\"mr16\">Subtotal</strong>"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.report_purchasereturnorder_document
+#, fuzzy
 msgid "<strong>Amount</strong>"
-msgstr ""
+msgstr "<strong>Importe</strong>"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.report_purchasereturnorder_document
+#, fuzzy
 msgid "<strong>Date Req.</strong>"
-msgstr ""
+msgstr "<strong>Chegada prevista</strong>"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.report_purchasereturnorder_document
+#, fuzzy
 msgid "<strong>Description</strong>"
-msgstr ""
+msgstr "<strong>Descrición</strong>"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.report_purchasereturnorder_document
+#, fuzzy
 msgid "<strong>Order Date:</strong>"
-msgstr ""
+msgstr "<strong>Data do pedido:</strong>"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.report_purchasereturnorder_document
+#, fuzzy
 msgid "<strong>Purchase Representative:</strong>"
-msgstr ""
+msgstr "<strong>Representante de compra:</strong>"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.report_purchasereturnorder_document
+#, fuzzy
 msgid "<strong>Qty</strong>"
-msgstr ""
+msgstr "<strong>Cant.</strong>"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.report_purchasereturnorder_document
+#, fuzzy
 msgid "<strong>Shipping address:</strong>"
-msgstr ""
+msgstr "<strong>Enderezo de envío:</strong>"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.report_purchasereturnorder_document
+#, fuzzy
 msgid "<strong>Subtotal</strong>"
-msgstr ""
+msgstr "<strong>Subtotal</strong>"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.report_purchasereturnorder_document
+#, fuzzy
 msgid "<strong>Taxes</strong>"
-msgstr ""
+msgstr "<strong>Impostos</strong>"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.track_po_line_template
+#, fuzzy
 msgid "<strong>The ordered quantity has been updated.</strong>"
-msgstr ""
+msgstr "<strong>A cantidade pedida foi actualizada.</strong>"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.track_po_line_qty_received_template
+#, fuzzy
 msgid "<strong>The received quantity has been updated.</strong>"
-msgstr ""
+msgstr "<strong>A cantidade recibida foi actualizada.</strong>"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.report_purchasereturnorder_document
+#, fuzzy
 msgid "<strong>Total</strong>"
-msgstr ""
+msgstr "<strong>Total</strong>"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.report_purchasereturnorder_document
+#, fuzzy
 msgid "<strong>Unit Price</strong>"
-msgstr ""
+msgstr "<strong>Prezo unitario</strong>"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.report_purchasereturnorder_document
+#, fuzzy
 msgid "<strong>Your Order Reference:</strong>"
-msgstr ""
+msgstr "<strong>Referencia do seu pedido:</strong>"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__access_warning
+#, fuzzy
 msgid "Access warning"
-msgstr ""
+msgstr "Advertencia de acceso"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__message_needaction
+#, fuzzy
 msgid "Action Needed"
-msgstr ""
+msgstr "Acción necesaria"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__activity_ids
+#, fuzzy
 msgid "Activities"
-msgstr ""
+msgstr "Actividades"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__activity_exception_decoration
+#, fuzzy
 msgid "Activity Exception Decoration"
-msgstr ""
+msgstr "Indicador de excepción de actividade"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__activity_state
+#, fuzzy
 msgid "Activity State"
-msgstr ""
+msgstr "Estado da actividade"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__activity_type_icon
+#, fuzzy
 msgid "Activity Type Icon"
-msgstr ""
+msgstr "Icona do tipo de actividade"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_form
+#, fuzzy
 msgid "Add a note"
-msgstr ""
+msgstr "Engadir unha nota"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_form
+#, fuzzy
 msgid "Add a product"
-msgstr ""
+msgstr "Engadir un produto"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_form
+#, fuzzy
 msgid "Add a section"
-msgstr ""
+msgstr "Engadir unha sección"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order_line__account_analytic_id
+#, fuzzy
 msgid "Analytic Account"
-msgstr ""
+msgstr "Conta analítica"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_form
+#, fuzzy
 msgid "Approve Order"
-msgstr ""
+msgstr "Aprobar pedido"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__message_attachment_count
+#, fuzzy
 msgid "Attachment Count"
-msgstr ""
+msgstr "Número de ficheiros adxuntos"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.view_move_form_inherit_repair_vendor_refund
+#, fuzzy
 msgid "Auto-Complete Return Order"
-msgstr ""
+msgstr "Completar automaticamente a orde de devolución"
 
 #. module: purchase_return
 #: model:ir.model.fields,help:purchase_return.field_account_bank_statement_line__purchase_return_id
 #: model:ir.model.fields,help:purchase_return.field_account_move__purchase_return_id
 #: model:ir.model.fields,help:purchase_return.field_account_payment__purchase_return_id
+#, fuzzy
 msgid "Auto-complete from a past purchase return order."
 msgstr ""
+"Completar automaticamente desde unha orde de devolución de compra anterior."
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__invoice_count
+#, fuzzy
 msgid "Bill Count"
-msgstr ""
+msgstr "Número de facturas"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order_line__invoice_lines
+#, fuzzy
 msgid "Bill Lines"
-msgstr ""
+msgstr "Liñas de factura"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.track_po_line_template
+#, fuzzy
 msgid "Billed Quantity:"
-msgstr ""
+msgstr "Cantidade facturada:"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__invoice_status
+#, fuzzy
 msgid "Billing Status"
-msgstr ""
+msgstr "Estado de facturación"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__invoice_ids
+#, fuzzy
 msgid "Bills"
-msgstr ""
+msgstr "Facturas"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_view_search
+#, fuzzy
 msgid "Bills Received"
-msgstr ""
+msgstr "Facturas recibidas"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_form
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: purchase_return
 #: model:ir.model.fields.selection,name:purchase_return.selection__purchase_return_order__state__cancel
+#, fuzzy
 msgid "Cancelled"
-msgstr ""
+msgstr "Cancelado"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.report_purchasereturnorder_document
+#, fuzzy
 msgid ""
 "Cancelled Purchase Return Order\n"
 "                #"
 msgstr ""
+"Orde de devolución de compra cancelada\n"
+"                #"
 
 #. module: purchase_return
 #. odoo-python
 #: code:addons/purchase_return/models/purchase_return_order_line.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Cannot delete a purchase order line which is in state '%s'."
 msgstr ""
+"Non se pode eliminar unha liña de pedido de compra que estea no estado '%s'."
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order_line__product_uom_category_id
+#, fuzzy
 msgid "Category"
-msgstr ""
+msgstr "Categoría"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__company_id
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order_line__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: purchase_return
 #. odoo-python
 #: code:addons/purchase_return/models/purchase_return_order.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Compose Email"
-msgstr ""
+msgstr "Redactar correo electrónico"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_form
+#, fuzzy
 msgid "Confirm Return Order"
-msgstr ""
+msgstr "Confirmar a orde de devolución"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__date_approve
+#, fuzzy
 msgid "Confirmation Date"
-msgstr ""
+msgstr "Data de confirmación"
 
 #. module: purchase_return
 #: model:ir.model.fields,help:purchase_return.field_purchase_return_order_line__product_uom_category_id
+#, fuzzy
 msgid ""
 "Conversion between Units of Measure can only occur if they belong to the "
 "same category. The conversion will be made based on the ratios."
 msgstr ""
+"A conversión entre unidades de medida só pode producirse se pertencen á "
+"mesma categoría. A conversión basearase nos factores establecidos."
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_form
+#, fuzzy
 msgid "Create Refund"
-msgstr ""
+msgstr "Crear rectificativa"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__create_uid
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order_line__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__create_date
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order_line__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__currency_id
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order_line__currency_id
+#, fuzzy
 msgid "Currency"
-msgstr ""
+msgstr "Moeda"
 
 #. module: purchase_return
 #: model:ir.model.fields,help:purchase_return.field_purchase_return_order__access_url
+#, fuzzy
 msgid "Customer Portal URL"
-msgstr ""
+msgstr "URL do portal de cliente"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_form
+#, fuzzy
 msgid "Define your terms and conditions ..."
-msgstr ""
+msgstr "Defina os seus termos e condicións ..."
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order_line__date_planned
+#, fuzzy
 msgid "Delivery Date"
-msgstr ""
+msgstr "Data de entrega"
 
 #. module: purchase_return
 #: model:ir.model.fields,help:purchase_return.field_purchase_return_order_line__date_planned
+#, fuzzy
 msgid ""
 "Delivery date expected from vendor. This date respectively defaults to "
 "vendor pricelist lead time then today's date."
 msgstr ""
+"Data de entrega prevista polo provedor. Esta data toma como valor "
+"predeterminado o prazo de entrega da tarifa do provedor e, despois, a data "
+"actual."
 
 #. module: purchase_return
 #: model:ir.model.fields,help:purchase_return.field_purchase_return_order__date_planned
+#, fuzzy
 msgid ""
 "Delivery date to return to the vendor. This date is used to determine "
 "expected shipment of products."
 msgstr ""
+"Data de entrega para devolver ao provedor. Esta data úsase para determinar a "
+"expedición prevista dos produtos."
 
 #. module: purchase_return
 #: model:ir.model.fields,help:purchase_return.field_purchase_return_order__date_order
 #: model:ir.model.fields,help:purchase_return.field_purchase_return_order_line__date_order
+#, fuzzy
 msgid ""
 "Depicts the date within which the Quotation should be confirmed and "
 "converted into a purchase order."
 msgstr ""
+"Representa a data na que a solicitude de orzamento debe validarse e "
+"converterse nun pedido de compra."
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order_line__name
+#, fuzzy
 msgid "Description"
-msgstr ""
+msgstr "Descrición"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__display_name
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order_line__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order_line__display_type
+#, fuzzy
 msgid "Display Type"
-msgstr ""
+msgstr "Tipo de visualización"
 
 #. module: purchase_return
 #: model:ir.model.fields.selection,name:purchase_return.selection__purchase_return_order__state__draft
+#, fuzzy
 msgid "Draft"
-msgstr ""
+msgstr "Borrador"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.view_purchase_return_order_filter
+#, fuzzy
 msgid "Drafts"
-msgstr ""
+msgstr "Borradores"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__dest_address_id
+#, fuzzy
 msgid "Drop Ship Address"
-msgstr ""
+msgstr "Enderezo de envío directo"
 
 #. module: purchase_return
 #. odoo-python
 #: code:addons/purchase_return/models/purchase_return_order_line.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Extra line with %s "
-msgstr ""
+msgstr "Liña adicional con %s "
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__fiscal_position_id
+#, fuzzy
 msgid "Fiscal Position"
-msgstr ""
+msgstr "Posición fiscal"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__message_follower_ids
+#, fuzzy
 msgid "Followers"
-msgstr ""
+msgstr "Seguidores"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__message_partner_ids
+#, fuzzy
 msgid "Followers (Partners)"
-msgstr ""
+msgstr "Seguidores (Contactos)"
 
 #. module: purchase_return
 #: model:ir.model.fields,help:purchase_return.field_purchase_return_order__activity_type_icon
+#, fuzzy
 msgid "Font awesome icon e.g. fa-tasks"
-msgstr ""
+msgstr "Icona de Font Awesome p. ex. fa-tasks"
 
 #. module: purchase_return
 #: model:ir.model.constraint,message:purchase_return.constraint_purchase_return_order_line_non_accountable_null_fields
+#, fuzzy
 msgid "Forbidden values on non-accountable purchase return order line"
 msgstr ""
+"Valores non permitidos nunha liña de orde de devolución de compra non "
+"contabilizable"
 
 #. module: purchase_return
 #: model:ir.model.fields.selection,name:purchase_return.selection__purchase_return_order__invoice_status__invoiced
+#, fuzzy
 msgid "Fully Refunded"
-msgstr ""
+msgstr "Reembolsada por completo"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_view_search
 #: model_terms:ir.ui.view,arch_db:purchase_return.view_purchase_return_order_filter
+#, fuzzy
 msgid "Future Activities"
-msgstr ""
+msgstr "Actividades futuras"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_line_search
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_view_search
 #: model_terms:ir.ui.view,arch_db:purchase_return.view_purchase_return_order_filter
+#, fuzzy
 msgid "Group By"
-msgstr ""
+msgstr "Agrupar por"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__has_message
+#, fuzzy
 msgid "Has Message"
-msgstr ""
+msgstr "Ten unha mensaxe"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_line_search
+#, fuzzy
 msgid "Hide cancelled lines"
-msgstr ""
+msgstr "Ocultar liñas canceladas"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__id
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order_line__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__activity_exception_icon
+#, fuzzy
 msgid "Icon"
-msgstr ""
+msgstr "Icona"
 
 #. module: purchase_return
 #: model:ir.model.fields,help:purchase_return.field_purchase_return_order__activity_exception_icon
+#, fuzzy
 msgid "Icon to indicate an exception activity."
-msgstr ""
+msgstr "Icona para indicar unha actividade de excepción."
 
 #. module: purchase_return
 #: model:ir.model.fields,help:purchase_return.field_purchase_return_order__message_needaction
+#, fuzzy
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Se está marcada, hai novas mensaxes que requiren a súa atención."
 
 #. module: purchase_return
 #: model:ir.model.fields,help:purchase_return.field_purchase_return_order__message_has_error
+#, fuzzy
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "Se está marcada, algunhas mensaxes teñen erro de envío."
 
 #. module: purchase_return
 #. odoo-python
 #: code:addons/purchase_return/models/purchase_return_order.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "In order to delete a purchase order, you must cancel it first."
-msgstr ""
+msgstr "Para eliminar un pedido de compra, debe cancelalo primeiro."
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__incoterm_id
+#, fuzzy
 msgid "Incoterm"
-msgstr ""
+msgstr "Incoterm"
 
 #. module: purchase_return
 #: model:ir.model.fields,help:purchase_return.field_purchase_return_order__incoterm_id
+#, fuzzy
 msgid ""
 "International Commercial Terms are a series of predefined commercial terms "
 "used in international transactions."
 msgstr ""
+"Os termos de comercio internacional son unha serie de condicións comerciais "
+"usadas nas transaccións internacionais."
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__message_is_follower
+#, fuzzy
 msgid "Is Follower"
-msgstr ""
+msgstr "É seguidor"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__date_planned
+#, fuzzy
 msgid "Issue Date"
-msgstr ""
+msgstr "Data de emisión"
 
 #. module: purchase_return
 #: model:ir.model,name:purchase_return.model_account_move
+#, fuzzy
 msgid "Journal Entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: purchase_return
 #: model:ir.model,name:purchase_return.model_account_move_line
+#, fuzzy
 msgid "Journal Item"
-msgstr ""
+msgstr "Apunte contable"
 
 #. module: purchase_return
 #: model:ir.model.fields,help:purchase_return.field_product_category__property_account_vendor_return_categ_id
 #: model:ir.model.fields,help:purchase_return.field_product_product__property_account_vendor_return_id
 #: model:ir.model.fields,help:purchase_return.field_product_template__property_account_vendor_return_id
+#, fuzzy
 msgid ""
 "Keep this field empty to use the default value from the product category."
 msgstr ""
+"Manteña este campo baleiro para usar o valor predeterminado da categoría do "
+"produto."
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order____last_update
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order_line____last_update
+#, fuzzy
 msgid "Last Modified on"
-msgstr ""
+msgstr "Última modificación o"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__write_uid
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order_line__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__write_date
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order_line__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.view_purchase_return_order_filter
+#, fuzzy
 msgid "Late"
-msgstr ""
+msgstr "Atrasado"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_view_search
 #: model_terms:ir.ui.view,arch_db:purchase_return.view_purchase_return_order_filter
+#, fuzzy
 msgid "Late Activities"
-msgstr ""
+msgstr "Actividades atrasadas"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_form
+#, fuzzy
 msgid "Lock"
-msgstr ""
+msgstr "Bloquear"
 
 #. module: purchase_return
 #: model:ir.model.fields.selection,name:purchase_return.selection__purchase_return_order__state__done
+#, fuzzy
 msgid "Locked"
-msgstr ""
+msgstr "Bloqueado"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__message_main_attachment_id
+#, fuzzy
 msgid "Main Attachment"
-msgstr ""
+msgstr "Anexos principais"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_line_form2
+#, fuzzy
 msgid "Manual Invoices"
-msgstr ""
+msgstr "Facturas manuais"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__message_has_error
+#, fuzzy
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Erro de envío de mensaxe"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__message_ids
+#, fuzzy
 msgid "Messages"
-msgstr ""
+msgstr "Mensaxes"
 
 #. module: purchase_return
 #: model:ir.model.constraint,message:purchase_return.constraint_purchase_return_order_line_accountable_required_fields
+#, fuzzy
 msgid "Missing required fields on accountable purchase return order line."
 msgstr ""
+"Faltan campos obrigatorios nunha liña de orde de devolución de compra "
+"contabilizable."
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__my_activity_date_deadline
+#, fuzzy
 msgid "My Activity Deadline"
-msgstr ""
+msgstr "Data límite da miña actividade"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_view_search
+#, fuzzy
 msgid "My Orders"
-msgstr ""
+msgstr "Os meus pedidos"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.view_purchase_return_order_filter
+#, fuzzy
 msgid "My Purchase Returns"
-msgstr ""
+msgstr "As miñas devolucións de compra"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_form
+#, fuzzy
 msgid "Name, TIN, Email, or Reference"
-msgstr ""
+msgstr "Nome, NIF, correo electrónico ou referencia"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__activity_date_deadline
+#, fuzzy
 msgid "Next Activity Deadline"
-msgstr ""
+msgstr "Data límite da seguinte actividade"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__activity_summary
+#, fuzzy
 msgid "Next Activity Summary"
-msgstr ""
+msgstr "Resumo da seguinte actividade"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__activity_type_id
+#, fuzzy
 msgid "Next Activity Type"
-msgstr ""
+msgstr "Tipo da seguinte actividade"
 
 #. module: purchase_return
 #: model_terms:ir.actions.act_window,help:purchase_return.purchase_return_form_action
+#, fuzzy
 msgid "No purchase order found. Let's create one!"
-msgstr ""
+msgstr "Non se atoparon pedidos de compra. Cremos un!"
 
 #. module: purchase_return
 #: model:ir.model.fields.selection,name:purchase_return.selection__purchase_return_order_line__display_type__line_note
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_form
+#, fuzzy
 msgid "Note"
-msgstr ""
+msgstr "Nota"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_form
+#, fuzzy
 msgid "Notes"
-msgstr ""
+msgstr "Notas"
 
 #. module: purchase_return
 #: model:ir.model.fields.selection,name:purchase_return.selection__purchase_return_order__invoice_status__no
+#, fuzzy
 msgid "Nothing to Refund"
-msgstr ""
+msgstr "Nada que reembolsar"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__message_needaction_counter
+#, fuzzy
 msgid "Number of Actions"
-msgstr ""
+msgstr "Número de accións"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__message_has_error_counter
+#, fuzzy
 msgid "Number of errors"
-msgstr ""
+msgstr "Número de erros"
 
 #. module: purchase_return
 #: model:ir.model.fields,help:purchase_return.field_purchase_return_order__message_needaction_counter
+#, fuzzy
 msgid "Number of messages requiring action"
-msgstr ""
+msgstr "Número de mensaxes que requiren unha acción"
 
 #. module: purchase_return
 #: model:ir.model.fields,help:purchase_return.field_purchase_return_order__message_has_error_counter
+#, fuzzy
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "Número de mensaxes con erro de envío"
 
 #. module: purchase_return
 #: model_terms:ir.actions.act_window,help:purchase_return.purchase_return_form_action
+#, fuzzy
 msgid ""
 "Once you ordered your products to your supplier, confirm your request for "
 "quotation and it will turn into a purchase order."
 msgstr ""
+"Unha vez que pedise os seus produtos ao seu provedor, confirme a súa "
+"solicitude de orzamento e converterase nun pedido de compra."
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_view_search
 #: model_terms:ir.ui.view,arch_db:purchase_return.view_purchase_return_order_filter
+#, fuzzy
 msgid "Order"
-msgstr ""
+msgstr "Pedido"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order_line__date_order
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_view_search
 #: model_terms:ir.ui.view,arch_db:purchase_return.view_purchase_return_order_filter
+#, fuzzy
 msgid "Order Date"
-msgstr ""
+msgstr "Data do pedido"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__date_order
+#, fuzzy
 msgid "Order Deadline"
-msgstr ""
+msgstr "Data límite do pedido"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__order_line
+#, fuzzy
 msgid "Order Lines"
-msgstr ""
+msgstr "Liñas do pedido"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__name
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order_line__order_id
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_line_search
+#, fuzzy
 msgid "Order Reference"
-msgstr ""
+msgstr "Referencia do pedido"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.track_po_line_template
+#, fuzzy
 msgid "Ordered Quantity:"
-msgstr ""
+msgstr "Cantidade pedida:"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_form
+#, fuzzy
 msgid "Other Information"
-msgstr ""
+msgstr "Outra información"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order_line__partner_id
+#, fuzzy
 msgid "Partner"
-msgstr ""
+msgstr "Contacto"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__payment_term_id
+#, fuzzy
 msgid "Payment Terms"
-msgstr ""
+msgstr "Condicións de pagamento"
 
 #. module: purchase_return
 #. odoo-python
 #: code:addons/purchase_return/models/purchase_return_order.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Please define an accounting purchase journal for the company %(scn)s "
 "(%(sci)s)."
-msgstr ""
+msgstr "Defina un diario de compras contable para a empresa %(scn)s (%(sci)s)."
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__access_url
+#, fuzzy
 msgid "Portal Access URL"
-msgstr ""
+msgstr "URL de acceso ao portal"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_form
+#, fuzzy
 msgid "Print Return"
-msgstr ""
+msgstr "Imprimir devolución"
 
 #. module: purchase_return
 #: model:ir.model,name:purchase_return.model_product_template
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__product_id
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order_line__product_id
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_line_search
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: purchase_return
 #: model:ir.model,name:purchase_return.model_product_category
+#, fuzzy
 msgid "Product Category"
-msgstr ""
+msgstr "Categoría de produto"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_form
+#, fuzzy
 msgid "Products"
-msgstr ""
+msgstr "Produtos"
 
 #. module: purchase_return
 #. odoo-python
 #: code:addons/purchase_return/models/purchase_return_order.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Purchase Order"
-msgstr ""
+msgstr "Pedido de compra"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_line_form2
+#, fuzzy
 msgid "Purchase Order Line"
-msgstr ""
+msgstr "Liña de pedido de compra"
 
 #. module: purchase_return
 #: model:ir.model.fields.selection,name:purchase_return.selection__purchase_return_order__state__purchase
+#, fuzzy
 msgid "Purchase Order Return"
-msgstr ""
+msgstr "Devolución de pedido de compra"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__user_id
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_view_search
 #: model_terms:ir.ui.view,arch_db:purchase_return.view_purchase_return_order_filter
+#, fuzzy
 msgid "Purchase Representative"
-msgstr ""
+msgstr "Representante de compra"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.report_purchasereturnorder_document
+#, fuzzy
 msgid ""
 "Purchase Return\n"
 "                Order #"
 msgstr ""
+"Devolución de compra\n"
+"                Orde #"
 
 #. module: purchase_return
 #: model:ir.actions.report,name:purchase_return.report_purchase_return_order
@@ -791,404 +975,489 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_graph
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_pivot
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_view_activity
+#, fuzzy
 msgid "Purchase Return Order"
-msgstr ""
+msgstr "Orde de devolución de compra"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.report_purchasereturnorder_document
+#, fuzzy
 msgid ""
 "Purchase Return Order\n"
 "                #"
 msgstr ""
+"Orde de devolución de compra\n"
+"                #"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.report_purchasereturnorder_document
+#, fuzzy
 msgid "Purchase Return Order #"
-msgstr ""
+msgstr "Orde de devolución de compra #"
 
 #. module: purchase_return
 #: model:ir.model,name:purchase_return.model_purchase_return_order_line
 #: model:ir.model.fields,field_description:purchase_return.field_account_move_line__purchase_return_line_id
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_form
+#, fuzzy
 msgid "Purchase Return Order Line"
-msgstr ""
+msgstr "Liña de orde de devolución de compra"
 
 #. module: purchase_return
 #: model:mail.template,name:purchase_return.email_template_edi_purchase_return
+#, fuzzy
 msgid "Purchase Return Order: Send"
-msgstr ""
+msgstr "Orde de devolución de compra: enviar"
 
 #. module: purchase_return
 #: model:ir.actions.act_window,name:purchase_return.purchase_return_form_action
 #: model:ir.ui.menu,name:purchase_return.menu_purchase_return_form_action
 #: model_terms:ir.ui.view,arch_db:purchase_return.view_purchase_return_order_filter
+#, fuzzy
 msgid "Purchase Return Orders"
-msgstr ""
+msgstr "Ordes de devolución de compra"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_product_category__property_account_vendor_return_categ_id
 #: model:ir.model.fields,field_description:purchase_return.field_product_product__property_account_vendor_return_id
 #: model:ir.model.fields,field_description:purchase_return.field_product_template__property_account_vendor_return_id
+#, fuzzy
 msgid "Purchase Returns Account"
-msgstr ""
+msgstr "Conta de devolucións de compra"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_view_search
+#, fuzzy
 msgid "Purchase orders that have been invoiced."
-msgstr ""
+msgstr "Pedidos de compra que foron facturados."
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_view_search
+#, fuzzy
 msgid "Purchase orders that include lines not invoiced."
-msgstr ""
+msgstr "Pedidos de compra que inclúen liñas non facturadas."
 
 #. module: purchase_return
 #: model:ir.model.fields,help:purchase_return.field_purchase_return_order__dest_address_id
+#, fuzzy
 msgid ""
 "Put an address if you want to return directly from the customer to the "
 "vendor. Otherwise, keep empty to deliver from your own company."
 msgstr ""
+"Indique un enderezo se quere devolver directamente do cliente ao provedor. "
+"Se non, déixeo baleiro para entregar desde a súa propia empresa."
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order_line__product_qty
+#, fuzzy
 msgid "Quantity"
-msgstr ""
+msgstr "Cantidade"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_form
+#, fuzzy
 msgid "Quantity:"
-msgstr ""
+msgstr "Cantidade:"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__currency_rate
+#, fuzzy
 msgid "Rate Currency"
-msgstr ""
+msgstr "Moeda do tipo de cambio"
 
 #. module: purchase_return
 #: model:ir.model.fields,help:purchase_return.field_purchase_return_order__currency_rate
+#, fuzzy
 msgid "Ratio between the purchase order currency and the company currency"
-msgstr ""
+msgstr "Precisión decimal entre a moeda da empresa e a do pedido de compra"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_form
+#, fuzzy
 msgid "Re-Send by Email"
-msgstr ""
+msgstr "Reenviar por correo electrónico"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.track_po_line_qty_received_template
 #: model_terms:ir.ui.view,arch_db:purchase_return.track_po_line_template
+#, fuzzy
 msgid "Received Quantity:"
-msgstr ""
+msgstr "Cantidade recibida:"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_tree
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_view_tree
+#, fuzzy
 msgid "Reference"
-msgstr ""
+msgstr "Referencia"
 
 #. module: purchase_return
 #: model:ir.model.fields,help:purchase_return.field_purchase_return_order__origin
+#, fuzzy
 msgid ""
 "Reference of the document that generated this purchase order request (e.g. a"
 " sales order)"
 msgstr ""
+"Referencia do documento que xerou esta solicitude de pedido de compra (por "
+"exemplo, un pedido de venda)"
 
 #. module: purchase_return
 #: model:ir.model.fields,help:purchase_return.field_purchase_return_order__partner_ref
+#, fuzzy
 msgid ""
 "Reference of the sales order or bid sent by the vendor. It's used to do the "
 "matching when you receive the products as this reference is usually written "
 "on the delivery order sent by your vendor."
 msgstr ""
+"Referencia do pedido de venda ou da oferta que enviou o provedor. Utilízase "
+"para conciliar o inventario ao recibir os produtos, xa que esta referencia "
+"adoita incluírse na nota de entrega que lle envía o seu provedor."
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order_line__refund_only
+#, fuzzy
 msgid "Refund only"
-msgstr ""
+msgstr "Só reembolso"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_form
+#, fuzzy
 msgid "Refunded"
-msgstr ""
+msgstr "Reembolsado"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order_line__qty_invoiced
+#, fuzzy
 msgid "Refunded Qty"
-msgstr ""
+msgstr "Ctd. rectificada"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_form
+#, fuzzy
 msgid "Refunded Quantity"
-msgstr ""
+msgstr "Cantidade reembolsada"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_form
+#, fuzzy
 msgid "Refunds and Outgoing Shipments"
-msgstr ""
+msgstr "Reembolsos e expedicións de saída"
 
 #. module: purchase_return
 #. odoo-python
 #: code:addons/purchase_return/models/purchase_return_order.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Request for Quotation"
-msgstr ""
+msgstr "Solicitude de orzamento"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__activity_user_id
+#, fuzzy
 msgid "Responsible User"
-msgstr ""
+msgstr "Usuario responsable"
 
 #. module: purchase_return
 #: model:mail.message.subtype,name:purchase_return.mt_return_approved
+#, fuzzy
 msgid "Return Approved"
-msgstr ""
+msgstr "Devolución aprobada"
 
 #. module: purchase_return
 #: model:mail.message.subtype,name:purchase_return.mt_return_confirmed
+#, fuzzy
 msgid "Return Confirmed"
-msgstr ""
+msgstr "Devolución confirmada"
 
 #. module: purchase_return
 #: model:mail.message.subtype,name:purchase_return.mt_return_done
+#, fuzzy
 msgid "Return Done"
-msgstr ""
+msgstr "Devolución feita"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.product_template_form_view
+#, fuzzy
 msgid "Returns"
-msgstr ""
+msgstr "Devolucións"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_view_search
+#, fuzzy
 msgid "Search Purchase Order"
-msgstr ""
+msgstr "Buscar pedido de compra"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.view_purchase_return_order_filter
+#, fuzzy
 msgid "Search Purchase Return Order"
-msgstr ""
+msgstr "Buscar pedido de devolución de compra"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_line_search
+#, fuzzy
 msgid "Search Return Purchase Order"
-msgstr ""
+msgstr "Buscar pedido de devolución de compra"
 
 #. module: purchase_return
 #: model:ir.model.fields.selection,name:purchase_return.selection__purchase_return_order_line__display_type__line_section
+#, fuzzy
 msgid "Section"
-msgstr ""
+msgstr "Sección"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_form
+#, fuzzy
 msgid "Section Name (eg. Products, Services)"
-msgstr ""
+msgstr "Nome da sección (p. ex., produtos, servizos)"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__access_token
+#, fuzzy
 msgid "Security Token"
-msgstr ""
+msgstr "Token de seguridade"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.view_move_form_inherit_repair_vendor_refund
+#, fuzzy
 msgid "Select a purchase return order"
-msgstr ""
+msgstr "Seleccione un pedido de devolución de compra"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_form
+#, fuzzy
 msgid "Send Return PO by Email"
-msgstr ""
+msgstr "Enviar pedido de devolución por correo electrónico"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_form
+#, fuzzy
 msgid "Send by Email"
-msgstr ""
+msgstr "Enviar por correo electrónico"
 
 #. module: purchase_return
 #: model:ir.model.fields.selection,name:purchase_return.selection__purchase_return_order__state__sent
+#, fuzzy
 msgid "Sent"
-msgstr ""
+msgstr "Enviado"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order_line__sequence
+#, fuzzy
 msgid "Sequence Line"
-msgstr ""
+msgstr "Liña de secuencia"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_form
+#, fuzzy
 msgid "Set to Draft"
-msgstr ""
+msgstr "Establecer como borrador"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_view_search
 #: model_terms:ir.ui.view,arch_db:purchase_return.view_purchase_return_order_filter
+#, fuzzy
 msgid "Show all records which has next action date is before today"
 msgstr ""
+"Mostrar todos os rexistros que teñen a próxima data de acción antes de hoxe"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__origin
+#, fuzzy
 msgid "Source Document"
-msgstr ""
+msgstr "Documento de orixe"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__state
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order_line__state
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_line_search
+#, fuzzy
 msgid "Status"
-msgstr ""
+msgstr "Estado"
 
 #. module: purchase_return
 #: model:ir.model.fields,help:purchase_return.field_purchase_return_order__activity_state
+#, fuzzy
 msgid ""
 "Status based on activities\n"
 "Overdue: Due date is already passed\n"
 "Today: Activity date is today\n"
 "Planned: Future activities."
 msgstr ""
+"Estado baseado en actividades\n"
+"Vencida: a data límite xa pasou\n"
+"Hoxe: a data límite é hoxe\n"
+"Planificada: actividades futuras."
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order_line__price_subtotal
+#, fuzzy
 msgid "Subtotal"
-msgstr ""
+msgstr "Subtotal"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order_line__price_tax
+#, fuzzy
 msgid "Tax"
-msgstr ""
+msgstr "Imposto"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__amount_tax
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order_line__taxes_id
 #: model_terms:ir.ui.view,arch_db:purchase_return.report_purchasereturnorder_document
+#, fuzzy
 msgid "Taxes"
-msgstr ""
+msgstr "Impostos"
 
 #. module: purchase_return
 #: model:ir.model.fields,help:purchase_return.field_purchase_return_order_line__display_type
+#, fuzzy
 msgid "Technical field for UX purpose."
-msgstr ""
+msgstr "Campo técnico para fins de usabilidade."
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__notes
+#, fuzzy
 msgid "Terms and Conditions"
-msgstr ""
+msgstr "Termos e condicións"
 
 #. module: purchase_return
 #. odoo-python
 #: code:addons/purchase_return/models/purchase_return_order.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "There is no invoiceable line. If a product has a control policy based on "
 "received quantity, please make sure that a quantity has been received."
 msgstr ""
+"Non hai ningunha liña facturable. Se un produto ten unha política de "
+"facturación baseada na cantidade recibida, asegúrese de que se recibise unha "
+"cantidade."
 
 #. module: purchase_return
 #. odoo-python
 #: code:addons/purchase_return/models/account_move.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "This vendor bill has been created from: %s"
-msgstr ""
+msgstr "Esta factura de provedor foi creada desde: %s"
 
 #. module: purchase_return
 #. odoo-python
 #: code:addons/purchase_return/models/account_move.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "This vendor bill has been modified from: %s"
-msgstr ""
+msgstr "Esta factura de provedor foi modificada desde: %s"
 
 #. module: purchase_return
 #: model:ir.model.fields.selection,name:purchase_return.selection__purchase_return_order__state__to_approve
 #: model_terms:ir.ui.view,arch_db:purchase_return.view_purchase_return_order_filter
+#, fuzzy
 msgid "To Approve"
-msgstr ""
+msgstr "A aprobar"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order_line__qty_to_invoice
+#, fuzzy
 msgid "To Invoice Quantity"
-msgstr ""
+msgstr "Cantidade a facturar"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_view_search
 #: model_terms:ir.ui.view,arch_db:purchase_return.view_purchase_return_order_filter
+#, fuzzy
 msgid "Today Activities"
-msgstr ""
+msgstr "Actividades de hoxe"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__amount_total
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order_line__price_total
+#, fuzzy
 msgid "Total"
-msgstr ""
+msgstr "Total"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order_line__product_uom_qty
+#, fuzzy
 msgid "Total Quantity"
-msgstr ""
+msgstr "Cantidade total"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_tree
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_view_tree
+#, fuzzy
 msgid "Total Untaxed amount"
-msgstr ""
+msgstr "Importe total sen impostos"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_tree
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_view_tree
+#, fuzzy
 msgid "Total amount"
-msgstr ""
+msgstr "Importe total"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order_line__product_type
+#, fuzzy
 msgid "Type"
-msgstr ""
+msgstr "Tipo"
 
 #. module: purchase_return
 #: model:ir.model.fields,help:purchase_return.field_purchase_return_order__activity_exception_decoration
+#, fuzzy
 msgid "Type of the exception activity on record."
-msgstr ""
+msgstr "Tipo de actividade de excepción no rexistro."
 
 #. module: purchase_return
 #. odoo-python
 #: code:addons/purchase_return/models/purchase_return_order.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Unable to cancel this purchase order return. You must first cancel the "
 "related vendor refunds."
 msgstr ""
+"Non é posíbel cancelar esta devolución de pedido de compra. Primeiro debe "
+"cancelar as facturas rectificativas de provedor relacionadas."
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order_line__price_unit
+#, fuzzy
 msgid "Unit Price"
-msgstr ""
+msgstr "Prezo unitario"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_form
+#, fuzzy
 msgid "Unit Price:"
-msgstr ""
+msgstr "Prezo unitario:"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order_line__product_uom
+#, fuzzy
 msgid "Unit of Measure"
-msgstr ""
+msgstr "Unidade de medida"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_form
+#, fuzzy
 msgid "Unlock"
-msgstr ""
+msgstr "Desbloquear"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_tree
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_view_tree
+#, fuzzy
 msgid "Untaxed"
-msgstr ""
+msgstr "Importe base"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__amount_untaxed
+#, fuzzy
 msgid "Untaxed Amount"
-msgstr ""
+msgstr "Base impoñible"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_form
+#, fuzzy
 msgid "UoM"
-msgstr ""
+msgstr "UdM"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__partner_id
@@ -1196,86 +1465,108 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_line_tree
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_view_search
 #: model_terms:ir.ui.view,arch_db:purchase_return.view_purchase_return_order_filter
+#, fuzzy
 msgid "Vendor"
-msgstr ""
+msgstr "Provedor"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__partner_ref
+#, fuzzy
 msgid "Vendor Reference"
-msgstr ""
+msgstr "Referencia do provedor"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_form
+#, fuzzy
 msgid "Vendor Refunds"
-msgstr ""
+msgstr "Facturas rectificativas de provedor"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.view_purchase_return_order_filter
+#, fuzzy
 msgid "Waiting"
-msgstr ""
+msgstr "En espera"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_view_search
+#, fuzzy
 msgid "Waiting Bills"
-msgstr ""
+msgstr "Facturas en espera"
 
 #. module: purchase_return
 #: model:ir.model.fields.selection,name:purchase_return.selection__purchase_return_order__invoice_status__to_invoice
+#, fuzzy
 msgid "Waiting Refunds"
-msgstr ""
+msgstr "Agardando facturas rectificativas"
 
 #. module: purchase_return
 #. odoo-python
 #: code:addons/purchase_return/models/purchase_return_order_line.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Warning for %s"
-msgstr ""
+msgstr "Advertencia para %s"
 
 #. module: purchase_return
 #: model_terms:ir.ui.view,arch_db:purchase_return.purchase_return_order_view_search
 #: model_terms:ir.ui.view,arch_db:purchase_return.view_purchase_return_order_filter
+#, fuzzy
 msgid "Warnings"
-msgstr ""
+msgstr "Advertencias"
 
 #. module: purchase_return
 #: model:ir.model.fields,field_description:purchase_return.field_purchase_return_order__website_message_ids
+#, fuzzy
 msgid "Website Messages"
-msgstr ""
+msgstr "Mensaxes do sitio web"
 
 #. module: purchase_return
 #: model:ir.model.fields,help:purchase_return.field_purchase_return_order__website_message_ids
+#, fuzzy
 msgid "Website communication history"
-msgstr ""
+msgstr "Historial de comunicación do sitio web"
 
 #. module: purchase_return
 #: model:ir.model.fields,help:purchase_return.field_purchase_return_order__partner_id
 #: model:ir.model.fields,help:purchase_return.field_purchase_return_order_line__partner_id
+#, fuzzy
 msgid "You can find a vendor by its Name, TIN, Email or Internal Reference."
 msgstr ""
+"Pode atopar un provedor polo seu nome, NIF, correo electrónico ou referencia "
+"interna."
 
 #. module: purchase_return
 #. odoo-python
 #: code:addons/purchase_return/models/purchase_return_order_line.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "You cannot change the type of a purchase return order line. Instead you "
 "should delete the current line and create a new line of the proper type."
 msgstr ""
+"Non pode cambiar o tipo dunha liña de pedido de devolución de compra. En vez "
+"diso, debe eliminar a liña actual e crear unha nova liña do tipo axeitado."
 
 #. module: purchase_return
 #. odoo-python
 #: code:addons/purchase_return/models/purchase_return_order.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Your purchase return contains products from company %(product_company)s whereas your purchase return belongs to company %(quote_company)s. \n"
 "Please change the company of your order or remove the products from other companies (%(bad_products)s)."
 msgstr ""
+"A súa devolución de compra contén produtos da empresa %(product_company)s "
+"mentres que a súa devolución de compra pertence á empresa %(quote_company)s. "
+"\n"
+"Cambie a empresa do seu pedido ou retire os produtos doutras empresas (%"
+"(bad_products)s)."
 
 #. module: purchase_return
 #: model:mail.template,subject:purchase_return.email_template_edi_purchase_return
+#, fuzzy
 msgid ""
 "{{ object.company_id.name }} Return Order (Ref {{ object.name or 'n/a' }})"
 msgstr ""
+"Pedido de devolución de {{ object.company_id.name }} (Ref {{ object.name or "
+"'n/a' }})"
 
 #. module: purchase_return
 #: model:mail.template,report_name:purchase_return.email_template_edi_purchase_return
