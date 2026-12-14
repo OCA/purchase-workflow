@@ -6,65 +6,78 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 23:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: purchase_order_revision
 #: model:ir.model.fields,field_description:purchase_order_revision.field_purchase_order__active
+#, fuzzy
 msgid "Active"
-msgstr ""
+msgstr "Activo"
 
 #. module: purchase_order_revision
 #: model:ir.model.fields,field_description:purchase_order_revision.field_purchase_order__current_revision_id
+#, fuzzy
 msgid "Current revision"
-msgstr ""
+msgstr "Revisión actual"
 
 #. module: purchase_order_revision
 #: model:ir.model.fields,field_description:purchase_order_revision.field_purchase_order__has_old_revisions
+#, fuzzy
 msgid "Has Old Revisions"
-msgstr ""
+msgstr "Ten revisións antigas"
 
 #. module: purchase_order_revision
 #: model_terms:ir.ui.view,arch_db:purchase_order_revision.view_purchase_order_form
+#, fuzzy
 msgid "New Revision"
-msgstr ""
+msgstr "Nova revisión"
 
 #. module: purchase_order_revision
 #: model:ir.model.fields,field_description:purchase_order_revision.field_purchase_order__old_revision_ids
+#, fuzzy
 msgid "Old revisions"
-msgstr ""
+msgstr "Revisións antigas"
 
 #. module: purchase_order_revision
 #: model:ir.model.constraint,message:purchase_order_revision.constraint_purchase_order_revision_unique
+#, fuzzy
 msgid "Order Reference and revision must be unique per Company."
-msgstr ""
+msgstr "A referencia do pedido e a revisión deben ser únicas por empresa."
 
 #. module: purchase_order_revision
 #: model:ir.model.fields,field_description:purchase_order_revision.field_purchase_order__unrevisioned_name
+#, fuzzy
 msgid "Original Reference"
-msgstr ""
+msgstr "Referencia orixinal"
 
 #. module: purchase_order_revision
 #: model_terms:ir.ui.view,arch_db:purchase_order_revision.view_purchase_order_form
+#, fuzzy
 msgid "Prev. revisions"
-msgstr ""
+msgstr "Revisións previas"
 
 #. module: purchase_order_revision
 #: model:ir.model.fields,field_description:purchase_order_revision.field_purchase_order__revision_count
+#, fuzzy
 msgid "Previous versions count"
-msgstr ""
+msgstr "Reconto de versións anteriores"
 
 #. module: purchase_order_revision
 #: model:ir.model,name:purchase_order_revision.model_purchase_order
+#, fuzzy
 msgid "Purchase Order"
-msgstr ""
+msgstr "Pedido de compra"
 
 #. module: purchase_order_revision
 #: model:ir.model.fields,field_description:purchase_order_revision.field_purchase_order__revision_number
+#, fuzzy
 msgid "Revision"
-msgstr ""
+msgstr "Revisión"
