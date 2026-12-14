@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-05-23 16:01+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: purchase_advance_payment
 #: model:ir.model,name:purchase_advance_payment.model_account_voucher_wizard_purchase
@@ -35,8 +35,9 @@ msgstr "Estado do pago anticipado"
 #. module: purchase_advance_payment
 #: model:ir.actions.act_window,name:purchase_advance_payment.action_account_advance_payments_payable
 #: model:ir.ui.menu,name:purchase_advance_payment.menu_account_advance_payments_payable
+#, fuzzy
 msgid "Advance Payments"
-msgstr ""
+msgstr "Pagamentos anticipados"
 
 #. module: purchase_advance_payment
 #: model_terms:ir.ui.view,arch_db:purchase_advance_payment.purchase_order_kpis_tree
@@ -75,13 +76,15 @@ msgstr "O importe do anticipo debe ser positivo."
 
 #. module: purchase_advance_payment
 #: model:ir.model.fields,field_description:purchase_advance_payment.field_res_config_settings__auto_post_purchase_advance_payments
+#, fuzzy
 msgid "Auto Post Purchase Advance Payments"
-msgstr ""
+msgstr "Publicar automaticamente os pagamentos anticipados de compra"
 
 #. module: purchase_advance_payment
 #: model:ir.model.fields,field_description:purchase_advance_payment.field_account_voucher_wizard_purchase__available_payment_method_line_ids
+#, fuzzy
 msgid "Available Payment Method Line"
-msgstr ""
+msgstr "Liña de método de pagamento dispoñible"
 
 #. module: purchase_advance_payment
 #: model_terms:ir.ui.view,arch_db:purchase_advance_payment.view_account_voucher_wizard
@@ -126,9 +129,12 @@ msgstr "ID"
 
 #. module: purchase_advance_payment
 #: model_terms:ir.ui.view,arch_db:purchase_advance_payment.res_config_settings_view_form_purchase
+#, fuzzy
 msgid ""
 "If enabled, advance payments created from POs are automatically posted."
 msgstr ""
+"Se está activado, os pagamentos anticipados creados desde pedidos de compra "
+"publícanse automaticamente."
 
 #. module: purchase_advance_payment
 #: model:ir.model.fields,field_description:purchase_advance_payment.field_account_voucher_wizard_purchase__journal_id
@@ -167,13 +173,15 @@ msgstr "Non pago"
 
 #. module: purchase_advance_payment
 #: model_terms:ir.ui.view,arch_db:purchase_advance_payment.view_account_payment_search
+#, fuzzy
 msgid "Not Reconciled"
-msgstr ""
+msgstr "Non conciliado"
 
 #. module: purchase_advance_payment
 #: model_terms:ir.ui.view,arch_db:purchase_advance_payment.view_account_payment_search
+#, fuzzy
 msgid "Not Sent"
-msgstr ""
+msgstr "Non enviado"
 
 #. module: purchase_advance_payment
 #: model:ir.model.fields,field_description:purchase_advance_payment.field_account_voucher_wizard_purchase__order_id
@@ -207,8 +215,9 @@ msgstr "Método de pago"
 
 #. module: purchase_advance_payment
 #: model_terms:ir.ui.view,arch_db:purchase_advance_payment.view_account_supplier_payment_tree
+#, fuzzy
 msgid "Payment Sent?"
-msgstr ""
+msgstr "Pagamento enviado?"
 
 #. module: purchase_advance_payment
 #: model_terms:ir.ui.view,arch_db:purchase_advance_payment.purchase_order_form
@@ -227,8 +236,9 @@ msgstr "Pagos"
 
 #. module: purchase_advance_payment
 #: model:ir.model,name:purchase_advance_payment.model_res_config_settings
+#, fuzzy
 msgid "Procurement purchase grouping settings"
-msgstr ""
+msgstr "Axustes da agrupación de compras de aprovisionamento"
 
 #. module: purchase_advance_payment
 #: model:ir.model.fields,field_description:purchase_advance_payment.field_account_payment__purchase_id
@@ -257,5 +267,6 @@ msgstr "Importe pendente"
 
 #. module: purchase_advance_payment
 #: model_terms:ir.ui.view,arch_db:purchase_advance_payment.view_account_payment_search
+#, fuzzy
 msgid "Vendor Advance Payments"
-msgstr ""
+msgstr "Pagamentos anticipados a provedor"
