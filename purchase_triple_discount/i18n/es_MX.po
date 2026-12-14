@@ -58,28 +58,40 @@ msgid "Default Supplier Discount 3 (%)"
 msgstr ""
 
 #. module: purchase_triple_discount
+#: model:ir.model.fields,field_description:purchase_triple_discount.field_product_supplierinfo__discount1
+#: model:ir.model.fields,field_description:purchase_triple_discount.field_purchase_order_line__discount1
+msgid "Disc1 %"
+msgstr ""
+
+#. module: purchase_triple_discount
+#: model:ir.model.fields,field_description:purchase_triple_discount.field_product_supplierinfo__discount2
+#: model:ir.model.fields,field_description:purchase_triple_discount.field_purchase_order_line__discount2
+msgid "Disc2 %"
+msgstr ""
+
+#. module: purchase_triple_discount
+#: model:ir.model.fields,field_description:purchase_triple_discount.field_product_supplierinfo__discount3
+#: model:ir.model.fields,field_description:purchase_triple_discount.field_purchase_order_line__discount3
+msgid "Disc3 %"
+msgstr ""
+
+#. module: purchase_triple_discount
 #: model:ir.model.fields,field_description:purchase_triple_discount.field_product_supplierinfo__discount
 #: model:ir.model.fields,field_description:purchase_triple_discount.field_purchase_order_line__discount
 msgid "Discount (%)"
 msgstr ""
 
 #. module: purchase_triple_discount
-#: model:ir.model.fields,field_description:purchase_triple_discount.field_product_supplierinfo__discount1
-#: model:ir.model.fields,field_description:purchase_triple_discount.field_purchase_order_line__discount1
 #: model:ir.model.fields,field_description:purchase_triple_discount.field_purchase_report__discount1
 msgid "Discount 1 (%)"
 msgstr ""
 
 #. module: purchase_triple_discount
-#: model:ir.model.fields,field_description:purchase_triple_discount.field_product_supplierinfo__discount2
-#: model:ir.model.fields,field_description:purchase_triple_discount.field_purchase_order_line__discount2
 #: model:ir.model.fields,field_description:purchase_triple_discount.field_purchase_report__discount2
 msgid "Discount 2 (%)"
 msgstr ""
 
 #. module: purchase_triple_discount
-#: model:ir.model.fields,field_description:purchase_triple_discount.field_product_supplierinfo__discount3
-#: model:ir.model.fields,field_description:purchase_triple_discount.field_purchase_order_line__discount3
 #: model:ir.model.fields,field_description:purchase_triple_discount.field_purchase_report__discount3
 msgid "Discount 3 (%)"
 msgstr ""
