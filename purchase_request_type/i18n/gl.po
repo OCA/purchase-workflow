@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-05-23 16:01+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: purchase_request_type
 #: model:ir.model.fields,field_description:purchase_request_type.field_purchase_request_type__active
@@ -24,8 +24,9 @@ msgstr "Activo"
 #. module: purchase_request_type
 #: model_terms:ir.ui.view,arch_db:purchase_request_type.view_purchase_request_type_form
 #: model_terms:ir.ui.view,arch_db:purchase_request_type.view_purchase_request_type_search
+#, fuzzy
 msgid "Archived"
-msgstr ""
+msgstr "Arquivado"
 
 #. module: purchase_request_type
 #: model_terms:ir.actions.act_window,help:purchase_request_type.action_purchase_request_type_view
@@ -132,8 +133,9 @@ msgstr "Referencia de petición"
 
 #. module: purchase_request_type
 #: model:ir.model.fields,field_description:purchase_request_type.field_purchase_request__request_type
+#, fuzzy
 msgid "Request Type"
-msgstr ""
+msgstr "Tipo de solicitude"
 
 #. module: purchase_request_type
 #: model:ir.model.fields,field_description:purchase_request_type.field_purchase_request_type__sequence
