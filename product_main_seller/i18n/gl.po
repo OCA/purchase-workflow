@@ -6,28 +6,35 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 23:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: product_main_seller
 #: model:ir.model.fields,field_description:product_main_seller.field_product_product__main_seller_id
 #: model:ir.model.fields,field_description:product_main_seller.field_product_template__main_seller_id
 #: model_terms:ir.ui.view,arch_db:product_main_seller.view_product_template_search
+#, fuzzy
 msgid "Main Vendor"
-msgstr ""
+msgstr "Provedor principal"
 
 #. module: product_main_seller
 #: model:ir.model,name:product_main_seller.model_product_template
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: product_main_seller
 #: model:ir.model.fields,help:product_main_seller.field_product_product__main_seller_id
 #: model:ir.model.fields,help:product_main_seller.field_product_template__main_seller_id
+#, fuzzy
 msgid "Put your supplier info in first position to set as main vendor"
 msgstr ""
+"Poña a información do provedor en primeira posición para estabelecelo como "
+"provedor principal"
