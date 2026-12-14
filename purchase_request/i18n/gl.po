@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: purchase-workflow (10.0)\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2016-11-17 03:38+0000\n"
-"PO-Revision-Date: 2026-05-23 04:06+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (http://www.transifex.com/oca/OCA-purchase-workflow-"
 "10-0/language/gl/)\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: purchase_request
 #. odoo-python
@@ -350,8 +350,9 @@ msgstr "Copiar descricións á nova orde de compra"
 
 #. module: purchase_request
 #: model:ir.model.fields,field_description:purchase_request.field_purchase_request_line_make_purchase_order_item__keep_estimated_cost
+#, fuzzy
 msgid "Copy estimative cost to new PO"
-msgstr ""
+msgstr "Copiar custo estimado ao novo pedido de compra"
 
 #. module: purchase_request
 #: model:ir.actions.act_window,name:purchase_request.action_purchase_request_line_make_purchase_order
@@ -857,13 +858,15 @@ msgstr "Liñas de pedido de compra"
 
 #. module: purchase_request
 #: model:mail.message.subtype,name:purchase_request.mt_request_po_confirmed
+#, fuzzy
 msgid "Purchase Order confirmation"
-msgstr ""
+msgstr "Confirmación do pedido de compra"
 
 #. module: purchase_request
 #: model:mail.message.subtype,description:purchase_request.mt_request_po_confirmed
+#, fuzzy
 msgid "Purchase Order is confirmed"
-msgstr ""
+msgstr "O pedido de compra está confirmado"
 
 #. module: purchase_request
 #: model_terms:ir.ui.view,arch_db:purchase_request.view_purchase_request_form
@@ -1005,8 +1008,9 @@ msgstr "Estado da compra"
 
 #. module: purchase_request
 #: model:mail.message.subtype,name:purchase_request.mt_request_picking_done
+#, fuzzy
 msgid "Purchase receipt confirmation"
-msgstr ""
+msgstr "Recepción de compra confirmada"
 
 #. module: purchase_request
 #: model:ir.model.fields,field_description:purchase_request.field_purchase_request__purchase_count
@@ -1106,8 +1110,9 @@ msgstr "Confirmación de recepción da solicitude %s"
 
 #. module: purchase_request
 #: model:mail.message.subtype,description:purchase_request.mt_request_picking_done
+#, fuzzy
 msgid "Receipt is done"
-msgstr ""
+msgstr "Recepción feita"
 
 #. module: purchase_request
 #: model_terms:ir.ui.view,arch_db:purchase_request.view_purchase_request_form
@@ -1253,10 +1258,13 @@ msgstr ""
 
 #. module: purchase_request
 #: model:ir.model.fields,help:purchase_request.field_purchase_request_line_make_purchase_order_item__keep_estimated_cost
+#, fuzzy
 msgid ""
 "Set true if you want to keep the estimated cost provided in the wizard in "
 "the new PO."
 msgstr ""
+"Estableza verdadeiro se desexa conservar o custo estimado proporcionado no "
+"asistente no novo pedido de compra."
 
 #. module: purchase_request
 #: model_terms:ir.ui.view,arch_db:purchase_request.view_purchase_request_form
