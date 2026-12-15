@@ -6,53 +6,63 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 21:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: supplier_calendar
 #: model:ir.model,name:supplier_calendar.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: supplier_calendar
 #: model:ir.model.fields,field_description:supplier_calendar.field_product_supplierinfo__delay_calendar_type
 #: model:ir.model.fields,field_description:supplier_calendar.field_res_partner__delay_calendar_type
 #: model:ir.model.fields,field_description:supplier_calendar.field_res_users__delay_calendar_type
+#, fuzzy
 msgid "Delay Calendar Type"
-msgstr ""
+msgstr "Tipo de calendario de atraso"
 
 #. module: supplier_calendar
 #: model:ir.model.fields,field_description:supplier_calendar.field_res_partner__factory_calendar_id
 #: model:ir.model.fields,field_description:supplier_calendar.field_res_users__factory_calendar_id
+#, fuzzy
 msgid "Factory Calendar"
-msgstr ""
+msgstr "Calendario de fábrica"
 
 #. module: supplier_calendar
 #: model:ir.model.fields.selection,name:supplier_calendar.selection__res_partner__delay_calendar_type__natural
+#, fuzzy
 msgid "Natural days"
-msgstr ""
+msgstr "Días naturais"
 
 #. module: supplier_calendar
 #: model:ir.model,name:supplier_calendar.model_purchase_order_line
+#, fuzzy
 msgid "Purchase Order Line"
-msgstr ""
+msgstr "Liña de pedido de compra"
 
 #. module: supplier_calendar
 #: model:ir.model,name:supplier_calendar.model_stock_rule
+#, fuzzy
 msgid "Stock Rule"
-msgstr ""
+msgstr "Regra de inventario"
 
 #. module: supplier_calendar
 #: model:ir.model.fields.selection,name:supplier_calendar.selection__res_partner__delay_calendar_type__supplier_calendar
+#, fuzzy
 msgid "Supplier Calendar"
-msgstr ""
+msgstr "Calendario de provedores"
 
 #. module: supplier_calendar
 #: model:ir.model,name:supplier_calendar.model_product_supplierinfo
+#, fuzzy
 msgid "Supplier Pricelist"
-msgstr ""
+msgstr "Tarifa do provedor"
