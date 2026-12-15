@@ -6,62 +6,76 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 21:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: purchase_default_terms_conditions
 #: model_terms:ir.ui.view,arch_db:purchase_default_terms_conditions.res_config_settings_view_form_purchase
+#, fuzzy
 msgid "Add your terms & conditions at the bottom of bills/orders/quotations"
 msgstr ""
+"Engada os seus termos e condicións ao final das facturas de provedor/pedidos/"
+"orzamentos"
 
 #. module: purchase_default_terms_conditions
 #: model:ir.model,name:purchase_default_terms_conditions.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: purchase_default_terms_conditions
 #: model:ir.model,name:purchase_default_terms_conditions.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: purchase_default_terms_conditions
 #: model_terms:ir.ui.view,arch_db:purchase_default_terms_conditions.res_config_settings_view_form_purchase
+#, fuzzy
 msgid "Default Terms & Conditions"
-msgstr ""
+msgstr "Termos e condicións predeterminados"
 
 #. module: purchase_default_terms_conditions
 #: model_terms:ir.ui.view,arch_db:purchase_default_terms_conditions.res_config_settings_view_form_purchase
+#, fuzzy
 msgid "Insert your terms & conditions here..."
-msgstr ""
+msgstr "Insira os seus termos e condicións aquí..."
 
 #. module: purchase_default_terms_conditions
 #: model:ir.model,name:purchase_default_terms_conditions.model_res_config_settings
+#, fuzzy
 msgid "Procurement purchase grouping settings"
-msgstr ""
+msgstr "Axustes da agrupación de compras de aprovisionamento"
 
 #. module: purchase_default_terms_conditions
 #: model:ir.model.fields,field_description:purchase_default_terms_conditions.field_res_company__purchase_note
 #: model:ir.model.fields,field_description:purchase_default_terms_conditions.field_res_partner__purchase_note
 #: model:ir.model.fields,field_description:purchase_default_terms_conditions.field_res_users__purchase_note
+#, fuzzy
 msgid "Purchase Default Terms and Conditions"
-msgstr ""
+msgstr "Termos e condicións predeterminados de compra"
 
 #. module: purchase_default_terms_conditions
 #: model:ir.model,name:purchase_default_terms_conditions.model_purchase_order
+#, fuzzy
 msgid "Purchase Order"
-msgstr ""
+msgstr "Pedido de compra"
 
 #. module: purchase_default_terms_conditions
 #: model:ir.model.fields,field_description:purchase_default_terms_conditions.field_res_config_settings__purchase_note
+#, fuzzy
 msgid "Purchase Terms & Conditions"
-msgstr ""
+msgstr "Termos e condicións de compra"
 
 #. module: purchase_default_terms_conditions
 #: model:ir.model.fields,field_description:purchase_default_terms_conditions.field_res_config_settings__use_purchase_note
+#, fuzzy
 msgid "Use Purchase Default Terms & Conditions"
-msgstr ""
+msgstr "Usar os termos e condicións predeterminados de compra"
