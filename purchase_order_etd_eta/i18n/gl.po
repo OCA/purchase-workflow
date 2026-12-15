@@ -6,95 +6,117 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 21:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: purchase_order_etd_eta
 #: model_terms:ir.ui.view,arch_db:purchase_order_etd_eta.purchase_etd_eta_info
+#, fuzzy
 msgid "<strong>ETA:</strong>"
-msgstr ""
+msgstr "<strong>ETA:</strong>"
 
 #. module: purchase_order_etd_eta
 #: model_terms:ir.ui.view,arch_db:purchase_order_etd_eta.purchase_etd_eta_info
+#, fuzzy
 msgid "<strong>ETD:</strong>"
-msgstr ""
+msgstr "<strong>ETD:</strong>"
 
 #. module: purchase_order_etd_eta
 #: model_terms:ir.ui.view,arch_db:purchase_order_etd_eta.purchase_etd_eta_info
+#, fuzzy
 msgid "<strong>Shipping Schedule Note:</strong>"
-msgstr ""
+msgstr "<strong>Nota do calendario de envío:</strong>"
 
 #. module: purchase_order_etd_eta
 #: model:ir.model.fields,help:purchase_order_etd_eta.field_purchase_order__shipping_schedule_note
+#, fuzzy
 msgid ""
 "Additional shipping schedule instructions or clarifications. Use this field "
 "when ETD or ETA cannot be expressed as a specific date (for example: ASAP, "
 "TBD, etc.)."
 msgstr ""
+"Instrucións ou aclaracións adicionais sobre o calendario de envío. Use este "
+"campo cando a ETD ou a ETA non se poidan expresar como unha data específica "
+"(por exemplo: canto antes, por determinar, etc.)."
 
 #. module: purchase_order_etd_eta
 #: model:ir.model,name:purchase_order_etd_eta.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: purchase_order_etd_eta
 #: model:ir.model.fields,field_description:purchase_order_etd_eta.field_purchase_order__date_eta
 #: model_terms:ir.ui.view,arch_db:purchase_order_etd_eta.purchase_order_view_search
 #: model_terms:ir.ui.view,arch_db:purchase_order_etd_eta.view_purchase_order_filter
+#, fuzzy
 msgid "ETA"
-msgstr ""
+msgstr "ETA"
 
 #. module: purchase_order_etd_eta
 #: model:ir.model.fields,field_description:purchase_order_etd_eta.field_purchase_order__date_etd
 #: model_terms:ir.ui.view,arch_db:purchase_order_etd_eta.purchase_order_view_search
 #: model_terms:ir.ui.view,arch_db:purchase_order_etd_eta.view_purchase_order_filter
+#, fuzzy
 msgid "ETD"
-msgstr ""
+msgstr "ETD"
 
 #. module: purchase_order_etd_eta
 #: model:ir.model.fields,help:purchase_order_etd_eta.field_purchase_order__date_eta
+#, fuzzy
 msgid "Estimated Time of Arrival"
-msgstr ""
+msgstr "Hora estimada de chegada"
 
 #. module: purchase_order_etd_eta
 #: model:ir.model.fields,help:purchase_order_etd_eta.field_purchase_order__date_etd
+#, fuzzy
 msgid "Estimated Time of Departure"
-msgstr ""
+msgstr "Hora estimada de saída"
 
 #. module: purchase_order_etd_eta
 #: model:ir.model.fields,field_description:purchase_order_etd_eta.field_res_company__hide_expected_arrival_when_eta
 #: model:ir.model.fields,field_description:purchase_order_etd_eta.field_res_config_settings__hide_expected_arrival_when_eta
+#, fuzzy
 msgid "Hide Expected Arrival When Eta"
-msgstr ""
+msgstr "Ocultar a chegada prevista cando hai ETA"
 
 #. module: purchase_order_etd_eta
 #: model_terms:ir.ui.view,arch_db:purchase_order_etd_eta.res_config_settings_view_form
+#, fuzzy
 msgid "Hide Expected Arrival in Purchase Orders Reports"
-msgstr ""
+msgstr "Ocultar a chegada prevista nos informes de pedidos de compra"
 
 #. module: purchase_order_etd_eta
 #: model_terms:ir.ui.view,arch_db:purchase_order_etd_eta.res_config_settings_view_form
+#, fuzzy
 msgid ""
 "Hide the expected arrival date in purchase orders reports when the ETA is "
 "set."
 msgstr ""
+"Ocultar a data de chegada prevista nos informes de pedidos de compra cando "
+"se define a ETA."
 
 #. module: purchase_order_etd_eta
 #: model:ir.model,name:purchase_order_etd_eta.model_res_config_settings
+#, fuzzy
 msgid "Procurement purchase grouping settings"
-msgstr ""
+msgstr "Axustes da agrupación de compras de aprovisionamento"
 
 #. module: purchase_order_etd_eta
 #: model:ir.model,name:purchase_order_etd_eta.model_purchase_order
+#, fuzzy
 msgid "Purchase Order"
-msgstr ""
+msgstr "Pedido de compra"
 
 #. module: purchase_order_etd_eta
 #: model:ir.model.fields,field_description:purchase_order_etd_eta.field_purchase_order__shipping_schedule_note
+#, fuzzy
 msgid "Shipping Schedule Note"
-msgstr ""
+msgstr "Nota do calendario de envío"
