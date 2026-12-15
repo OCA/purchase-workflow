@@ -6,40 +6,49 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 21:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: purchase_order_archive
 #: model:ir.model.fields,field_description:purchase_order_archive.field_purchase_order__active
+#, fuzzy
 msgid "Active"
-msgstr ""
+msgstr "Activo"
 
 #. module: purchase_order_archive
 #: model_terms:ir.ui.view,arch_db:purchase_order_archive.purchase_order_archive_form
 #: model_terms:ir.ui.view,arch_db:purchase_order_archive.view_purchase_order_archive_filter
+#, fuzzy
 msgid "Archived"
-msgstr ""
+msgstr "Arquivado"
 
 #. module: purchase_order_archive
 #. odoo-python
 #: code:addons/purchase_order_archive/models/purchase_order.py:0
+#, fuzzy
 msgid "Only 'Locked' or 'Canceled' orders can be archived"
-msgstr ""
+msgstr "Só se poden arquivar os pedidos 'Bloqueados' ou 'Cancelados'"
 
 #. module: purchase_order_archive
 #: model:ir.model,name:purchase_order_archive.model_purchase_order
+#, fuzzy
 msgid "Purchase Order"
-msgstr ""
+msgstr "Pedido de compra"
 
 #. module: purchase_order_archive
 #. odoo-python
 #: code:addons/purchase_order_archive/models/purchase_order.py:0
+#, fuzzy
 msgid ""
 "This record is currently archived and cannot have its state modified. Please"
 " unarchive the record to make changes. "
 msgstr ""
+"Este rexistro está actualmente arquivado e non se pode modificar o seu "
+"estado. Desarquive o rexistro para facer cambios. "
