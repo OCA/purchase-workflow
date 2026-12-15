@@ -6,894 +6,1071 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 21:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: purchase_blanket_order
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.report_blanketorder_document
+#, fuzzy
 msgid "<span>Blanket Order # </span>"
-msgstr ""
+msgstr "<span>Número de pedido xeral </span>"
 
 #. module: purchase_blanket_order
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.report_blanketorder_document
+#, fuzzy
 msgid "<strong>Currency:</strong>"
-msgstr ""
+msgstr "<strong>Moeda:</strong>"
 
 #. module: purchase_blanket_order
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.report_blanketorder_document
+#, fuzzy
 msgid "<strong>Payment Terms:</strong>"
-msgstr ""
+msgstr "<strong>Condicións de pagamento:</strong>"
 
 #. module: purchase_blanket_order
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.report_blanketorder_document
+#, fuzzy
 msgid "<strong>Purchase person:</strong>"
-msgstr ""
+msgstr "<strong>Persoa que compra:</strong>"
 
 #. module: purchase_blanket_order
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.report_blanketorder_document
+#, fuzzy
 msgid "<strong>Subtotal</strong>"
-msgstr ""
+msgstr "<strong>Subtotal</strong>"
 
 #. module: purchase_blanket_order
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.report_blanketorder_document
+#, fuzzy
 msgid "<strong>Total</strong>"
-msgstr ""
+msgstr "<strong>Total</strong>"
 
 #. module: purchase_blanket_order
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.report_blanketorder_document
+#, fuzzy
 msgid "<strong>Validity Date:</strong>"
-msgstr ""
+msgstr "<strong>Data de validez:</strong>"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__message_needaction
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__message_needaction
+#, fuzzy
 msgid "Action Needed"
-msgstr ""
+msgstr "Acción necesaria"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__activity_ids
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__activity_ids
+#, fuzzy
 msgid "Activities"
-msgstr ""
+msgstr "Actividades"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__activity_exception_decoration
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__activity_exception_decoration
+#, fuzzy
 msgid "Activity Exception Decoration"
-msgstr ""
+msgstr "Indicador de excepción de actividade"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__activity_state
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__activity_state
+#, fuzzy
 msgid "Activity State"
-msgstr ""
+msgstr "Estado da actividade"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__activity_type_icon
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__activity_type_icon
+#, fuzzy
 msgid "Activity Type Icon"
-msgstr ""
+msgstr "Icona do tipo de actividade"
 
 #. module: purchase_blanket_order
 #. odoo-python
 #: code:addons/purchase_blanket_order/wizard/create_purchase_orders.py:0
+#, fuzzy
 msgid "All lines have already been completed."
-msgstr ""
+msgstr "Xa se completaron todas as liñas."
 
 #. module: purchase_blanket_order
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.report_blanketorder_document
+#, fuzzy
 msgid "Amount"
-msgstr ""
+msgstr "Importe"
 
 #. module: purchase_blanket_order
 #. odoo-python
 #: code:addons/purchase_blanket_order/wizard/create_purchase_orders.py:0
+#, fuzzy
 msgid "An order can't be empty"
-msgstr ""
+msgstr "Un pedido non pode estar baleiro"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__message_attachment_count
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__message_attachment_count
+#, fuzzy
 msgid "Attachment Count"
-msgstr ""
+msgstr "Número de ficheiros adxuntos"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_wizard_line__blanket_line_id
+#, fuzzy
 msgid "Blanket Line"
-msgstr ""
+msgstr "Liña de cobertura"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_wizard__blanket_order_id
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.view_purchase_blanket_order_form
+#, fuzzy
 msgid "Blanket Order"
-msgstr ""
+msgstr "Pedido aberto"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_order_line__blanket_order_line
+#, fuzzy
 msgid "Blanket Order Line"
-msgstr ""
+msgstr "Liña de pedido xeral"
 
 #. module: purchase_blanket_order
 #: model:ir.actions.act_window,name:purchase_blanket_order.act_open_purchase_blanket_order_lines_view_tree
 #: model:ir.ui.menu,name:purchase_blanket_order.menu_purchase_blanket_order_line
+#, fuzzy
 msgid "Blanket Order Lines"
-msgstr ""
+msgstr "Liñas de pedido xeral"
 
 #. module: purchase_blanket_order
 #: model:ir.model,name:purchase_blanket_order.model_purchase_blanket_order_wizard
+#, fuzzy
 msgid "Blanket Order Wizard"
-msgstr ""
+msgstr "Asistente para pedidos xerais"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,help:purchase_blanket_order.field_purchase_blanket_order__date_start
+#, fuzzy
 msgid "Blanket Order starting date."
-msgstr ""
+msgstr "Data de inicio do pedido xeral."
 
 #. module: purchase_blanket_order
 #: model:ir.actions.act_window,name:purchase_blanket_order.act_open_purchase_blanket_order_view
 #: model:ir.ui.menu,name:purchase_blanket_order.menu_purchase_blanket_order_config
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.purchase_config_settings_form_view
+#, fuzzy
 msgid "Blanket Orders"
-msgstr ""
+msgstr "Pedidos abertos"
 
 #. module: purchase_blanket_order
 #. odoo-python
 #: code:addons/purchase_blanket_order/wizard/create_purchase_orders.py:0
+#, fuzzy
 msgid ""
 "Can not create Purchase Order from Blanket Order lines with different "
 "currencies"
 msgstr ""
+"Non se pode crear un pedido de compra a partir de liñas de pedido xeral con "
+"moedas diferentes"
 
 #. module: purchase_blanket_order
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.view_create_purchase_order
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.view_purchase_blanket_order_form
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__cancelled
+#, fuzzy
 msgid "Cancelled"
-msgstr ""
+msgstr "Cancelado"
 
 #. module: purchase_blanket_order
 #. odoo-python
 #: code:addons/purchase_blanket_order/models/purchase_order.py:0
+#, fuzzy
 msgid ""
 "Cannot confirm order %s as one of the lines refers to a blanket order that "
 "has no remaining quantity."
 msgstr ""
+"Non pode confirmar o pedido %s xa que unha das liñas refírese a un pedido "
+"xeral sen cantidade pendente."
 
 #. module: purchase_blanket_order
 #: model_terms:ir.actions.act_window,help:purchase_blanket_order.act_open_purchase_blanket_order_view
+#, fuzzy
 msgid ""
 "Click to create a blanket order that can be converted into a purchase order."
 msgstr ""
+"Prema para crear un pedido xeral que se poida converter nun pedido de compra."
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__company_id
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: purchase_blanket_order
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.view_purchase_blanket_order_form
+#, fuzzy
 msgid "Confirm"
-msgstr ""
+msgstr "Confirmar"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__confirmed
+#, fuzzy
 msgid "Confirmed"
-msgstr ""
+msgstr "Confirmado"
 
 #. module: purchase_blanket_order
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.view_create_purchase_order
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.view_purchase_blanket_order_form
+#, fuzzy
 msgid "Create Purchase Order"
-msgstr ""
+msgstr "Crear pedido de compra"
 
 #. module: purchase_blanket_order
 #: model:ir.actions.act_window,name:purchase_blanket_order.action_create_purchase_order
+#, fuzzy
 msgid "Create RFQ"
-msgstr ""
+msgstr "Crear solicitude de orzamento"
 
 #. module: purchase_blanket_order
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.view_create_purchase_order
+#, fuzzy
 msgid "Create and View Order"
-msgstr ""
+msgstr "Crear e ver pedido"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__create_uid
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__create_uid
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_wizard__create_uid
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_wizard_line__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__create_date
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__create_date
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_wizard__create_date
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_wizard_line__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__currency_id
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__currency_id
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_wizard_line__currency_id
+#, fuzzy
 msgid "Currency"
-msgstr ""
+msgstr "Moeda"
 
 #. module: purchase_blanket_order
 #. odoo-python
 #: code:addons/purchase_blanket_order/models/blanket_orders.py:0
+#, fuzzy
 msgid "Date Scheduled"
-msgstr ""
+msgstr "Data programada"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,help:purchase_blanket_order.field_purchase_blanket_order__validity_date
+#, fuzzy
 msgid ""
 "Date until which the blanket order will be valid, after this date the "
 "blanket order will be marked as expired"
 msgstr ""
+"Data ata a cal o pedido xeral será válido; despois desta data o pedido xeral "
+"marcarase como caducado"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__name
+#, fuzzy
 msgid "Description"
-msgstr ""
+msgstr "Descrición"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_res_config_settings__group_purchase_blanket_disable_adding_lines
+#, fuzzy
 msgid "Disable adding more lines to POs"
-msgstr ""
+msgstr "Desactivar a adición de máis liñas aos pedidos de compra"
 
 #. module: purchase_blanket_order
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.purchase_config_settings_form_view
+#, fuzzy
 msgid "Disable adding more lines to POs from Blanket Orders"
 msgstr ""
+"Desactivar a adición de máis liñas aos pedidos a partir de pedidos xerais"
 
 #. module: purchase_blanket_order
 #: model:res.groups,name:purchase_blanket_order.purchase_blanket_orders_disable_adding_lines
+#, fuzzy
 msgid "Disable adding more lines to POs from Purchase Blanket Orders"
 msgstr ""
+"Desactivar a adición de máis liñas aos pedidos desde os pedidos xerais de "
+"compra"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__display_name
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__display_name
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_wizard__display_name
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_wizard_line__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields.selection,name:purchase_blanket_order.selection__purchase_blanket_order__state__done
+#, fuzzy
 msgid "Done"
-msgstr ""
+msgstr "Feito"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields.selection,name:purchase_blanket_order.selection__purchase_blanket_order__state__draft
+#, fuzzy
 msgid "Draft"
-msgstr ""
+msgstr "Borrador"
 
 #. module: purchase_blanket_order
 #: model:ir.actions.server,name:purchase_blanket_order.expired_purchase_blanket_orders_cron_ir_actions_server
+#, fuzzy
 msgid "Expire Blanket Orders"
-msgstr ""
+msgstr "Pedidos xerais caducados"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields.selection,name:purchase_blanket_order.selection__purchase_blanket_order__state__expired
+#, fuzzy
 msgid "Expired"
-msgstr ""
+msgstr "Caducado"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__fiscal_position_id
+#, fuzzy
 msgid "Fiscal Position"
-msgstr ""
+msgstr "Posición fiscal"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__message_follower_ids
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__message_follower_ids
+#, fuzzy
 msgid "Followers"
-msgstr ""
+msgstr "Seguidores"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__message_partner_ids
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__message_partner_ids
+#, fuzzy
 msgid "Followers (Partners)"
-msgstr ""
+msgstr "Seguidores (Contactos)"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,help:purchase_blanket_order.field_purchase_blanket_order__activity_type_icon
 #: model:ir.model.fields,help:purchase_blanket_order.field_purchase_blanket_order_line__activity_type_icon
+#, fuzzy
 msgid "Font awesome icon e.g. fa-tasks"
-msgstr ""
+msgstr "Icona de Font Awesome p. ex. fa-tasks"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__has_message
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__has_message
+#, fuzzy
 msgid "Has Message"
-msgstr ""
+msgstr "Ten unha mensaxe"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__id
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__id
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_wizard__id
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_wizard_line__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__activity_exception_icon
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__activity_exception_icon
+#, fuzzy
 msgid "Icon"
-msgstr ""
+msgstr "Icona"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,help:purchase_blanket_order.field_purchase_blanket_order__activity_exception_icon
 #: model:ir.model.fields,help:purchase_blanket_order.field_purchase_blanket_order_line__activity_exception_icon
+#, fuzzy
 msgid "Icon to indicate an exception activity."
-msgstr ""
+msgstr "Icona para indicar unha actividade de excepción."
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,help:purchase_blanket_order.field_purchase_blanket_order__message_needaction
 #: model:ir.model.fields,help:purchase_blanket_order.field_purchase_blanket_order_line__message_needaction
+#, fuzzy
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Se está marcada, hai novas mensaxes que requiren a súa atención."
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,help:purchase_blanket_order.field_purchase_blanket_order__message_has_error
 #: model:ir.model.fields,help:purchase_blanket_order.field_purchase_blanket_order_line__message_has_error
+#, fuzzy
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "Se está marcada, algunhas mensaxes teñen erro de envío."
 
 #. module: purchase_blanket_order
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.view_purchase_blanket_order_form
+#, fuzzy
 msgid "Invoice Information"
-msgstr ""
+msgstr "Información da factura"
 
 #. module: purchase_blanket_order
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.view_purchase_blanket_order_search
+#, fuzzy
 msgid "Invoiced Qty"
-msgstr ""
+msgstr "Cant. Facturada"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__invoiced_uom_qty
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__invoiced_uom_qty
+#, fuzzy
 msgid "Invoiced quantity"
-msgstr ""
+msgstr "Cantidade facturada"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__message_is_follower
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__message_is_follower
+#, fuzzy
 msgid "Is Follower"
-msgstr ""
+msgstr "É seguidor"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__write_uid
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__write_uid
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_wizard__write_uid
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_wizard_line__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__write_date
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__write_date
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_wizard__write_date
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_wizard_line__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_wizard__line_ids
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.view_purchase_blanket_order_form
+#, fuzzy
 msgid "Lines"
-msgstr ""
+msgstr "Liñas"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__message_has_error
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__message_has_error
+#, fuzzy
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Erro de envío de mensaxe"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__message_ids
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__message_ids
+#, fuzzy
 msgid "Messages"
-msgstr ""
+msgstr "Mensaxes"
 
 #. module: purchase_blanket_order
 #. odoo-python
 #: code:addons/purchase_blanket_order/models/blanket_orders.py:0
+#, fuzzy
 msgid "Must have some lines"
-msgstr ""
+msgstr "Debe ter algunha liña"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__my_activity_date_deadline
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__my_activity_date_deadline
+#, fuzzy
 msgid "My Activity Deadline"
-msgstr ""
+msgstr "Data límite da miña actividade"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__activity_date_deadline
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__activity_date_deadline
+#, fuzzy
 msgid "Next Activity Deadline"
-msgstr ""
+msgstr "Data límite da seguinte actividade"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__activity_summary
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__activity_summary
+#, fuzzy
 msgid "Next Activity Summary"
-msgstr ""
+msgstr "Resumo da seguinte actividade"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__activity_type_id
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__activity_type_id
+#, fuzzy
 msgid "Next Activity Type"
-msgstr ""
+msgstr "Tipo da seguinte actividade"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__note
+#, fuzzy
 msgid "Note"
-msgstr ""
+msgstr "Nota"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__message_needaction_counter
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__message_needaction_counter
+#, fuzzy
 msgid "Number of Actions"
-msgstr ""
+msgstr "Número de accións"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__message_has_error_counter
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__message_has_error_counter
+#, fuzzy
 msgid "Number of errors"
-msgstr ""
+msgstr "Número de erros"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,help:purchase_blanket_order.field_purchase_blanket_order__message_needaction_counter
 #: model:ir.model.fields,help:purchase_blanket_order.field_purchase_blanket_order_line__message_needaction_counter
+#, fuzzy
 msgid "Number of messages requiring action"
-msgstr ""
+msgstr "Número de mensaxes que requiren unha acción"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,help:purchase_blanket_order.field_purchase_blanket_order__message_has_error_counter
 #: model:ir.model.fields,help:purchase_blanket_order.field_purchase_blanket_order_line__message_has_error_counter
+#, fuzzy
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "Número de mensaxes con erro de envío"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields.selection,name:purchase_blanket_order.selection__purchase_blanket_order__state__open
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.view_purchase_blanket_order_search
+#, fuzzy
 msgid "Open"
-msgstr ""
+msgstr "Aberto"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__order_id
+#, fuzzy
 msgid "Order"
-msgstr ""
+msgstr "Pedido"
 
 #. module: purchase_blanket_order
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.view_purchase_blanket_order_form
+#, fuzzy
 msgid "Order Lines"
-msgstr ""
+msgstr "Liñas do pedido"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__line_ids
+#, fuzzy
 msgid "Order lines"
-msgstr ""
+msgstr "Liñas de pedido"
 
 #. module: purchase_blanket_order
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.view_purchase_blanket_order_search
+#, fuzzy
 msgid "Ordered Qty"
-msgstr ""
+msgstr "Cant. Pedida"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__ordered_uom_qty
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__ordered_uom_qty
+#, fuzzy
 msgid "Ordered quantity"
-msgstr ""
+msgstr "Cantidade pedida"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_order__blanket_order_id
+#, fuzzy
 msgid "Origin blanket order"
-msgstr ""
+msgstr "Pedido xeral de orixe"
 
 #. module: purchase_blanket_order
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.purchase_blanket_order_line_tree
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.report_blanketorder_document
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.view_purchase_blanket_order_form
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.view_purchase_blanket_order_search
+#, fuzzy
 msgid "Original Qty"
-msgstr ""
+msgstr "Cant. Orixinal"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__original_uom_qty
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__original_uom_qty
+#, fuzzy
 msgid "Original quantity"
-msgstr ""
+msgstr "Cantidade orixinal"
 
 #. module: purchase_blanket_order
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.view_purchase_blanket_order_form
+#, fuzzy
 msgid "Other Information"
-msgstr ""
+msgstr "Outra información"
 
 #. module: purchase_blanket_order
 #. odoo-python
 #: code:addons/purchase_blanket_order/models/blanket_orders.py:0
+#, fuzzy
 msgid "Partner is mandatory"
-msgstr ""
+msgstr "É obrigatorio o cliente"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__payment_term_id
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__payment_term_id
+#, fuzzy
 msgid "Payment Terms"
-msgstr ""
+msgstr "Condicións de pagamento"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__price_unit
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_wizard_line__price_unit
+#, fuzzy
 msgid "Price"
-msgstr ""
+msgstr "Prezo"
 
 #. module: purchase_blanket_order
 #. odoo-python
 #: code:addons/purchase_blanket_order/models/blanket_orders.py:0
+#, fuzzy
 msgid "Price must be greater than zero"
-msgstr ""
+msgstr "O prezo debe ser maior que cero"
 
 #. module: purchase_blanket_order
 #: model:ir.model,name:purchase_blanket_order.model_res_config_settings
+#, fuzzy
 msgid "Procurement purchase grouping settings"
-msgstr ""
+msgstr "Axustes da agrupación de compras de aprovisionamento"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__product_id
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__product_id
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_wizard_line__product_id
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.report_blanketorder_document
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: purchase_blanket_order
 #: model:ir.actions.report,name:purchase_blanket_order.report_blanket_order
 #: model:ir.model,name:purchase_blanket_order.model_purchase_blanket_order
+#, fuzzy
 msgid "Purchase Blanket Order"
-msgstr ""
+msgstr "Pedido xeral de compra"
 
 #. module: purchase_blanket_order
 #. odoo-python
 #: code:addons/purchase_blanket_order/wizard/create_purchase_orders.py:0
+#, fuzzy
 msgid "Purchase Blanket Order %s is not open"
-msgstr ""
+msgstr "O pedido xeral de compra %s non está aberto"
 
 #. module: purchase_blanket_order
 #: model:ir.model,name:purchase_blanket_order.model_purchase_blanket_order_line
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.purchase_blanket_order_line_form
+#, fuzzy
 msgid "Purchase Blanket Order Line"
-msgstr ""
+msgstr "Liña de pedido xeral de compra"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__line_count
+#, fuzzy
 msgid "Purchase Blanket Order Line count"
-msgstr ""
+msgstr "Reconto de liñas de pedido xeral de compra"
 
 #. module: purchase_blanket_order
 #: model:ir.model,name:purchase_blanket_order.model_purchase_blanket_order_wizard_line
+#, fuzzy
 msgid "Purchase Blanket Order Wizard Line"
-msgstr ""
+msgstr "Liña do asistente de pedido xeral de compra"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__purchase_count
+#, fuzzy
 msgid "Purchase Count"
-msgstr ""
+msgstr "Reconto de compras"
 
 #. module: purchase_blanket_order
 #: model:ir.model,name:purchase_blanket_order.model_purchase_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_wizard__purchase_order_id
+#, fuzzy
 msgid "Purchase Order"
-msgstr ""
+msgstr "Pedido de compra"
 
 #. module: purchase_blanket_order
 #: model:ir.model,name:purchase_blanket_order.model_purchase_order_line
+#, fuzzy
 msgid "Purchase Order Line"
-msgstr ""
+msgstr "Liña de pedido de compra"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__purchase_lines
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.purchase_blanket_order_line_form
+#, fuzzy
 msgid "Purchase Order Lines"
-msgstr ""
+msgstr "Liñas de pedido de compra"
 
 #. module: purchase_blanket_order
 #. odoo-python
 #: code:addons/purchase_blanket_order/models/blanket_orders.py:0
+#, fuzzy
 msgid "Quantity must be greater than zero"
-msgstr ""
+msgstr "A cantidade debe ser maior que cero"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_wizard_line__qty
+#, fuzzy
 msgid "Quantity to Order"
-msgstr ""
+msgstr "Cantidade a pedir"
 
 #. module: purchase_blanket_order
 #. odoo-python
 #: code:addons/purchase_blanket_order/wizard/create_purchase_orders.py:0
+#, fuzzy
 msgid "RFQ"
-msgstr ""
+msgstr "SdP"
 
 #. module: purchase_blanket_order
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.view_purchase_blanket_order_form
+#, fuzzy
 msgid "RFQ/Orders"
-msgstr ""
+msgstr "Solicitude de orzamento/Pedidos"
 
 #. module: purchase_blanket_order
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.view_purchase_blanket_order_search
+#, fuzzy
 msgid "Received Qty"
-msgstr ""
+msgstr "Cant. recibida"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__received_uom_qty
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__received_uom_qty
+#, fuzzy
 msgid "Received quantity"
-msgstr ""
+msgstr "Cantidade recibida"
 
 #. module: purchase_blanket_order
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.view_purchase_blanket_order_search
+#, fuzzy
 msgid "Remaining Qty"
-msgstr ""
+msgstr "Cantidade restante"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__remaining_uom_qty
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__remaining_uom_qty
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_wizard_line__remaining_uom_qty
+#, fuzzy
 msgid "Remaining quantity"
-msgstr ""
+msgstr "Cantidade restante"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__remaining_qty
+#, fuzzy
 msgid "Remaining quantity in base UoM"
-msgstr ""
+msgstr "Cantidade restante en UdM base"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__user_id
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__user_id
+#, fuzzy
 msgid "Responsible"
-msgstr ""
+msgstr "Responsable"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__activity_user_id
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__activity_user_id
+#, fuzzy
 msgid "Responsible User"
-msgstr ""
+msgstr "Usuario responsable"
 
 #. module: purchase_blanket_order
 #. odoo-python
 #: code:addons/purchase_blanket_order/models/purchase_order.py:0
+#, fuzzy
 msgid ""
 "Schedule dates defined on the Purchase Order Line and on the Blanket Order "
 "Line do not match."
 msgstr ""
+"As datas programadas definidas na liña de pedido de compra e na liña de "
+"pedido xeral non coinciden."
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__date_schedule
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_wizard_line__date_schedule
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.report_blanketorder_document
+#, fuzzy
 msgid "Scheduled Date"
-msgstr ""
+msgstr "Data programada"
 
 #. module: purchase_blanket_order
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.purchase_blanket_order_line_search
+#, fuzzy
 msgid "Search Purchase Blanket Order Line"
-msgstr ""
+msgstr "Buscar liña de pedido xeral de compra"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__sequence
+#, fuzzy
 msgid "Sequence"
-msgstr ""
+msgstr "Secuencia"
 
 #. module: purchase_blanket_order
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.view_purchase_blanket_order_form
+#, fuzzy
 msgid "Setup default terms and conditions in your company settings."
 msgstr ""
+"Configurar os termos e condicións predeterminados nos axustes da empresa."
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__date_start
+#, fuzzy
 msgid "Start Date"
-msgstr ""
+msgstr "Data de inicio"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__state
+#, fuzzy
 msgid "State"
-msgstr ""
+msgstr "Estado"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,help:purchase_blanket_order.field_purchase_blanket_order__activity_state
 #: model:ir.model.fields,help:purchase_blanket_order.field_purchase_blanket_order_line__activity_state
+#, fuzzy
 msgid ""
 "Status based on activities\n"
 "Overdue: Due date is already passed\n"
 "Today: Activity date is today\n"
 "Planned: Future activities."
 msgstr ""
+"Estado baseado en actividades\n"
+"Vencida: a data límite xa pasou\n"
+"Hoxe: a data límite é hoxe\n"
+"Planificada: actividades futuras."
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__price_subtotal
+#, fuzzy
 msgid "Subtotal"
-msgstr ""
+msgstr "Subtotal"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__price_tax
+#, fuzzy
 msgid "Tax"
-msgstr ""
+msgstr "Imposto"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__amount_tax
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__taxes_id
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_wizard_line__taxes_id
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.report_blanketorder_document
+#, fuzzy
 msgid "Taxes"
-msgstr ""
+msgstr "Impostos"
 
 #. module: purchase_blanket_order
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.view_purchase_blanket_order_form
+#, fuzzy
 msgid "Terms and Conditions"
-msgstr ""
+msgstr "Termos e condicións"
 
 #. module: purchase_blanket_order
 #. odoo-python
 #: code:addons/purchase_blanket_order/models/purchase_order.py:0
+#, fuzzy
 msgid ""
 "The currency of the blanket order must match with that of the purchase "
 "order."
-msgstr ""
+msgstr "A moeda do pedido xeral debe coincidir coa do pedido de compra."
 
 #. module: purchase_blanket_order
 #. odoo-python
 #: code:addons/purchase_blanket_order/models/purchase_order.py:0
+#, fuzzy
 msgid "The vendor must be equal to the blanket order lines vendor"
-msgstr ""
+msgstr "O provedor debe ser igual ao provedor das liñas do pedido xeral"
 
 #. module: purchase_blanket_order
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.view_purchase_blanket_order_form
+#, fuzzy
 msgid "To Draft"
-msgstr ""
+msgstr "A borrador"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__amount_total
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__price_total
+#, fuzzy
 msgid "Total"
-msgstr ""
+msgstr "Total"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,help:purchase_blanket_order.field_purchase_blanket_order__activity_exception_decoration
 #: model:ir.model.fields,help:purchase_blanket_order.field_purchase_blanket_order_line__activity_exception_decoration
+#, fuzzy
 msgid "Type of the exception activity on record."
-msgstr ""
+msgstr "Tipo de actividade de excepción no rexistro."
 
 #. module: purchase_blanket_order
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.report_blanketorder_document
+#, fuzzy
 msgid "Unit Price"
-msgstr ""
+msgstr "Prezo unitario"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__product_uom
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_wizard_line__product_uom
+#, fuzzy
 msgid "Unit of Measure"
-msgstr ""
+msgstr "Unidade de medida"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__amount_untaxed
+#, fuzzy
 msgid "Untaxed Amount"
-msgstr ""
+msgstr "Base impoñible"
 
 #. module: purchase_blanket_order
 #: model_terms:ir.actions.act_window,help:purchase_blanket_order.act_open_purchase_blanket_order_view
+#, fuzzy
 msgid ""
 "Use this menu to search within your blanket orders. For each blanket order,\n"
 "                you can track the related discussion with the vendor, control\n"
 "                the products received and control the vendor bills."
 msgstr ""
+"Utilice este menú para buscar dentro dos seus pedidos xerais. Para cada "
+"pedido xeral,\n"
+"                pode facer un seguimento das conversas co provedor, "
+"controlar\n"
+"                os produtos recibidos e controlar as facturas do provedor."
 
 #. module: purchase_blanket_order
 #: model_terms:ir.ui.view,arch_db:purchase_blanket_order.report_blanketorder_document
+#, fuzzy
 msgid "VAT:"
-msgstr ""
+msgstr "NIF:"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__validity_date
+#, fuzzy
 msgid "Validity Date"
-msgstr ""
+msgstr "Data de validez"
 
 #. module: purchase_blanket_order
 #. odoo-python
 #: code:addons/purchase_blanket_order/models/blanket_orders.py:0
+#, fuzzy
 msgid "Validity date is mandatory"
-msgstr ""
+msgstr "A data de validez é obrigatoria"
 
 #. module: purchase_blanket_order
 #. odoo-python
 #: code:addons/purchase_blanket_order/models/blanket_orders.py:0
+#, fuzzy
 msgid "Validity date must be in the future"
-msgstr ""
+msgstr "A data de validez debe ser superior á data de hoxe"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__partner_id
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__partner_id
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_wizard_line__partner_id
+#, fuzzy
 msgid "Vendor"
-msgstr ""
+msgstr "Provedor"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__partner_ref
+#, fuzzy
 msgid "Vendor Reference"
-msgstr ""
+msgstr "Referencia do provedor"
 
 #. module: purchase_blanket_order
 #: model:ir.actions.server,name:purchase_blanket_order.warnings_purchase_blanket_orders_cron_ir_actions_server
+#, fuzzy
 msgid "Warnings Blanket Orders"
-msgstr ""
+msgstr "Advertencias de pedidos xerais"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order__website_message_ids
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_line__website_message_ids
+#, fuzzy
 msgid "Website Messages"
-msgstr ""
+msgstr "Mensaxes do sitio web"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,help:purchase_blanket_order.field_purchase_blanket_order__website_message_ids
 #: model:ir.model.fields,help:purchase_blanket_order.field_purchase_blanket_order_line__website_message_ids
+#, fuzzy
 msgid "Website communication history"
-msgstr ""
+msgstr "Historial de comunicación do sitio web"
 
 #. module: purchase_blanket_order
 #: model:ir.model.fields,field_description:purchase_blanket_order.field_purchase_blanket_order_wizard_line__wizard_id
+#, fuzzy
 msgid "Wizard"
-msgstr ""
+msgstr "Asistente"
 
 #. module: purchase_blanket_order
 #. odoo-python
 #: code:addons/purchase_blanket_order/models/blanket_orders.py:0
+#, fuzzy
 msgid ""
 "You can not delete a blanket order with opened purchase orders! Try to "
 "cancel them before."
 msgstr ""
+"Non pode eliminar un pedido xeral con pedidos de compra abertos! Tente "
+"cancelalos antes."
 
 #. module: purchase_blanket_order
 #. odoo-python
 #: code:addons/purchase_blanket_order/models/blanket_orders.py:0
+#, fuzzy
 msgid "You can not delete an open blanket order! Try to cancel it before."
-msgstr ""
+msgstr "Non pode eliminar un pedido xeral aberto! Tente cancelalo antes."
 
 #. module: purchase_blanket_order
 #. odoo-python
 #: code:addons/purchase_blanket_order/wizard/create_purchase_orders.py:0
+#, fuzzy
 msgid "You can't create a purchase order from an expired blanket order!"
-msgstr ""
+msgstr "Non se pode crear un pedido a partir dun pedido xeral caducado!"
 
 #. module: purchase_blanket_order
 #. odoo-python
 #: code:addons/purchase_blanket_order/wizard/create_purchase_orders.py:0
+#, fuzzy
 msgid "You can't order more than the remaining quantities"
-msgstr ""
+msgstr "Non pode pedir unha cantidade superior ás cantidades restantes"
 
 #. module: purchase_blanket_order
 #. odoo-python
 #: code:addons/purchase_blanket_order/wizard/create_purchase_orders.py:0
+#, fuzzy
 msgid "You have to select lines from the same company."
-msgstr ""
+msgstr "Debe seleccionar liñas da mesma empresa."
 
 #. module: purchase_blanket_order
 #. odoo-python
 #: code:addons/purchase_blanket_order/models/blanket_orders.py:0
+#, fuzzy
 msgid "remaining"
-msgstr ""
+msgstr "restante"
