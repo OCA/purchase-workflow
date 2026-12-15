@@ -6,40 +6,47 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 21:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: purchase_work_acceptance_evaluation
 #: model:ir.model.fields.selection,name:purchase_work_acceptance_evaluation.selection__work_acceptance_evaluation__state_required__accept
 #: model:ir.model.fields.selection,name:purchase_work_acceptance_evaluation.selection__work_acceptance_evaluation_report__wa_state__accept
 #: model_terms:ir.ui.view,arch_db:purchase_work_acceptance_evaluation.work_acceptance_evaluation_report_search_view
+#, fuzzy
 msgid "Accepted"
-msgstr ""
+msgstr "Aceptado"
 
 #. module: purchase_work_acceptance_evaluation
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation_report__date_accept
+#, fuzzy
 msgid "Accepted Date"
-msgstr ""
+msgstr "Data aceptada"
 
 #. module: purchase_work_acceptance_evaluation
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation__active
+#, fuzzy
 msgid "Active"
-msgstr ""
+msgstr "Activo"
 
 #. module: purchase_work_acceptance_evaluation
 #: model_terms:ir.ui.view,arch_db:purchase_work_acceptance_evaluation.view_work_acceptance_evaluation_form
+#, fuzzy
 msgid "Archived"
-msgstr ""
+msgstr "Arquivado"
 
 #. module: purchase_work_acceptance_evaluation
 #: model:ir.model.fields.selection,name:purchase_work_acceptance_evaluation.selection__work_acceptance_evaluation_report__wa_state__cancel
+#, fuzzy
 msgid "Cancelled"
-msgstr ""
+msgstr "Cancelado"
 
 #. module: purchase_work_acceptance_evaluation
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation__name
@@ -47,111 +54,129 @@ msgstr ""
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation_result__case_id
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation_score__evaluation_id
 #: model_terms:ir.ui.view,arch_db:purchase_work_acceptance_evaluation.work_acceptance_evaluation_report_search_view
+#, fuzzy
 msgid "Case Name"
-msgstr ""
+msgstr "Nome do caso"
 
 #. module: purchase_work_acceptance_evaluation
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation_report__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: purchase_work_acceptance_evaluation
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation__create_uid
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation_result__create_uid
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation_score__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: purchase_work_acceptance_evaluation
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation__create_date
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation_result__create_date
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation_score__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: purchase_work_acceptance_evaluation
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation__display_name
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation_report__display_name
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation_result__display_name
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation_score__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: purchase_work_acceptance_evaluation
 #: model:ir.model.fields.selection,name:purchase_work_acceptance_evaluation.selection__work_acceptance_evaluation__state_required__draft
 #: model:ir.model.fields.selection,name:purchase_work_acceptance_evaluation.selection__work_acceptance_evaluation_report__wa_state__draft
+#, fuzzy
 msgid "Draft"
-msgstr ""
+msgstr "Borrador"
 
 #. module: purchase_work_acceptance_evaluation
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation_result__editable
+#, fuzzy
 msgid "Editable"
-msgstr ""
+msgstr "Editable"
 
 #. module: purchase_work_acceptance_evaluation
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_res_config_settings__group_enable_eval_on_wa
 #: model:res.groups,name:purchase_work_acceptance_evaluation.group_enable_eval_on_wa
+#, fuzzy
 msgid "Enable Evaluation on Work Acceptance"
-msgstr ""
+msgstr "Permitir a avaliación sobre a aceptación do traballo"
 
 #. module: purchase_work_acceptance_evaluation
 #: model_terms:ir.ui.view,arch_db:purchase_work_acceptance_evaluation.view_work_acceptance_evaluation_tab_form
+#, fuzzy
 msgid "Evaluation"
-msgstr ""
+msgstr "Avaliación"
 
 #. module: purchase_work_acceptance_evaluation
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance__evaluation_result_ids
+#, fuzzy
 msgid "Evaluation Results"
-msgstr ""
+msgstr "Resultados da avaliación"
 
 #. module: purchase_work_acceptance_evaluation
 #: model_terms:ir.ui.view,arch_db:purchase_work_acceptance_evaluation.work_acceptance_evaluation_report_search_view
+#, fuzzy
 msgid "Group By"
-msgstr ""
+msgstr "Agrupar por"
 
 #. module: purchase_work_acceptance_evaluation
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation__id
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation_report__id
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation_result__id
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation_score__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: purchase_work_acceptance_evaluation
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation__write_uid
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation_result__write_uid
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation_score__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: purchase_work_acceptance_evaluation
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation__write_date
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation_result__write_date
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation_score__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: purchase_work_acceptance_evaluation
 #: model_terms:ir.ui.view,arch_db:purchase_work_acceptance_evaluation.work_acceptance_evaluation_report_search_view
+#, fuzzy
 msgid "Not Accepted"
-msgstr ""
+msgstr "Non aceptado"
 
 #. module: purchase_work_acceptance_evaluation
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation_report__note
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation_result__note
+#, fuzzy
 msgid "Note"
-msgstr ""
+msgstr "Nota"
 
 #. module: purchase_work_acceptance_evaluation
 #. odoo-python
 #: code:addons/purchase_work_acceptance_evaluation/models/work_acceptance.py:0
+#, fuzzy
 msgid "Please evaluate - %s"
-msgstr ""
+msgstr "Por favor, avalíe - %s"
 
 #. module: purchase_work_acceptance_evaluation
 #: model:ir.model,name:purchase_work_acceptance_evaluation.model_res_config_settings
+#, fuzzy
 msgid "Procurement purchase grouping settings"
-msgstr ""
+msgstr "Axustes da agrupación de compras de aprovisionamento"
 
 #. module: purchase_work_acceptance_evaluation
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation__score_ids
@@ -160,51 +185,62 @@ msgstr ""
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation_score__score
 #: model_terms:ir.ui.view,arch_db:purchase_work_acceptance_evaluation.view_work_acceptance_evaluation_form
 #: model_terms:ir.ui.view,arch_db:purchase_work_acceptance_evaluation.work_acceptance_evaluation_report_search_view
+#, fuzzy
 msgid "Score"
-msgstr ""
+msgstr "Puntuación"
 
 #. module: purchase_work_acceptance_evaluation
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation_report__score_id
+#, fuzzy
 msgid "Score ID"
-msgstr ""
+msgstr "ID de puntuación"
 
 #. module: purchase_work_acceptance_evaluation
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation__state_required
+#, fuzzy
 msgid "State Required"
-msgstr ""
+msgstr "Provincia requirida"
 
 #. module: purchase_work_acceptance_evaluation
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation_report__wa_state
+#, fuzzy
 msgid "Status"
-msgstr ""
+msgstr "Estado"
 
 #. module: purchase_work_acceptance_evaluation
 #: model:ir.model.fields,help:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation__state_required
+#, fuzzy
 msgid "Status of Work Acceptance that user need to fill the evaluation"
 msgstr ""
+"Estado de aceptación do traballo que o usuario necesita para encher a "
+"avaliación"
 
 #. module: purchase_work_acceptance_evaluation
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation_score__name
+#, fuzzy
 msgid "Values"
-msgstr ""
+msgstr "Valores"
 
 #. module: purchase_work_acceptance_evaluation
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation_report__partner_id
 #: model_terms:ir.ui.view,arch_db:purchase_work_acceptance_evaluation.work_acceptance_evaluation_report_search_view
+#, fuzzy
 msgid "Vendor"
-msgstr ""
+msgstr "Provedor"
 
 #. module: purchase_work_acceptance_evaluation
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation_report__wa_id
 #: model:ir.model.fields,field_description:purchase_work_acceptance_evaluation.field_work_acceptance_evaluation_result__wa_id
 #: model_terms:ir.ui.view,arch_db:purchase_work_acceptance_evaluation.work_acceptance_evaluation_report_search_view
+#, fuzzy
 msgid "WA Reference"
-msgstr ""
+msgstr "Referencia WA"
 
 #. module: purchase_work_acceptance_evaluation
 #: model:ir.model,name:purchase_work_acceptance_evaluation.model_work_acceptance
+#, fuzzy
 msgid "Work Acceptance"
-msgstr ""
+msgstr "Aceptación de traballo"
 
 #. module: purchase_work_acceptance_evaluation
 #: model:ir.actions.act_window,name:purchase_work_acceptance_evaluation.work_acceptance_evaluation_action
@@ -212,22 +248,26 @@ msgstr ""
 #: model:ir.ui.menu,name:purchase_work_acceptance_evaluation.menu_work_acceptance_evaluation
 #: model_terms:ir.ui.view,arch_db:purchase_work_acceptance_evaluation.view_work_acceptance_evaluation_form
 #: model_terms:ir.ui.view,arch_db:purchase_work_acceptance_evaluation.view_work_acceptance_evaluation_search
+#, fuzzy
 msgid "Work Acceptance Evaluation"
-msgstr ""
+msgstr "Avaliación da aceptación do traballo"
 
 #. module: purchase_work_acceptance_evaluation
 #: model:ir.actions.act_window,name:purchase_work_acceptance_evaluation.work_acceptance_evaluation_report_action
 #: model:ir.model,name:purchase_work_acceptance_evaluation.model_work_acceptance_evaluation_report
 #: model:ir.ui.menu,name:purchase_work_acceptance_evaluation.work_acceptance_evaluation_report_menu
+#, fuzzy
 msgid "Work Acceptance Evaluation Report"
-msgstr ""
+msgstr "Informe de avaliación da aceptación do traballo"
 
 #. module: purchase_work_acceptance_evaluation
 #: model:ir.model,name:purchase_work_acceptance_evaluation.model_work_acceptance_evaluation_result
+#, fuzzy
 msgid "Work Acceptance Evaluation Result"
-msgstr ""
+msgstr "Resultado da avaliación da aceptación do traballo"
 
 #. module: purchase_work_acceptance_evaluation
 #: model:ir.model,name:purchase_work_acceptance_evaluation.model_work_acceptance_evaluation_score
+#, fuzzy
 msgid "Work Acceptance Evaluation Score"
-msgstr ""
+msgstr "Puntuación da avaliación da aceptación do traballo"
