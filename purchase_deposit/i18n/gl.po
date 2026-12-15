@@ -6,13 +6,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 21:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: purchase_deposit
 #: model_terms:ir.ui.view,arch_db:purchase_deposit.view_purchase_advance_payment_inv
@@ -23,202 +25,248 @@ msgstr ""
 
 #. module: purchase_deposit
 #: model:ir.model.fields,help:purchase_deposit.field_purchase_advance_payment_inv__deposit_account_id
+#, fuzzy
 msgid "Account used for deposits"
-msgstr ""
+msgstr "Conta utilizada para anticipos"
 
 #. module: purchase_deposit
 #: model_terms:ir.ui.view,arch_db:purchase_deposit.view_purchase_advance_payment_inv
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: purchase_deposit
 #: model:ir.model,name:purchase_deposit.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: purchase_deposit
 #: model_terms:ir.ui.view,arch_db:purchase_deposit.view_purchase_advance_payment_inv
+#, fuzzy
 msgid "Create Bill"
-msgstr ""
+msgstr "Crear factura"
 
 #. module: purchase_deposit
 #: model_terms:ir.ui.view,arch_db:purchase_deposit.view_purchase_advance_payment_inv
+#, fuzzy
 msgid "Create and View bills"
-msgstr ""
+msgstr "Crear e ver facturas de provedor"
 
 #. module: purchase_deposit
 #: model:ir.model.fields,field_description:purchase_deposit.field_purchase_advance_payment_inv__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: purchase_deposit
 #: model:ir.model.fields,field_description:purchase_deposit.field_purchase_advance_payment_inv__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: purchase_deposit
 #: model:ir.model.fields,help:purchase_deposit.field_res_company__purchase_deposit_product_id
 #: model:ir.model.fields,help:purchase_deposit.field_res_config_settings__purchase_deposit_product_id
+#, fuzzy
 msgid "Default product used for payment advances."
-msgstr ""
+msgstr "Produto predeterminado usado para os anticipos de pagamento."
 
 #. module: purchase_deposit
 #: model:ir.model.fields,field_description:purchase_deposit.field_purchase_advance_payment_inv__amount
+#, fuzzy
 msgid "Deposit Payment Amount"
-msgstr ""
+msgstr "Importe do anticipo"
 
 #. module: purchase_deposit
 #: model:ir.model.fields,field_description:purchase_deposit.field_purchase_advance_payment_inv__purchase_deposit_product_id
+#, fuzzy
 msgid "Deposit Payment Product"
-msgstr ""
+msgstr "Produto do anticipo"
 
 #. module: purchase_deposit
 #: model_terms:ir.ui.view,arch_db:purchase_deposit.res_config_settings_view_form_purchase
+#, fuzzy
 msgid "Deposit Payments"
-msgstr ""
+msgstr "Anticipos"
 
 #. module: purchase_deposit
 #: model:ir.model.fields.selection,name:purchase_deposit.selection__purchase_advance_payment_inv__advance_payment_method__fixed
+#, fuzzy
 msgid "Deposit payment (fixed amount)"
-msgstr ""
+msgstr "Anticipo (importe fixo)"
 
 #. module: purchase_deposit
 #: model:ir.model.fields.selection,name:purchase_deposit.selection__purchase_advance_payment_inv__advance_payment_method__percentage
+#, fuzzy
 msgid "Deposit payment (percentage)"
-msgstr ""
+msgstr "Anticipo (porcentaxe)"
 
 #. module: purchase_deposit
 #: model:ir.model.fields,help:purchase_deposit.field_purchase_order_line__is_deposit
+#, fuzzy
 msgid ""
 "Deposit payments are made when creating bills from a purchase order. They "
 "are not copied when duplicating a purchase order."
 msgstr ""
+"Os anticipos realízanse ao crear facturas de provedor a partir dun pedido de "
+"compra. Non se copian ao duplicar un pedido de compra."
 
 #. module: purchase_deposit
 #: model:ir.model.fields,field_description:purchase_deposit.field_purchase_advance_payment_inv__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: purchase_deposit
 #: model:ir.model.fields,field_description:purchase_deposit.field_purchase_advance_payment_inv__deposit_account_id
+#, fuzzy
 msgid "Expense Account"
-msgstr ""
+msgstr "Conta de gastos"
 
 #. module: purchase_deposit
 #: model:ir.model.fields,field_description:purchase_deposit.field_purchase_advance_payment_inv__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: purchase_deposit
 #: model:ir.actions.act_window,name:purchase_deposit.action_view_purchase_advance_payment_inv
+#, fuzzy
 msgid "Invoice Order"
-msgstr ""
+msgstr "Orde de facturación"
 
 #. module: purchase_deposit
 #: model_terms:ir.ui.view,arch_db:purchase_deposit.view_purchase_advance_payment_inv
+#, fuzzy
 msgid "Invoice Purchases Order"
-msgstr ""
+msgstr "Factura de pedido de compra"
 
 #. module: purchase_deposit
 #: model_terms:ir.ui.view,arch_db:purchase_deposit.view_purchase_advance_payment_inv
+#, fuzzy
 msgid ""
 "Invoices will be created in draft so that you can review them before "
 "validation."
 msgstr ""
+"As facturas crearanse en borrador para que poida revisalas antes da súa "
+"validación."
 
 #. module: purchase_deposit
 #: model:ir.model.fields,field_description:purchase_deposit.field_purchase_order_line__is_deposit
+#, fuzzy
 msgid "Is a deposit payment"
-msgstr ""
+msgstr "É un anticipo"
 
 #. module: purchase_deposit
 #: model:ir.model,name:purchase_deposit.model_account_move
+#, fuzzy
 msgid "Journal Entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: purchase_deposit
 #: model:ir.model.fields,field_description:purchase_deposit.field_purchase_advance_payment_inv__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: purchase_deposit
 #: model:ir.model.fields,field_description:purchase_deposit.field_purchase_advance_payment_inv__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: purchase_deposit
 #: model:ir.model.fields,field_description:purchase_deposit.field_res_company__purchase_deposit_limit_order_total
 #: model:ir.model.fields,field_description:purchase_deposit.field_res_config_settings__purchase_deposit_limit_order_total
+#, fuzzy
 msgid "Limit Deposits to Order Total"
-msgstr ""
+msgstr "Limitar os anticipos ao total do pedido"
 
 #. module: purchase_deposit
 #: model:ir.model,name:purchase_deposit.model_res_config_settings
+#, fuzzy
 msgid "Procurement purchase grouping settings"
-msgstr ""
+msgstr "Axustes da agrupación de compras de aprovisionamento"
 
 #. module: purchase_deposit
 #: model_terms:ir.ui.view,arch_db:purchase_deposit.res_config_settings_view_form_purchase
+#, fuzzy
 msgid "Product used for deposit payments"
-msgstr ""
+msgstr "Produto usado para os anticipos"
 
 #. module: purchase_deposit
 #: model:ir.model,name:purchase_deposit.model_purchase_advance_payment_inv
+#, fuzzy
 msgid "Purchase Advance Payment Invoice"
-msgstr ""
+msgstr "Factura de anticipo de compra"
 
 #. module: purchase_deposit
 #: model:ir.model.fields,field_description:purchase_deposit.field_res_company__purchase_deposit_product_id
 #: model:ir.model.fields,field_description:purchase_deposit.field_res_config_settings__purchase_deposit_product_id
+#, fuzzy
 msgid "Purchase Deposit Product"
-msgstr ""
+msgstr "Produto de anticipo de compra"
 
 #. module: purchase_deposit
 #: model:ir.model,name:purchase_deposit.model_purchase_order
+#, fuzzy
 msgid "Purchase Order"
-msgstr ""
+msgstr "Pedido de compra"
 
 #. module: purchase_deposit
 #: model:ir.model,name:purchase_deposit.model_purchase_order_line
+#, fuzzy
 msgid "Purchase Order Line"
-msgstr ""
+msgstr "Liña de pedido de compra"
 
 #. module: purchase_deposit
 #: model_terms:ir.ui.view,arch_db:purchase_deposit.res_config_settings_view_form_purchase
+#, fuzzy
 msgid ""
 "Refuse a deposit when the deposits already invoiced, plus the one being "
 "registered, exceed the purchase order total"
 msgstr ""
+"Rexeitar un anticipo cando os anticipos xa facturados, máis o que se está "
+"rexistrando, superen o total do pedido de compra"
 
 #. module: purchase_deposit
 #: model:ir.model.fields,help:purchase_deposit.field_res_company__purchase_deposit_limit_order_total
 #: model:ir.model.fields,help:purchase_deposit.field_res_config_settings__purchase_deposit_limit_order_total
+#, fuzzy
 msgid ""
 "Refuse a deposit when the deposits already invoiced, plus the one being "
 "registered, exceed the purchase order total."
 msgstr ""
+"Rexeitar un anticipo cando os anticipos xa facturados, máis o que se está "
+"rexistrando, superen o total do pedido de compra."
 
 #. module: purchase_deposit
 #: model_terms:ir.ui.view,arch_db:purchase_deposit.view_purchase_order_form_inherit
+#, fuzzy
 msgid "Register Deposit"
-msgstr ""
+msgstr "Rexistrar anticipo"
 
 #. module: purchase_deposit
 #: model:ir.model.fields,help:purchase_deposit.field_purchase_advance_payment_inv__deposit_taxes_id
+#, fuzzy
 msgid "Taxes used for deposits"
-msgstr ""
+msgstr "Impostos usados para anticipos"
 
 #. module: purchase_deposit
 #: model:ir.model.fields,help:purchase_deposit.field_purchase_advance_payment_inv__amount
+#, fuzzy
 msgid "The amount to be invoiced in advance, taxes excluded."
-msgstr ""
+msgstr "O importe que se vai facturar por adiantado, sen impostos."
 
 #. module: purchase_deposit
 #: model:ir.model.fields,field_description:purchase_deposit.field_purchase_advance_payment_inv__deposit_taxes_id
+#, fuzzy
 msgid "Vendor Taxes"
-msgstr ""
+msgstr "Impostos de provedor"
 
 #. module: purchase_deposit
 #: model:ir.model.fields,field_description:purchase_deposit.field_purchase_advance_payment_inv__advance_payment_method
+#, fuzzy
 msgid "What do you want to invoice?"
-msgstr ""
+msgstr "Que quere facturar?"
