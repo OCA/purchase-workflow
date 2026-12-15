@@ -25,9 +25,8 @@ msgid ""
 "<span class=\"fa fa-lg fa-building-o\" title=\"Values set here are company-"
 "specific.\" groups=\"base.group_multi_company\"/>"
 msgstr ""
-"<span class=\"fa fa-lg fa-building-o\" title="
-"\"Buraya girilen değer şirkete özeldir.\" groups=\"base.group_multi_company\""
-"/>"
+"<span class=\"fa fa-lg fa-building-o\" title=\"Buraya girilen değer şirkete "
+"özeldir.\" groups=\"base.group_multi_company\"/>"
 
 #. module: purchase_order_approved
 #: model_terms:ir.ui.view,arch_db:purchase_order_approved.view_purchase_configuration
@@ -135,6 +134,11 @@ msgid "Procurement purchase grouping settings"
 msgstr ""
 
 #. module: purchase_order_approved
+#: model:ir.model,name:purchase_order_approved.model_product_product
+msgid "Product Variant"
+msgstr ""
+
+#. module: purchase_order_approved
 #: model:ir.model,name:purchase_order_approved.model_purchase_order
 #, fuzzy
 msgid "Purchase Order"
@@ -178,6 +182,11 @@ msgstr ""
 #, fuzzy
 msgid "Status"
 msgstr "Durumu"
+
+#. module: purchase_order_approved
+#: model:ir.model,name:purchase_order_approved.model_report_stock_report_product_product_replenishment
+msgid "Stock Replenishment Report"
+msgstr ""
 
 #. module: purchase_order_approved
 #: model:ir.model.fields,help:purchase_order_approved.field_purchase_order__picking_type_id

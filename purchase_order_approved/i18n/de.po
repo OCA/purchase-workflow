@@ -126,6 +126,11 @@ msgid "Procurement purchase grouping settings"
 msgstr ""
 
 #. module: purchase_order_approved
+#: model:ir.model,name:purchase_order_approved.model_product_product
+msgid "Product Variant"
+msgstr ""
+
+#. module: purchase_order_approved
 #: model:ir.model,name:purchase_order_approved.model_purchase_order
 msgid "Purchase Order"
 msgstr "Bestellauftrag"
@@ -163,6 +168,11 @@ msgstr ""
 #. module: purchase_order_approved
 #: model:ir.model.fields,field_description:purchase_order_approved.field_purchase_order__state
 msgid "Status"
+msgstr ""
+
+#. module: purchase_order_approved
+#: model:ir.model,name:purchase_order_approved.model_report_stock_report_product_product_replenishment
+msgid "Stock Replenishment Report"
 msgstr ""
 
 #. module: purchase_order_approved

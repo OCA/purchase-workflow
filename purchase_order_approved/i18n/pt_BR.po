@@ -10,8 +10,8 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-06-10 05:30+0000\n"
 "PO-Revision-Date: 2024-05-21 01:00+0000\n"
-"Last-Translator: Rodrigo Macedo <sottomaiormacedotec@users.noreply."
-"translation.odoo-community.org>\n"
+"Last-Translator: Rodrigo Macedo "
+"<sottomaiormacedotec@users.noreply.translation.odoo-community.org>\n"
 "Language-Team: Portuguese (Brazil) (https://www.transifex.com/oca/teams/"
 "23907/pt_BR/)\n"
 "Language: pt_BR\n"
@@ -139,6 +139,11 @@ msgid "Procurement purchase grouping settings"
 msgstr "Configurações de agrupamento de compras de compras"
 
 #. module: purchase_order_approved
+#: model:ir.model,name:purchase_order_approved.model_product_product
+msgid "Product Variant"
+msgstr ""
+
+#. module: purchase_order_approved
 #: model:ir.model,name:purchase_order_approved.model_purchase_order
 msgid "Purchase Order"
 msgstr "Pedido de Compra"
@@ -181,6 +186,11 @@ msgstr "Estado 'Aprovado' em pedidos de compra"
 #: model:ir.model.fields,field_description:purchase_order_approved.field_purchase_order__state
 msgid "Status"
 msgstr "Situação"
+
+#. module: purchase_order_approved
+#: model:ir.model,name:purchase_order_approved.model_report_stock_report_product_product_replenishment
+msgid "Stock Replenishment Report"
+msgstr ""
 
 #. module: purchase_order_approved
 #: model:ir.model.fields,help:purchase_order_approved.field_purchase_order__picking_type_id
