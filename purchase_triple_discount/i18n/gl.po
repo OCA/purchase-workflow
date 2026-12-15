@@ -6,109 +6,127 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 21:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: purchase_triple_discount
 #: model:ir.model,name:purchase_triple_discount.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: purchase_triple_discount
 #: model:ir.model.fields,field_description:purchase_triple_discount.field_res_partner__default_supplierinfo_discount1
 #: model:ir.model.fields,field_description:purchase_triple_discount.field_res_users__default_supplierinfo_discount1
+#, fuzzy
 msgid "Default Supplier Discount 1 (%)"
-msgstr ""
+msgstr "Desconto predeterminado do provedor 1 (%)"
 
 #. module: purchase_triple_discount
 #: model:ir.model.fields,field_description:purchase_triple_discount.field_res_partner__default_supplierinfo_discount2
 #: model:ir.model.fields,field_description:purchase_triple_discount.field_res_users__default_supplierinfo_discount2
+#, fuzzy
 msgid "Default Supplier Discount 2 (%)"
-msgstr ""
+msgstr "Desconto predeterminado do provedor 2 (%)"
 
 #. module: purchase_triple_discount
 #: model:ir.model.fields,field_description:purchase_triple_discount.field_res_partner__default_supplierinfo_discount3
 #: model:ir.model.fields,field_description:purchase_triple_discount.field_res_users__default_supplierinfo_discount3
+#, fuzzy
 msgid "Default Supplier Discount 3 (%)"
-msgstr ""
+msgstr "Desconto predeterminado do provedor 3 (%)"
 
 #. module: purchase_triple_discount
 #: model:ir.model.fields,field_description:purchase_triple_discount.field_product_supplierinfo__discount1
 #: model:ir.model.fields,field_description:purchase_triple_discount.field_purchase_order_line__discount1
 #: model:ir.model.fields,field_description:purchase_triple_discount.field_purchase_triple_discount_mixin__discount1
+#, fuzzy
 msgid "Disc. 1 (%)"
-msgstr ""
+msgstr "Desc. 1 (%)"
 
 #. module: purchase_triple_discount
 #: model:ir.model.fields,field_description:purchase_triple_discount.field_product_supplierinfo__discount2
 #: model:ir.model.fields,field_description:purchase_triple_discount.field_purchase_order_line__discount2
 #: model:ir.model.fields,field_description:purchase_triple_discount.field_purchase_triple_discount_mixin__discount2
+#, fuzzy
 msgid "Disc. 2 (%)"
-msgstr ""
+msgstr "Desc. 2 (%)"
 
 #. module: purchase_triple_discount
 #: model:ir.model.fields,field_description:purchase_triple_discount.field_product_supplierinfo__discount3
 #: model:ir.model.fields,field_description:purchase_triple_discount.field_purchase_order_line__discount3
 #: model:ir.model.fields,field_description:purchase_triple_discount.field_purchase_triple_discount_mixin__discount3
+#, fuzzy
 msgid "Disc. 3 (%)"
-msgstr ""
+msgstr "Desc. 3 (%)"
 
 #. module: purchase_triple_discount
 #: model:ir.model.fields,field_description:purchase_triple_discount.field_purchase_triple_discount_mixin__discount
+#, fuzzy
 msgid "Discount"
-msgstr ""
+msgstr "Desconto"
 
 #. module: purchase_triple_discount
 #: model:ir.model.fields,field_description:purchase_triple_discount.field_product_supplierinfo__discount
 #: model:ir.model.fields,field_description:purchase_triple_discount.field_purchase_order_line__discount
+#, fuzzy
 msgid "Discount (%)"
-msgstr ""
+msgstr "Desconto (%)"
 
 #. module: purchase_triple_discount
 #: model:ir.model.constraint,message:purchase_triple_discount.constraint_product_supplierinfo_discount1_limit
 #: model:ir.model.constraint,message:purchase_triple_discount.constraint_purchase_order_line_discount1_limit
 #: model:ir.model.constraint,message:purchase_triple_discount.constraint_purchase_triple_discount_mixin_discount1_limit
+#, fuzzy
 msgid "Discount 1 must be lower than 100%."
-msgstr ""
+msgstr "O desconto 1 debe ser menor do 100%."
 
 #. module: purchase_triple_discount
 #: model:ir.model.constraint,message:purchase_triple_discount.constraint_product_supplierinfo_discount2_limit
 #: model:ir.model.constraint,message:purchase_triple_discount.constraint_purchase_order_line_discount2_limit
 #: model:ir.model.constraint,message:purchase_triple_discount.constraint_purchase_triple_discount_mixin_discount2_limit
+#, fuzzy
 msgid "Discount 2 must be lower than 100%."
-msgstr ""
+msgstr "O desconto 2 debe ser inferior ao 100%."
 
 #. module: purchase_triple_discount
 #: model:ir.model.constraint,message:purchase_triple_discount.constraint_product_supplierinfo_discount3_limit
 #: model:ir.model.constraint,message:purchase_triple_discount.constraint_purchase_order_line_discount3_limit
 #: model:ir.model.constraint,message:purchase_triple_discount.constraint_purchase_triple_discount_mixin_discount3_limit
+#, fuzzy
 msgid "Discount 3 must be lower than 100%."
-msgstr ""
+msgstr "O desconto 3 debe ser inferior ao 100%."
 
 #. module: purchase_triple_discount
 #: model:ir.model,name:purchase_triple_discount.model_purchase_order
+#, fuzzy
 msgid "Purchase Order"
-msgstr ""
+msgstr "Pedido de compra"
 
 #. module: purchase_triple_discount
 #: model:ir.model,name:purchase_triple_discount.model_purchase_order_line
+#, fuzzy
 msgid "Purchase Order Line"
-msgstr ""
+msgstr "Liña de pedido de compra"
 
 #. module: purchase_triple_discount
 #: model:ir.model,name:purchase_triple_discount.model_purchase_triple_discount_mixin
+#, fuzzy
 msgid "Purchase Triple Discount Mixin"
-msgstr ""
+msgstr "Mixin de triplo desconto de compra"
 
 #. module: purchase_triple_discount
 #: model:ir.model,name:purchase_triple_discount.model_product_supplierinfo
+#, fuzzy
 msgid "Supplier Pricelist"
-msgstr ""
+msgstr "Tarifa do provedor"
 
 #. module: purchase_triple_discount
 #: model:ir.model.fields,help:purchase_triple_discount.field_res_partner__default_supplierinfo_discount1
@@ -117,7 +135,10 @@ msgstr ""
 #: model:ir.model.fields,help:purchase_triple_discount.field_res_users__default_supplierinfo_discount1
 #: model:ir.model.fields,help:purchase_triple_discount.field_res_users__default_supplierinfo_discount2
 #: model:ir.model.fields,help:purchase_triple_discount.field_res_users__default_supplierinfo_discount3
+#, fuzzy
 msgid ""
 "This value will be used as the default one, for each new supplierinfo line "
 "depending on that supplier."
 msgstr ""
+"Este valor usarase como valor predeterminado para cada nova liña de "
+"información de provedor que dependa dese provedor."
