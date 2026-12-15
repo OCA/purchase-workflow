@@ -6,91 +6,109 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 21:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: purchase_line_reassign
 #: model:ir.model.fields,field_description:purchase_line_reassign.field_purchase_order_line_reassign_wiz__allow_different_suppliers
+#, fuzzy
 msgid "Allow Different Suppliers"
-msgstr ""
+msgstr "Permitir provedores diferentes"
 
 #. module: purchase_line_reassign
 #: model:ir.model.fields,help:purchase_line_reassign.field_purchase_order_line_reassign_wiz__allow_different_suppliers
+#, fuzzy
 msgid "Allow selecting orders from other suppliers."
-msgstr ""
+msgstr "Permitir seleccionar pedidos doutros provedores"
 
 #. module: purchase_line_reassign
 #: model_terms:ir.ui.view,arch_db:purchase_line_reassign.purchase_order_line_reassign_wiz
+#, fuzzy
 msgid "Apply"
-msgstr ""
+msgstr "Aplicar"
 
 #. module: purchase_line_reassign
 #: model_terms:ir.ui.view,arch_db:purchase_line_reassign.purchase_order_line_reassign_wiz
+#, fuzzy
 msgid "Close"
-msgstr ""
+msgstr "Pechar"
 
 #. module: purchase_line_reassign
 #: model:ir.model.fields,field_description:purchase_line_reassign.field_purchase_order_line_reassign_wiz__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: purchase_line_reassign
 #: model:ir.model.fields,field_description:purchase_line_reassign.field_purchase_order_line_reassign_wiz__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: purchase_line_reassign
 #: model:ir.model.fields,field_description:purchase_line_reassign.field_purchase_order_line_reassign_wiz__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: purchase_line_reassign
 #: model:ir.model.fields,field_description:purchase_line_reassign.field_purchase_order_line_reassign_wiz__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: purchase_line_reassign
 #: model:ir.model.fields,field_description:purchase_line_reassign.field_purchase_order_line_reassign_wiz__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: purchase_line_reassign
 #: model:ir.model.fields,field_description:purchase_line_reassign.field_purchase_order_line_reassign_wiz__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: purchase_line_reassign
 #: model:ir.model.fields,field_description:purchase_line_reassign.field_purchase_order_line_reassign_wiz__purchase_order_id
+#, fuzzy
 msgid "Move to purchase"
-msgstr ""
+msgstr "Mover a pedido de compra"
 
 #. module: purchase_line_reassign
 #: model_terms:ir.ui.view,arch_db:purchase_line_reassign.purchase_order_line_reassign_wiz
+#, fuzzy
 msgid "Purchase Order Lines"
-msgstr ""
+msgstr "Liñas de pedido de compra"
 
 #. module: purchase_line_reassign
 #: model:ir.actions.act_window,name:purchase_line_reassign.action_purchase_order_line_reassign_wiz
+#, fuzzy
 msgid "Reassign Lines to Other Purchase"
-msgstr ""
+msgstr "Asignar liñas a outro pedido de compra"
 
 #. module: purchase_line_reassign
 #. odoo-python
 #: code:addons/purchase_line_reassign/wizards/purchase_line_reassign_wiz.py:0
+#, fuzzy
 msgid "Selected line/s are invoiced or they have distinct vendors"
-msgstr ""
+msgstr "As liñas seleccionadas están facturadas ou teñen provedores distintos"
 
 #. module: purchase_line_reassign
 #: model:ir.model.fields,field_description:purchase_line_reassign.field_purchase_order_line_reassign_wiz__partner_id
+#, fuzzy
 msgid "Vendor"
-msgstr ""
+msgstr "Provedor"
 
 #. module: purchase_line_reassign
 #: model:ir.model,name:purchase_line_reassign.model_purchase_order_line_reassign_wiz
+#, fuzzy
 msgid "Wizard to reassign purchase order lines to other PO"
-msgstr ""
+msgstr "Asistente para reasignar liñas de ordes de compra a outra orde"
