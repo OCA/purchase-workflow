@@ -6,228 +6,279 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 21:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,field_description:purchase_reception_status_line.field_purchase_order_line__message_needaction
+#, fuzzy
 msgid "Action Needed"
-msgstr ""
+msgstr "Acción necesaria"
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,field_description:purchase_reception_status_line.field_purchase_order_line__activity_ids
+#, fuzzy
 msgid "Activities"
-msgstr ""
+msgstr "Actividades"
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,field_description:purchase_reception_status_line.field_purchase_order_line__activity_exception_decoration
+#, fuzzy
 msgid "Activity Exception Decoration"
-msgstr ""
+msgstr "Indicador de excepción de actividade"
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,field_description:purchase_reception_status_line.field_purchase_order_line__activity_state
+#, fuzzy
 msgid "Activity State"
-msgstr ""
+msgstr "Estado da actividade"
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,field_description:purchase_reception_status_line.field_purchase_order_line__activity_type_icon
+#, fuzzy
 msgid "Activity Type Icon"
-msgstr ""
+msgstr "Icona do tipo de actividade"
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,field_description:purchase_reception_status_line.field_purchase_order_line__message_attachment_count
+#, fuzzy
 msgid "Attachment Count"
-msgstr ""
+msgstr "Número de ficheiros adxuntos"
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,field_description:purchase_reception_status_line.field_purchase_order_line__message_follower_ids
+#, fuzzy
 msgid "Followers"
-msgstr ""
+msgstr "Seguidores"
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,field_description:purchase_reception_status_line.field_purchase_order_line__message_partner_ids
+#, fuzzy
 msgid "Followers (Partners)"
-msgstr ""
+msgstr "Seguidores (Contactos)"
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,help:purchase_reception_status_line.field_purchase_order_line__activity_type_icon
+#, fuzzy
 msgid "Font awesome icon e.g. fa-tasks"
-msgstr ""
+msgstr "Icona de Font Awesome p. ex. fa-tasks"
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,field_description:purchase_reception_status_line.field_purchase_order__force_received
 #: model:ir.model.fields,field_description:purchase_reception_status_line.field_purchase_order_line__force_received
+#, fuzzy
 msgid "Force Received"
-msgstr ""
+msgstr "Forzar recibido"
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields.selection,name:purchase_reception_status_line.selection__purchase_order_line__receipt_status__full
 #: model_terms:ir.ui.view,arch_db:purchase_reception_status_line.purchase_order_line_search_filters
+#, fuzzy
 msgid "Fully Received"
-msgstr ""
+msgstr "Recibido totalmente"
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,field_description:purchase_reception_status_line.field_purchase_order_line__has_message
+#, fuzzy
 msgid "Has Message"
-msgstr ""
+msgstr "Ten unha mensaxe"
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,field_description:purchase_reception_status_line.field_purchase_order_line__activity_exception_icon
+#, fuzzy
 msgid "Icon"
-msgstr ""
+msgstr "Icona"
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,help:purchase_reception_status_line.field_purchase_order_line__activity_exception_icon
+#, fuzzy
 msgid "Icon to indicate an exception activity."
-msgstr ""
+msgstr "Icona para indicar unha actividade de excepción."
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,help:purchase_reception_status_line.field_purchase_order_line__message_needaction
+#, fuzzy
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Se está marcada, hai novas mensaxes que requiren a súa atención."
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,help:purchase_reception_status_line.field_purchase_order_line__message_has_error
+#, fuzzy
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "Se está marcada, algunhas mensaxes teñen erro de envío."
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,help:purchase_reception_status_line.field_purchase_order__force_received
+#, fuzzy
 msgid ""
 "If true, the order is marked forced only when all lines are fully received "
 "and at least one line was manually forced."
 msgstr ""
+"Se é verdadeiro, o pedido márcase como forzado só cando todas as liñas se "
+"recibiron por completo e polo menos unha liña se forzou manualmente."
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,help:purchase_reception_status_line.field_purchase_order_line__force_received
+#, fuzzy
 msgid ""
 "If true, the reception status will be forced to Fully Received, even if some"
 " quantities are not fully received. "
 msgstr ""
+"Se é verdadeiro, o estado de recepción forzarase a Recibido por completo, "
+"aínda que algunhas cantidades non se recibisen por completo. "
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,field_description:purchase_reception_status_line.field_purchase_order_line__message_is_follower
+#, fuzzy
 msgid "Is Follower"
-msgstr ""
+msgstr "É seguidor"
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,field_description:purchase_reception_status_line.field_purchase_order_line__message_has_error
+#, fuzzy
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Erro de envío de mensaxe"
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,field_description:purchase_reception_status_line.field_purchase_order_line__message_ids
+#, fuzzy
 msgid "Messages"
-msgstr ""
+msgstr "Mensaxes"
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,field_description:purchase_reception_status_line.field_purchase_order_line__my_activity_date_deadline
+#, fuzzy
 msgid "My Activity Deadline"
-msgstr ""
+msgstr "Data límite da miña actividade"
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,field_description:purchase_reception_status_line.field_purchase_order_line__activity_date_deadline
+#, fuzzy
 msgid "Next Activity Deadline"
-msgstr ""
+msgstr "Data límite da seguinte actividade"
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,field_description:purchase_reception_status_line.field_purchase_order_line__activity_summary
+#, fuzzy
 msgid "Next Activity Summary"
-msgstr ""
+msgstr "Resumo da seguinte actividade"
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,field_description:purchase_reception_status_line.field_purchase_order_line__activity_type_id
+#, fuzzy
 msgid "Next Activity Type"
-msgstr ""
+msgstr "Tipo da seguinte actividade"
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields.selection,name:purchase_reception_status_line.selection__purchase_order_line__receipt_status__pending
 #: model_terms:ir.ui.view,arch_db:purchase_reception_status_line.purchase_order_line_search_filters
+#, fuzzy
 msgid "Nothing Received"
-msgstr ""
+msgstr "Nada recibido"
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,field_description:purchase_reception_status_line.field_purchase_order_line__message_needaction_counter
+#, fuzzy
 msgid "Number of Actions"
-msgstr ""
+msgstr "Número de accións"
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,field_description:purchase_reception_status_line.field_purchase_order_line__message_has_error_counter
+#, fuzzy
 msgid "Number of errors"
-msgstr ""
+msgstr "Número de erros"
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,help:purchase_reception_status_line.field_purchase_order_line__message_needaction_counter
+#, fuzzy
 msgid "Number of messages requiring action"
-msgstr ""
+msgstr "Número de mensaxes que requiren unha acción"
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,help:purchase_reception_status_line.field_purchase_order_line__message_has_error_counter
+#, fuzzy
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "Número de mensaxes con erro de envío"
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields.selection,name:purchase_reception_status_line.selection__purchase_order_line__receipt_status__over
 #: model_terms:ir.ui.view,arch_db:purchase_reception_status_line.purchase_order_line_search_filters
+#, fuzzy
 msgid "Over Received"
-msgstr ""
+msgstr "Recibido en exceso"
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields.selection,name:purchase_reception_status_line.selection__purchase_order_line__receipt_status__partial
 #: model_terms:ir.ui.view,arch_db:purchase_reception_status_line.purchase_order_line_search_filters
+#, fuzzy
 msgid "Partially Received"
-msgstr ""
+msgstr "Recibido parcialmente"
 
 #. module: purchase_reception_status_line
 #: model:ir.model,name:purchase_reception_status_line.model_purchase_order
+#, fuzzy
 msgid "Purchase Order"
-msgstr ""
+msgstr "Pedido de compra"
 
 #. module: purchase_reception_status_line
 #: model:ir.model,name:purchase_reception_status_line.model_purchase_order_line
+#, fuzzy
 msgid "Purchase Order Line"
-msgstr ""
+msgstr "Liña de pedido de compra"
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,field_description:purchase_reception_status_line.field_purchase_order_line__receipt_status
+#, fuzzy
 msgid "Receipt Status"
-msgstr ""
+msgstr "Estado de recepción"
 
 #. module: purchase_reception_status_line
 #: model_terms:ir.ui.view,arch_db:purchase_reception_status_line.purchase_order_line_search_filters
+#, fuzzy
 msgid "Reception Status"
-msgstr ""
+msgstr "Estado de recepción"
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,field_description:purchase_reception_status_line.field_purchase_order_line__activity_user_id
+#, fuzzy
 msgid "Responsible User"
-msgstr ""
+msgstr "Usuario responsable"
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,help:purchase_reception_status_line.field_purchase_order_line__activity_state
+#, fuzzy
 msgid ""
 "Status based on activities\n"
 "Overdue: Due date is already passed\n"
 "Today: Activity date is today\n"
 "Planned: Future activities."
 msgstr ""
+"Estado baseado en actividades\n"
+"Vencida: a data límite xa pasou\n"
+"Hoxe: a data límite é hoxe\n"
+"Planificada: actividades futuras."
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,help:purchase_reception_status_line.field_purchase_order_line__activity_exception_decoration
+#, fuzzy
 msgid "Type of the exception activity on record."
-msgstr ""
+msgstr "Tipo de actividade de excepción no rexistro."
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,field_description:purchase_reception_status_line.field_purchase_order_line__website_message_ids
+#, fuzzy
 msgid "Website Messages"
-msgstr ""
+msgstr "Mensaxes do sitio web"
 
 #. module: purchase_reception_status_line
 #: model:ir.model.fields,help:purchase_reception_status_line.field_purchase_order_line__website_message_ids
+#, fuzzy
 msgid "Website communication history"
-msgstr ""
+msgstr "Historial de comunicación do sitio web"
