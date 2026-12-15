@@ -6,166 +6,200 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 21:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: purchase_exception
 #: model_terms:ir.ui.view,arch_db:purchase_exception.view_order_form
+#, fuzzy
 msgid "<strong>There are exceptions blocking this Purchase Order:</strong>"
-msgstr ""
+msgstr "<strong>Hai excepcións que bloquean este pedido de compra:</strong>"
 
 #. module: purchase_exception
 #: model:ir.model.fields,field_description:purchase_exception.field_exception_rule__model
+#, fuzzy
 msgid "Apply on"
-msgstr ""
+msgstr "Aplicar en"
 
 #. module: purchase_exception
 #: model_terms:ir.ui.view,arch_db:purchase_exception.view_purchase_order_filter
+#, fuzzy
 msgid "Blocked in Draft"
-msgstr ""
+msgstr "Bloqueado en borrador"
 
 #. module: purchase_exception
 #: model_terms:ir.ui.view,arch_db:purchase_exception.view_order_form
+#, fuzzy
 msgid ""
 "Click here to be able to confirm this Agreement regardless of the "
 "exceptions."
 msgstr ""
+"Faga clic aquí para poder confirmar este acordo independentemente das "
+"excepcións."
 
 #. module: purchase_exception
 #: model:ir.model.fields,field_description:purchase_exception.field_purchase_exception_confirm__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: purchase_exception
 #: model:ir.model.fields,field_description:purchase_exception.field_purchase_exception_confirm__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: purchase_exception
 #: model:ir.model.fields,field_description:purchase_exception.field_purchase_exception_confirm__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: purchase_exception
 #: model:ir.model,name:purchase_exception.model_exception_rule
+#, fuzzy
 msgid "Exception Rule"
-msgstr ""
+msgstr "Regra de excepción"
 
 #. module: purchase_exception
 #: model:ir.model.fields,field_description:purchase_exception.field_purchase_order__exception_ids
+#, fuzzy
 msgid "Exceptions"
-msgstr ""
+msgstr "Excepcións"
 
 #. module: purchase_exception
 #: model:ir.model.fields,field_description:purchase_exception.field_purchase_order__exceptions_summary
+#, fuzzy
 msgid "Exceptions Summary"
-msgstr ""
+msgstr "Resumo de excepcións"
 
 #. module: purchase_exception
 #: model:ir.model.fields,field_description:purchase_exception.field_purchase_exception_confirm__exception_ids
+#, fuzzy
 msgid "Exceptions to resolve"
-msgstr ""
+msgstr "Excepcións por resolver"
 
 #. module: purchase_exception
 #: model:ir.model.fields,field_description:purchase_exception.field_purchase_exception_confirm__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: purchase_exception
 #: model:ir.model.fields,field_description:purchase_exception.field_purchase_exception_confirm__ignore
 #: model:ir.model.fields,field_description:purchase_exception.field_purchase_order__ignore_exception
 #: model:ir.model.fields,field_description:purchase_exception.field_purchase_order_line__ignore_exception
 #: model_terms:ir.ui.view,arch_db:purchase_exception.view_order_form
+#, fuzzy
 msgid "Ignore Exceptions"
-msgstr ""
+msgstr "Ignorar excepcións"
 
 #. module: purchase_exception
 #: model:ir.model.fields,field_description:purchase_exception.field_purchase_exception_confirm__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: purchase_exception
 #: model:ir.model.fields,field_description:purchase_exception.field_purchase_exception_confirm__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: purchase_exception
 #: model:ir.model.fields,field_description:purchase_exception.field_purchase_order__main_exception_id
+#, fuzzy
 msgid "Main Exception"
-msgstr ""
+msgstr "Excepción principal"
 
 #. module: purchase_exception
 #: model:exception.rule,description:purchase_exception.po_excep_no_email
+#, fuzzy
 msgid "No Email for Vendor"
-msgstr ""
+msgstr "non hai correo electrónico para o provedor"
 
 #. module: purchase_exception
 #: model:exception.rule,name:purchase_exception.po_excep_no_email
+#, fuzzy
 msgid "No email on vendor"
-msgstr ""
+msgstr "Non hai correo electrónico no provedor"
 
 #. module: purchase_exception
 #: model:ir.actions.act_window,name:purchase_exception.action_purchase_exception_confirm
+#, fuzzy
 msgid "Outstanding exceptions to manage"
-msgstr ""
+msgstr "Excepcións pendentes de xestión"
 
 #. module: purchase_exception
 #: model:ir.model.fields,field_description:purchase_exception.field_purchase_exception_confirm__related_model_id
+#, fuzzy
 msgid "Purchase"
-msgstr ""
+msgstr "Compra"
 
 #. module: purchase_exception
 #: model:ir.actions.act_window,name:purchase_exception.action_purchase_test_list
 #: model:ir.ui.menu,name:purchase_exception.menu_purchase_test
+#, fuzzy
 msgid "Purchase Exception Rules"
-msgstr ""
+msgstr "Regras de excepción de compra"
 
 #. module: purchase_exception
 #: model:ir.model,name:purchase_exception.model_purchase_order
+#, fuzzy
 msgid "Purchase Order"
-msgstr ""
+msgstr "Pedido de compra"
 
 #. module: purchase_exception
 #: model:ir.model,name:purchase_exception.model_purchase_order_line
+#, fuzzy
 msgid "Purchase Order Line"
-msgstr ""
+msgstr "Liña de pedido de compra"
 
 #. module: purchase_exception
 #: model:ir.model,name:purchase_exception.model_purchase_exception_confirm
+#, fuzzy
 msgid "Purchase exception wizard"
-msgstr ""
+msgstr "Asistente de excepcións de compra"
 
 #. module: purchase_exception
 #: model:exception.rule,description:purchase_exception.pol_excep_qty_check
+#, fuzzy
 msgid "Purchase line quantity must be positive"
-msgstr ""
+msgstr "A cantidade da liña de compra debe ser positiva"
 
 #. module: purchase_exception
 #: model:ir.model.fields.selection,name:purchase_exception.selection__exception_rule__model__purchase_order
+#, fuzzy
 msgid "Purchase order"
-msgstr ""
+msgstr "Pedido de compra"
 
 #. module: purchase_exception
 #: model:ir.model.fields.selection,name:purchase_exception.selection__exception_rule__model__purchase_order_line
+#, fuzzy
 msgid "Purchase order line"
-msgstr ""
+msgstr "Liña de pedido de compra"
 
 #. module: purchase_exception
 #: model:ir.actions.server,name:purchase_exception.ir_cron_test_po_order_except_ir_actions_server
+#, fuzzy
 msgid "Purchase: Test Draft Orders Exception"
-msgstr ""
+msgstr "Compra: excepción de pedidos en borrador de proba"
 
 #. module: purchase_exception
 #: model:ir.model.fields,field_description:purchase_exception.field_exception_rule__purchase_ids
+#, fuzzy
 msgid "Purchases"
-msgstr ""
+msgstr "Compras"
 
 #. module: purchase_exception
 #: model:exception.rule,name:purchase_exception.pol_excep_qty_check
+#, fuzzy
 msgid "Quantity not positive"
-msgstr ""
+msgstr "Cantidade non positiva"
