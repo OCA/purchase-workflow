@@ -3,7 +3,7 @@
 {
     "name": "Purchase Order Approved MRP",
     "summary": "Show approved purchase orders in the MO overview.",
-    "version": "17.0.1.0.0",
+    "version": "17.0.1.0.1",
     "category": "Purchases",
     "website": "https://github.com/OCA/purchase-workflow",
     "author": "Versada, Odoo Community Association (OCA)",
