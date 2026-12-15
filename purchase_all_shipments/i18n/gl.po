@@ -6,36 +6,43 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 21:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: purchase_all_shipments
 #: model:ir.model.fields,field_description:purchase_all_shipments.field_purchase_order__all_picking_ids
 #: model_terms:ir.ui.view,arch_db:purchase_all_shipments.purchase_order_view_form_inherit
+#, fuzzy
 msgid "All Pickings"
-msgstr ""
+msgstr "En recepcións"
 
 #. module: purchase_all_shipments
 #: model:ir.model.fields,field_description:purchase_all_shipments.field_purchase_order__all_picking_count
+#, fuzzy
 msgid "All Pickings Count"
-msgstr ""
+msgstr "Contador de todas as recepcións"
 
 #. module: purchase_all_shipments
 #: model_terms:ir.ui.view,arch_db:purchase_all_shipments.purchase_order_view_form_inherit
+#, fuzzy
 msgid "All Pickings, including chained"
-msgstr ""
+msgstr "Todas as recepcións, incluídos os encadeados"
 
 #. module: purchase_all_shipments
 #: model:ir.model,name:purchase_all_shipments.model_purchase_order
+#, fuzzy
 msgid "Purchase Order"
-msgstr ""
+msgstr "Pedido de compra"
 
 #. module: purchase_all_shipments
 #: model:ir.model,name:purchase_all_shipments.model_stock_move
+#, fuzzy
 msgid "Stock Move"
-msgstr ""
+msgstr "Movemento de existencias"
