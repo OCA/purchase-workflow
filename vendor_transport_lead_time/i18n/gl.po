@@ -6,79 +6,97 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 21:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: vendor_transport_lead_time
 #: model_terms:ir.ui.view,arch_db:vendor_transport_lead_time.report_purchaseorder_document
+#, fuzzy
 msgid "<strong>Date Req.</strong>"
-msgstr ""
+msgstr "<strong>Chegada prevista</strong>"
 
 #. module: vendor_transport_lead_time
 #: model:ir.model.fields,field_description:vendor_transport_lead_time.field_purchase_order_line__report_date_planned
+#, fuzzy
 msgid "Date planned (used by report)"
-msgstr ""
+msgstr "Data planificada (utilizada polo informe)"
 
 #. module: vendor_transport_lead_time
 #: model:ir.model.fields,field_description:vendor_transport_lead_time.field_product_supplierinfo__delay
+#, fuzzy
 msgid "Delivery Lead Time"
-msgstr ""
+msgstr "Prazo de entrega"
 
 #. module: vendor_transport_lead_time
 #: model:ir.model.fields,help:vendor_transport_lead_time.field_product_supplierinfo__delay
+#, fuzzy
 msgid ""
 "Lead time in days between the confirmation of the purchase order and the "
 "receipt of the products in your warehouse. Used by the scheduler for "
 "automatic computation of the purchase order planning."
 msgstr ""
+"Tempo de espera en días entre a confirmación do pedido de compra e a "
+"recepción dos produtos no seu almacén. Usado polo planificador para o "
+"cálculo automático da planificación de pedidos de compra."
 
 #. module: vendor_transport_lead_time
 #: model:ir.model,name:vendor_transport_lead_time.model_purchase_order_line
+#, fuzzy
 msgid "Purchase Order Line"
-msgstr ""
+msgstr "Liña de pedido de compra"
 
 #. module: vendor_transport_lead_time
 #: model:ir.model.fields,field_description:vendor_transport_lead_time.field_product_supplierinfo__supplier_delay
+#, fuzzy
 msgid "Supplier Lead Time"
-msgstr ""
+msgstr "Prazo de execución do provedor"
 
 #. module: vendor_transport_lead_time
 #: model:ir.model,name:vendor_transport_lead_time.model_product_supplierinfo
+#, fuzzy
 msgid "Supplier Pricelist"
-msgstr ""
+msgstr "Tarifa do provedor"
 
 #. module: vendor_transport_lead_time
 #: model:ir.model.fields,field_description:vendor_transport_lead_time.field_purchase_order_line__supplier_date_planned
+#, fuzzy
 msgid "Supplier Scheduled Date"
-msgstr ""
+msgstr "Data programada do provedor"
 
 #. module: vendor_transport_lead_time
 #: model:ir.model.fields,help:vendor_transport_lead_time.field_product_supplierinfo__supplier_delay
+#, fuzzy
 msgid "Supplier lead time in days."
-msgstr ""
+msgstr "Prazo de entrega do provedor en días."
 
 #. module: vendor_transport_lead_time
 #: model:ir.model.fields,field_description:vendor_transport_lead_time.field_product_supplierinfo__transport_delay
+#, fuzzy
 msgid "Transport Lead Time"
-msgstr ""
+msgstr "Prazo de transporte"
 
 #. module: vendor_transport_lead_time
 #: model:ir.model.fields,help:vendor_transport_lead_time.field_product_supplierinfo__transport_delay
+#, fuzzy
 msgid "Transport lead time in days."
-msgstr ""
+msgstr "Prazo de entrega do transporte en días."
 
 #. module: vendor_transport_lead_time
 #. odoo-python
 #: code:addons/vendor_transport_lead_time/models/product_supplierinfo.py:0
+#, fuzzy
 msgid "You can't set a delay inferior to the transport delay."
-msgstr ""
+msgstr "Non pode establecer un atraso inferior ao atraso de transporte."
 
 #. module: vendor_transport_lead_time
 #: model_terms:ir.ui.view,arch_db:vendor_transport_lead_time.product_supplierinfo_form_view
+#, fuzzy
 msgid "days"
-msgstr ""
+msgstr "días"
