@@ -6,249 +6,299 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 21:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.model.fields,field_description:purchase_work_acceptance_invoice_plan.field_select_work_acceptance_invoice_plan_wizard__active_installment_ids
+#, fuzzy
 msgid "Active Installment"
-msgstr ""
+msgstr "Prazo activo"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.actions.server,name:purchase_work_acceptance_invoice_plan.apply_on_all_product_line
+#, fuzzy
 msgid "All product lines"
-msgstr ""
+msgstr "Todas as liñas de produto"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.model.fields,field_description:purchase_work_acceptance_invoice_plan.field_select_work_acceptance_invoice_plan_qty__amount
+#, fuzzy
 msgid "Amount"
-msgstr ""
+msgstr "Importe"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.model.fields,field_description:purchase_work_acceptance_invoice_plan.field_select_work_acceptance_invoice_plan_qty__analytic_distribution
+#, fuzzy
 msgid "Analytic Distribution"
-msgstr ""
+msgstr "Distribución analítica"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.model.fields,field_description:purchase_work_acceptance_invoice_plan.field_select_work_acceptance_invoice_plan_qty__analytic_precision
+#, fuzzy
 msgid "Analytic Precision"
-msgstr ""
+msgstr "Precisión analítica"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.model.fields,field_description:purchase_work_acceptance_invoice_plan.field_select_work_acceptance_invoice_plan_wizard__apply_method_id
+#, fuzzy
 msgid "Base On"
-msgstr ""
+msgstr "Baseado en"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model_terms:ir.ui.view,arch_db:purchase_work_acceptance_invoice_plan.view_select_work_acceptance_invoice_plan_wizard
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.model.fields,help:purchase_work_acceptance_invoice_plan.field_select_work_acceptance_invoice_plan_wizard__apply_method_id
+#, fuzzy
 msgid "Choose the method to find matcing product line for this installment"
 msgstr ""
+"Escolla o método para atopar a liña de produto correspondente a este prazo"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.model,name:purchase_work_acceptance_invoice_plan.model_select_work_acceptance_invoice_plan_qty
+#, fuzzy
 msgid "Compute quantity of each WA lines, according to product lines"
-msgstr ""
+msgstr "Calcula a cantidade de cada liña de WA, segundo as liñas de produto"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model_terms:ir.ui.view,arch_db:purchase_work_acceptance_invoice_plan.view_select_work_acceptance_invoice_plan_wizard
+#, fuzzy
 msgid "Create WA"
-msgstr ""
+msgstr "Crear WA"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model_terms:ir.ui.view,arch_db:purchase_work_acceptance_invoice_plan.purchase_order_form_inherit
+#, fuzzy
 msgid "Create WA by Installment"
-msgstr ""
+msgstr "Crear WA por prazo"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.model.fields,field_description:purchase_work_acceptance_invoice_plan.field_select_work_acceptance_invoice_plan_qty__create_uid
 #: model:ir.model.fields,field_description:purchase_work_acceptance_invoice_plan.field_select_work_acceptance_invoice_plan_wizard__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.model.fields,field_description:purchase_work_acceptance_invoice_plan.field_select_work_acceptance_invoice_plan_qty__create_date
 #: model:ir.model.fields,field_description:purchase_work_acceptance_invoice_plan.field_select_work_acceptance_invoice_plan_wizard__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.model.fields,field_description:purchase_work_acceptance_invoice_plan.field_select_work_acceptance_invoice_plan_qty__currency_id
+#, fuzzy
 msgid "Currency"
-msgstr ""
+msgstr "Moeda"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.model.fields,field_description:purchase_work_acceptance_invoice_plan.field_select_work_acceptance_invoice_plan_qty__display_name
 #: model:ir.model.fields,field_description:purchase_work_acceptance_invoice_plan.field_select_work_acceptance_invoice_plan_wizard__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.model.fields,field_description:purchase_work_acceptance_invoice_plan.field_select_work_acceptance_invoice_plan_qty__distribution_analytic_account_ids
+#, fuzzy
 msgid "Distribution Analytic Account"
-msgstr ""
+msgstr "Conta analítica de distribución"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.model.fields,field_description:purchase_work_acceptance_invoice_plan.field_select_work_acceptance_invoice_plan_qty__id
 #: model:ir.model.fields,field_description:purchase_work_acceptance_invoice_plan.field_select_work_acceptance_invoice_plan_wizard__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: purchase_work_acceptance_invoice_plan
 #. odoo-python
 #: code:addons/purchase_work_acceptance_invoice_plan/wizard/select_work_acceptance_invoice_plan_wizard.py:0
+#, fuzzy
 msgid "Installment Warning:"
-msgstr ""
+msgstr "Advertencia de prazos:"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.model.fields,field_description:purchase_work_acceptance_invoice_plan.field_select_work_acceptance_invoice_plan_wizard__installment_id
 #: model:ir.model.fields,field_description:purchase_work_acceptance_invoice_plan.field_work_acceptance__installment_id
+#, fuzzy
 msgid "Invoice Plan"
-msgstr ""
+msgstr "Plan de factura"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.model,name:purchase_work_acceptance_invoice_plan.model_purchase_invoice_plan
+#, fuzzy
 msgid "Invoice Planning Detail"
-msgstr ""
+msgstr "Detalle da planificación de facturas"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.model.fields,field_description:purchase_work_acceptance_invoice_plan.field_select_work_acceptance_invoice_plan_qty__write_uid
 #: model:ir.model.fields,field_description:purchase_work_acceptance_invoice_plan.field_select_work_acceptance_invoice_plan_wizard__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.model.fields,field_description:purchase_work_acceptance_invoice_plan.field_select_work_acceptance_invoice_plan_qty__write_date
 #: model:ir.model.fields,field_description:purchase_work_acceptance_invoice_plan.field_select_work_acceptance_invoice_plan_wizard__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model_terms:ir.ui.view,arch_db:purchase_work_acceptance_invoice_plan.view_select_work_acceptance_invoice_plan_wizard
+#, fuzzy
 msgid "Leave blank to apply to all purchase lines"
-msgstr ""
+msgstr "Deixe en branco para aplicar a todas as liñas de compra"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.model.fields,help:purchase_work_acceptance_invoice_plan.field_select_work_acceptance_invoice_plan_wizard__order_line_ids
+#, fuzzy
 msgid "List of product lines used to create WA. Blank means all"
 msgstr ""
+"Lista das liñas de produto usadas para crear WA. En branco significa todas"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.model.fields,help:purchase_work_acceptance_invoice_plan.field_select_work_acceptance_invoice_plan_wizard__installment_id
+#, fuzzy
 msgid "List only installment that has not been used in WA (draft, accepted)"
-msgstr ""
+msgstr "Listar só os prazos que non se usaron en WA (borrador, aceptado)"
 
 #. module: purchase_work_acceptance_invoice_plan
 #. odoo-python
 #: code:addons/purchase_work_acceptance_invoice_plan/wizard/select_work_acceptance_invoice_plan_wizard.py:0
+#, fuzzy
 msgid "No product line with matched amount!"
-msgstr ""
+msgstr "Non hai ningunha liña de produto co importe correspondente!"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.model.fields,field_description:purchase_work_acceptance_invoice_plan.field_select_work_acceptance_invoice_plan_qty__qty_not_accepted
+#, fuzzy
 msgid "Not Accepted"
-msgstr ""
+msgstr "Non aceptado"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.model.fields,field_description:purchase_work_acceptance_invoice_plan.field_select_work_acceptance_invoice_plan_qty__order_id
 #: model:ir.model.fields,field_description:purchase_work_acceptance_invoice_plan.field_select_work_acceptance_invoice_plan_wizard__order_id
+#, fuzzy
 msgid "Order"
-msgstr ""
+msgstr "Pedido"
 
 #. module: purchase_work_acceptance_invoice_plan
 #. odoo-python
 #: code:addons/purchase_work_acceptance_invoice_plan/wizard/select_work_acceptance_invoice_plan_wizard.py:0
+#, fuzzy
 msgid "Please register deposit first."
-msgstr ""
+msgstr "Rexiste primeiro o anticipo."
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.model.fields,field_description:purchase_work_acceptance_invoice_plan.field_select_work_acceptance_invoice_plan_wizard__order_line_ids
+#, fuzzy
 msgid "Product Filter"
-msgstr ""
+msgstr "Filtro de produtos"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.model.fields,field_description:purchase_work_acceptance_invoice_plan.field_select_work_acceptance_invoice_plan_qty__order_line_id
+#, fuzzy
 msgid "Product Line"
-msgstr ""
+msgstr "Liña de produto"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.actions.server,name:purchase_work_acceptance_invoice_plan.apply_on_matched_amount
+#, fuzzy
 msgid "Product line with matched amount"
-msgstr ""
+msgstr "Liña de produto co importe correspondente"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.model,name:purchase_work_acceptance_invoice_plan.model_purchase_order_line
+#, fuzzy
 msgid "Purchase Order Line"
-msgstr ""
+msgstr "Liña de pedido de compra"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model_terms:ir.ui.view,arch_db:purchase_work_acceptance_invoice_plan.view_select_work_acceptance_invoice_plan_wizard
+#, fuzzy
 msgid "Select Work Acceptance"
-msgstr ""
+msgstr "Seleccione a aceptación do traballo"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.model,name:purchase_work_acceptance_invoice_plan.model_select_work_acceptance_invoice_plan_wizard
+#, fuzzy
 msgid "Select Work Acceptance Invoice Plan Wizard"
 msgstr ""
+"Asistente para seleccionar o plan de facturación da aceptación do traballo"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.model,name:purchase_work_acceptance_invoice_plan.model_select_work_acceptance_wizard
+#, fuzzy
 msgid "Select Work Acceptance Wizard"
-msgstr ""
+msgstr "Seleccione o asistente de aceptación do traballo"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.model.fields,field_description:purchase_work_acceptance_invoice_plan.field_select_work_acceptance_invoice_plan_qty__quantity
+#, fuzzy
 msgid "To Accept"
-msgstr ""
+msgstr "Para aceptar"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model_terms:ir.ui.view,arch_db:purchase_work_acceptance_invoice_plan.view_select_work_acceptance_invoice_plan_wizard
+#, fuzzy
 msgid "Total"
-msgstr ""
+msgstr "Total"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model_terms:ir.ui.view,arch_db:purchase_work_acceptance_invoice_plan.view_select_work_acceptance_invoice_plan_wizard
+#, fuzzy
 msgid ""
 "Total amount not equal to installment amount, are you sure to continue?"
-msgstr ""
+msgstr "O importe total non é igual ao importe do prazo, quere continuar?"
 
 #. module: purchase_work_acceptance_invoice_plan
 #. odoo-python
 #: code:addons/purchase_work_acceptance_invoice_plan/wizard/select_work_acceptance_invoice_plan_wizard.py:0
+#, fuzzy
 msgid "Total purchase amount must not be zero!"
-msgstr ""
+msgstr "O importe total da compra non pode ser cero!"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.model.fields,field_description:purchase_work_acceptance_invoice_plan.field_select_work_acceptance_invoice_plan_wizard__valid_amount
+#, fuzzy
 msgid "Valid Amount"
-msgstr ""
+msgstr "Importe válido"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.model.fields,field_description:purchase_work_acceptance_invoice_plan.field_select_work_acceptance_invoice_plan_wizard__wa_qty_line_ids
+#, fuzzy
 msgid "Wa Qty Line"
-msgstr ""
+msgstr "Liña de cantidade de WA"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.model.fields,field_description:purchase_work_acceptance_invoice_plan.field_select_work_acceptance_invoice_plan_qty__wizard_id
+#, fuzzy
 msgid "Wizard"
-msgstr ""
+msgstr "Asistente"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.actions.act_window,name:purchase_work_acceptance_invoice_plan.action_view_wa_installment
 #: model:ir.model,name:purchase_work_acceptance_invoice_plan.model_work_acceptance
+#, fuzzy
 msgid "Work Acceptance"
-msgstr ""
+msgstr "Aceptación de traballo"
 
 #. module: purchase_work_acceptance_invoice_plan
 #: model:ir.model.constraint,message:purchase_work_acceptance_invoice_plan.constraint_select_work_acceptance_invoice_plan_qty_order_line_unique
+#, fuzzy
 msgid "You are selecting same product line more than one."
-msgstr ""
+msgstr "Está seleccionando a mesma liña de produto máis dunha vez."
