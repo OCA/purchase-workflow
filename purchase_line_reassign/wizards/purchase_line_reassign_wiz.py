@@ -33,8 +33,26 @@ class PurchaseOrderLineReassignWiz(models.TransientModel):
         help="Allow selecting orders from other suppliers."
     )
 
+    def _get_line_fields_to_protect(self):
+        """Names of the purchase line fields that keep their values when the lines
+        are moved to another order.
+
+        Changing the order triggers the recomputation of the price, discount,
+        description and planned date from the vendor pricelist, which would
+        overwrite the values agreed on the lines being moved.
+        """
+        line_fields = self.env["purchase.order.line"]._fields
+        return [
+            field.name
+            for field in self.env.registry.field_computed[line_fields["price_unit"]]
+        ]
+
     def action_apply(self):
         active_ids = self.env.context.get("active_ids")
         lines = self.env["purchase.order.line"].browse(active_ids)
-        lines.write({"order_id": self.purchase_order_id.id})
+        fields_to_protect = [
+            lines._fields[name] for name in self._get_line_fields_to_protect()
+        ]
+        with self.env.protecting(fields_to_protect, lines):
+            lines.write({"order_id": self.purchase_order_id.id})
         return lines
