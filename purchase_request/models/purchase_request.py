@@ -134,6 +134,14 @@ class PurchaseRequest(models.Model):
         required=True,
         default=lambda self: self._default_picking_type(),
     )
+    reference_ids = fields.Many2many(
+        comodel_name="stock.reference",
+        relation="stock_reference_purchase_request_rel",
+        column1="request_id",
+        column2="reference_id",
+        string="References",
+        copy=False,
+    )
     line_count = fields.Integer(
         string="Purchase Request Line count",
         compute="_compute_line_count",

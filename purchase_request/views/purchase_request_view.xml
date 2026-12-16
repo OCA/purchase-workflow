@@ -133,6 +133,13 @@
                                 readonly="is_editable == False"
                             />
                             <field name="description" readonly="is_editable == False" />
+                            <field
+                                name="reference_ids"
+                                widget="many2many_tags"
+                                readonly="not is_editable"
+                                groups="base.group_no_one"
+                                options="{'no_create_edit': True}"
+                            />
                         </group>
                         <group>
                             <field name="date_start" readonly="is_editable == False" />
