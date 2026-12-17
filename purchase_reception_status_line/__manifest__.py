@@ -3,7 +3,7 @@
 
 {
     "name": "Purchase Reception Status Line",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "Purchases",
     "license": "AGPL-3",
     "summary": "Add reception status on purchase order lines",

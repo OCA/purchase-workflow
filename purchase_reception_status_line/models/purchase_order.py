@@ -48,13 +48,11 @@ class PurchaseOrder(models.Model):
         for order in self.filtered(lambda po: po.receipt_status != "full"):
             status = order.receipt_status
             if order.state in ("purchase", "done"):
-                if all([line.receipt_status == "full" for line in order.order_line]):
+                if all(line.receipt_status == "full" for line in order.order_line):
                     status = "full"
                 elif any(
-                    [
-                        line.receipt_status in ["full", "partial"]
-                        for line in order.order_line
-                    ]
+                    line.receipt_status in ["full", "partial"]
+                    for line in order.order_line
                 ):
                     status = "partial"
             order.receipt_status = status
