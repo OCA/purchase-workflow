@@ -16,8 +16,6 @@ Unit price: 600.00 -\>
 > - Disc. 1 = 50% -\> Amount = 300.00
 > - Disc. 2 = -5% -\> Amount = 315.00
 
-- When the purchase order is validated, the discounts will be added to
-  the corresponding vendor pricelist.
 - Vendor pricelists can be edited as well with their corresponding new
   second and third discounts.
 - A default second or third discount can be set in every vendor *Sale &

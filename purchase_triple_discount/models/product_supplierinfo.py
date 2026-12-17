@@ -10,12 +10,14 @@ class ProductSupplierInfo(models.Model):
 
     @api.onchange("partner_id")
     def _onchange_partner_id(self):
+        res = super()._onchange_partner_id()
         self.update(
             {
                 field: self.partner_id[f"default_supplierinfo_{field}"]
                 for field in self._get_multiple_discount_field_names()
             }
         )
+        return res
 
     def default_get(self, fields_list):
         res = super().default_get(fields_list)
@@ -27,8 +29,13 @@ class ProductSupplierInfo(models.Model):
         )
         return res
 
-    @api.model
-    def _get_po_to_supplierinfo_synced_fields(self):
-        res = super()._get_po_to_supplierinfo_synced_fields()
-        res += self._get_multiple_discount_field_names()
+    def _get_seller_info(self):
+        res = super()._get_seller_info()
+        if res:
+            res.update(
+                {
+                    field: self[field]
+                    for field in self._get_multiple_discount_field_names()
+                }
+            )
         return res

@@ -80,7 +80,7 @@ class TestPurchaseOrder(common.TransactionCase):
                 "date_planned": "2018-01-19 00:00:00",
                 "name": "Line 1",
                 "product_qty": 1.0,
-                "product_uom_id": cls.product1.uom_id.id,
+                "uom_id": cls.product1.uom_id.id,
                 "tax_ids": [Command.set([cls.tax.id])],
                 "price_unit": 600.0,
             }
@@ -92,7 +92,7 @@ class TestPurchaseOrder(common.TransactionCase):
                 "date_planned": "2018-01-19 00:00:00",
                 "name": "Line 2",
                 "product_qty": 10.0,
-                "product_uom_id": cls.product2.uom_id.id,
+                "uom_id": cls.product2.uom_id.id,
                 "tax_ids": [Command.set([cls.tax.id])],
                 "price_unit": 60.0,
             }
@@ -104,7 +104,7 @@ class TestPurchaseOrder(common.TransactionCase):
                 "date_planned": "2020-01-01 00:00:00",
                 "name": "Line 1",
                 "product_qty": 1.0,
-                "product_uom_id": cls.product1.uom_id.id,
+                "uom_id": cls.product1.uom_id.id,
                 "tax_ids": [Command.set([cls.tax.id])],
                 "price_unit": 600.0,
             }
@@ -198,7 +198,13 @@ class TestPurchaseOrder(common.TransactionCase):
             self.assertFalse(line.discount2)
             self.assertEqual(line.discount3, 50)
 
-    def test_06_supplierinfo_from_purchaseorder(self):
+    def test_06_seller_info_discounts(self):
+        seller_info = self.supplierinfo._get_seller_info()
+        self.assertEqual(seller_info["discount1"], 10)
+        self.assertEqual(seller_info["discount2"], 20)
+        self.assertEqual(seller_info["discount3"], 30)
+
+    def test_06_last_po_seller_info_discounts(self):
         self.order2.order_line.create(
             {
                 "order_id": self.order2.id,
@@ -206,7 +212,7 @@ class TestPurchaseOrder(common.TransactionCase):
                 "date_planned": "2020-01-01 00:00:00",
                 "name": "Line 2",
                 "product_qty": 1.0,
-                "product_uom_id": self.product2.uom_id.id,
+                "uom_id": self.product2.uom_id.id,
                 "tax_ids": [Command.set([self.tax.id])],
                 "price_unit": 999.0,
                 "discount1": 11.11,
@@ -215,16 +221,12 @@ class TestPurchaseOrder(common.TransactionCase):
             }
         )
         self.order2.button_confirm()
-        seller = self.supplierinfo_obj.search(
-            [
-                ("partner_id", "=", self.partner2.id),
-                ("product_tmpl_id", "=", self.product2.product_tmpl_id.id),
-            ]
+        seller_info = self.product2._get_last_po_seller_info(
+            partner_id=self.partner2, company_id=self.env.company
         )
-        self.assertTrue(seller)
-        self.assertEqual(seller.discount1, 11.11)
-        self.assertEqual(seller.discount2, 22.22)
-        self.assertEqual(seller.discount3, 33.33)
+        self.assertEqual(seller_info["discount1"], 11.11)
+        self.assertEqual(seller_info["discount2"], 22.22)
+        self.assertEqual(seller_info["discount3"], 33.33)
 
     def test_07_prepare_purchase_order_line_coverage(self):
         from unittest.mock import patch
@@ -238,7 +240,7 @@ class TestPurchaseOrder(common.TransactionCase):
                 1.0,
                 self.product1.uom_id,
                 self.env.company,
-                self.supplierinfo,
+                self.partner2,
                 self.order2,
             )
         self.assertEqual(res.get("discount1"), 10.0)
