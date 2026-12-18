@@ -89,10 +89,7 @@ class PurchaseOrderLine(models.Model):
         res = super().onchange_product_id()
         # Check to avoid executing onchange unnecessarily,
         # which can sometimes cause tests of other modules to fail
-        product_sec_uom = (
-            self.product_id.purchase_secondary_uom_id
-            or self.product_id.product_tmpl_id.purchase_secondary_uom_id
-        )
+        product_sec_uom = self.product_id.purchase_secondary_uom_id
         if self.secondary_uom_id != product_sec_uom:
             self.secondary_uom_id = product_sec_uom
         if self.secondary_uom_id:

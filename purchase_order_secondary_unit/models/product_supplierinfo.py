@@ -50,6 +50,5 @@ class ProductSupplierinfo(models.Model):
     @api.onchange("product_tmpl_id", "product_id")
     def _onchange_product_id_secondary_uom(self):
         self.secondary_uom_id = (
-            self.product_id.purchase_secondary_uom_id
-            or self.product_tmpl_id.purchase_secondary_uom_id
-        )
+            self.product_id or self.product_tmpl_id
+        ).purchase_secondary_uom_id
