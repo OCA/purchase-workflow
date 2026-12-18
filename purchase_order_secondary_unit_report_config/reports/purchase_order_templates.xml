@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template
+        id="report_purchaseorder_document"
+        inherit_id="purchase_order_secondary_unit.report_purchaseorder_document"
+    >
+        <xpath expr="//th[@name='th_secondary_unit']" position="attributes">
+            <attribute
+                name="t-if"
+            >not o.company_id.hide_secondary_uom_column_purchase and o.company_id.secondary_uom_price_display_purchase == 'primary'</attribute>
+        </xpath>
+        <xpath expr="//td[@id='secondary_unit']" position="attributes">
+            <attribute
+                name="t-if"
+            >not o.company_id.hide_secondary_uom_column_purchase and o.company_id.secondary_uom_price_display_purchase == 'primary'</attribute>
+        </xpath>
+        <xpath expr="//span[@t-field='line.product_qty']" position="attributes">
+            <attribute
+                name="t-if"
+            >line.get_secondary_uom_display_mode() != 'secondary'</attribute>
+        </xpath>
+        <xpath expr="//span[@t-field='line.product_uom.name']" position="attributes">
+            <attribute
+                name="t-if"
+            >line.get_secondary_uom_display_mode() != 'secondary'</attribute>
+        </xpath>
+        <xpath expr="//span[@t-field='line.product_uom.name']" position="after">
+            <t
+                t-call="purchase_order_secondary_unit_report_config.purchase_secondary_uom_qty"
+            />
+        </xpath>
+        <xpath expr="//span[@t-field='line.price_unit']" position="attributes">
+            <attribute
+                name="t-if"
+            >line.get_secondary_uom_display_mode() != 'secondary'</attribute>
+        </xpath>
+        <xpath expr="//span[@t-field='line.price_unit']" position="after">
+            <t
+                t-call="purchase_order_secondary_unit_report_config.purchase_uom_price"
+            />
+        </xpath>
+    </template>
+</odoo>
