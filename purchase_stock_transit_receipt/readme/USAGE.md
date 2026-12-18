@@ -18,6 +18,11 @@ sets it back to make to stock.
 Other modules can extend `purchase.order._requires_transit_receipt()`
 to send more purchases through the Incoming transit.
 
+A dropship purchase keeps its operation type and a dropship procurement
+is never added to a Transit purchase: install
+`stock_dropshipping_transit_receipt` with `stock_dropshipping`, or
+extend `stock.picking.type._is_dropship()`.
+
 The received quantity of the purchase changes only when the goods leave
 the Incoming transit into the warehouse: it stays at 0 while the goods
 are in transit, and returning the usual reception to the Incoming

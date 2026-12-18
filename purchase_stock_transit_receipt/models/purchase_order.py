@@ -25,6 +25,8 @@ class PurchaseOrder(models.Model):
 
     def _get_receipt_picking_type(self, picking_type):
         self.ensure_one()
+        if picking_type._is_dropship():
+            return picking_type
         warehouse = picking_type.warehouse_id
         if self._requires_transit_receipt():
             return warehouse.transit_in_type_id or picking_type

@@ -22,7 +22,7 @@ class StockRule(models.Model):
     def _make_po_get_domain(self, company_id, values, partner):
         domain = super()._make_po_get_domain(company_id, values, partner)
         transit_type = self.picking_type_id.warehouse_id.transit_in_type_id
-        if not transit_type:
+        if not transit_type or self.picking_type_id._is_dropship():
             return domain
         picking_type_leaf = ("picking_type_id", "=", self.picking_type_id.id)
         return tuple(

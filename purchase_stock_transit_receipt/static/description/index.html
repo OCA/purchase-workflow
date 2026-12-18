@@ -423,6 +423,10 @@ changes are propagated both ways, and cancelling the Transit receipt
 sets it back to make to stock.</p>
 <p>Other modules can extend <tt class="docutils literal">purchase.order._requires_transit_receipt()</tt>
 to send more purchases through the Incoming transit.</p>
+<p>A dropship purchase keeps its operation type and a dropship procurement
+is never added to a Transit purchase: install
+<tt class="docutils literal">stock_dropshipping_transit_receipt</tt> with <tt class="docutils literal">stock_dropshipping</tt>, or
+extend <tt class="docutils literal">stock.picking.type._is_dropship()</tt>.</p>
 <p>The received quantity of the purchase changes only when the goods leave
 the Incoming transit into the warehouse: it stays at 0 while the goods
 are in transit, and returning the usual reception to the Incoming
