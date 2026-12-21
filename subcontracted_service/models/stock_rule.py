@@ -6,15 +6,14 @@
 from odoo import api, models
 
 
-class ProcurementGroup(models.Model):
-    _inherit = "procurement.group"
+class StockRule(models.Model):
+    _inherit = "stock.rule"
 
     @api.model
     def _skip_procurement(self, procurement):
-        res = super()._skip_procurement(procurement)
         if self._is_subcontracted_service(procurement.product_id):
-            return False
-        return res
+            return procurement.product_uom.is_zero(procurement.product_qty)
+        return super()._skip_procurement(procurement)
 
     @api.model
     def _is_subcontracted_service(self, product_id):
@@ -24,10 +23,9 @@ class ProcurementGroup(models.Model):
 
     @api.model
     def _get_rule(self, product_id, location_id, values):
-        res = super()._get_rule(product_id, location_id, values)
         if self._is_subcontracted_service(product_id):
-            warehouse = values.get("warehouse_id") or location_id.get_warehouse()
-            rule_id = warehouse.subcontracting_service_proc_rule_id
-            if rule_id:
-                return rule_id
-        return res
+            warehouse = values.get("warehouse_id") or location_id.warehouse_id
+            rule = warehouse.subcontracting_service_proc_rule_id
+            if rule:
+                return rule
+        return super()._get_rule(product_id, location_id, values)

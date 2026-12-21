@@ -3,130 +3,124 @@
 # Copyright 2017-23 ForgeFlow S.L.
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
-from odoo import fields
-from odoo.tests.common import TransactionCase
+from odoo import Command, fields
+
+from odoo.addons.base.tests.common import BaseCommon
+
+from ..init_hook import create_warehouse_stock_rules
 
 
-class TestSubcontractedService(TransactionCase):
-    def setUp(self):
-        super().setUp()
-        self.procurement_group_obj = self.env["procurement.group"]
-        self.obj_warehouse = self.env["stock.warehouse"]
+class TestSubcontractedService(BaseCommon):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.stock_rule_obj = cls.env["stock.rule"]
+        cls.obj_warehouse = cls.env["stock.warehouse"]
 
-        # 1. find a supplier
-        self.supplier = self.env.ref("base.res_partner_1")
+        # 1. create a supplier
+        cls.supplier = cls.env["res.partner"].create({"name": "Test Supplier"})
 
         # 2. create a service product unconfigured
-        values = {
-            "name": "Service Subcontracted",
-            "type": "service",
-            "seller_ids": [
-                (
-                    0,
-                    0,
-                    {
-                        "name": self.supplier.id,
-                        "price": 100.0,
-                    },
-                )
-            ],
-        }
-        self.pdt_service = self.env["product.product"].create(values)
+        cls.pdt_service = cls.env["product.product"].create(
+            {
+                "name": "Service Subcontracted",
+                "type": "service",
+                "seller_ids": [
+                    Command.create(
+                        {
+                            "partner_id": cls.supplier.id,
+                            "price": 100.0,
+                        }
+                    )
+                ],
+            }
+        )
         # 3. create a test warehouse
-        self.test_wh = self.obj_warehouse.create(
+        cls.test_wh = cls.obj_warehouse.create(
             {
                 "name": "Test WH",
                 "code": "T",
             }
         )
-        # 4. find a customer
-        self.customer = self.env["res.partner"].search(
-            [("customer_rank", ">", 0)], limit=1
+        cls.reference = cls.env["stock.reference"].create({"name": "TEST-REF"})
+
+    def _run_procurement(self, product):
+        values = {
+            "warehouse_id": self.test_wh,
+            "company_id": self.test_wh.company_id,
+            "date_planned": fields.Datetime.now(),
+            "reference_ids": self.reference,
+        }
+        self.stock_rule_obj.run(
+            [
+                self.stock_rule_obj.Procurement(
+                    product,
+                    1,
+                    product.uom_id,
+                    self.test_wh.lot_stock_id,
+                    "test",
+                    "test",
+                    self.test_wh.company_id,
+                    values,
+                ),
+            ]
         )
+
+    def _check_po_line(self):
+        po_line = self.env["purchase.order.line"].search(
+            [("product_id", "=", self.pdt_service.id)]
+        )
+        self.assertEqual(len(po_line), 1)
+        self.assertEqual(po_line.product_qty, 1)
+        self.assertEqual(po_line.product_uom_id, self.pdt_service.uom_id)
+        self.assertEqual(po_line.partner_id, self.supplier)
+        self.assertEqual(po_line.order_id.reference_ids, self.reference)
+        self.assertEqual(po_line.company_id, self.test_wh.company_id)
 
     def test_wh_stock_rule(self):
         """Tests if the procurement rule for subcontracting services is
         assigned properly to the warehouse."""
-        wh = self.test_wh
-        self.assertNotEqual(
-            wh.subcontracting_service_proc_rule_id,
-            False,
-            "Subcontracting Service Rule not assigned to the Warehouse.",
+        rule = self.test_wh.subcontracting_service_proc_rule_id
+        self.assertTrue(
+            rule, "Subcontracting Service Rule not assigned to the Warehouse."
         )
-        picking_wh = wh.subcontracting_service_proc_rule_id.picking_type_id.warehouse_id
-        self.assertEqual(picking_wh, wh, "Rule wrongly configured.")
+        self.assertEqual(rule.action, "buy")
+        self.assertEqual(
+            rule.picking_type_id.warehouse_id, self.test_wh, "Rule wrongly configured."
+        )
+        self.assertEqual(rule.location_dest_id, self.test_wh.lot_stock_id)
+
+    def test_post_init_hook(self):
+        """The hook does not duplicate the rule of a configured warehouse
+        and creates it for one that has none."""
+        rule = self.test_wh.subcontracting_service_proc_rule_id
+        self.test_wh.subcontracting_service_proc_rule_id = False
+        create_warehouse_stock_rules(self.env)
+        new_rule = self.test_wh.subcontracting_service_proc_rule_id
+        self.assertTrue(new_rule)
+        self.assertNotEqual(new_rule, rule)
+        create_warehouse_stock_rules(self.env)
+        self.assertEqual(self.test_wh.subcontracting_service_proc_rule_id, new_rule)
+
+    def test_service_not_subcontracted_skipped(self):
+        """A service that is not subcontracted does not trigger a purchase."""
+        self._run_procurement(self.pdt_service)
+        po_line = self.env["purchase.order.line"].search(
+            [("product_id", "=", self.pdt_service.id)]
+        )
+        self.assertFalse(po_line)
 
     def test_subcontracted_service_procurement(self):
         """Test if the subcontracting service procurement rule is correctly
         assigned when creating a procurement for a subcontracted service
         product."""
-        values = {
-            "warehouse_id": self.test_wh,
-            "company_id": self.test_wh.company_id,
-            "date_planned": fields.Date.today(),
-            "group_id": self.test_wh.subcontracting_service_proc_rule_id.group_id,
-        }
         self.pdt_service.property_subcontracted_service = True
-        self.procurement_group_obj.run(
-            [
-                self.procurement_group_obj.Procurement(
-                    self.pdt_service,
-                    1,
-                    self.pdt_service.uom_id,
-                    self.test_wh.lot_stock_id,
-                    "test",
-                    "test",
-                    self.test_wh.company_id,
-                    values,
-                ),
-            ]
-        )
-        po_line = self.env["purchase.order.line"].search(
-            [("product_id", "=", self.pdt_service.id)], limit=1
-        )
-        self.assertEqual(len(po_line), 1)
-        self.assertEqual(po_line.product_qty, 1)
-        self.assertEqual(po_line.product_uom, self.pdt_service.uom_id)
-        self.assertEqual(
-            po_line.order_id.group_id,
-            self.test_wh.subcontracting_service_proc_rule_id.group_id,
-        )
-        self.assertEqual(po_line.company_id, self.test_wh.company_id)
+        self._run_procurement(self.pdt_service)
+        self._check_po_line()
 
     def test_subcontracted_service_procurement2(self):
-        """Test if the subcontracting service procurement rule is correctly
-        assigned when creating a procurement for a subcontracted service
-        product."""
-        values = {
-            "warehouse_id": self.test_wh,
-            "company_id": self.test_wh.company_id,
-            "date_planned": fields.Date.today(),
-            "group_id": self.test_wh.subcontracting_service_proc_rule_id.group_id,
-        }
+        """Same without any route on the product."""
         self.pdt_service.property_subcontracted_service = True
         self.pdt_service.route_ids = False
-        self.procurement_group_obj.run(
-            [
-                self.procurement_group_obj.Procurement(
-                    self.pdt_service,
-                    1,
-                    self.pdt_service.uom_id,
-                    self.test_wh.lot_stock_id,
-                    "test",
-                    "test",
-                    self.test_wh.company_id,
-                    values,
-                ),
-            ]
-        )
-        po_line = self.env["purchase.order.line"].search(
-            [("product_id", "=", self.pdt_service.id)], limit=1
-        )
-        self.assertEqual(len(po_line), 1)
-        self.assertEqual(po_line.product_qty, 1)
-        self.assertEqual(po_line.product_uom, self.pdt_service.uom_id)
-        self.assertEqual(
-            po_line.order_id.group_id,
-            self.test_wh.subcontracting_service_proc_rule_id.group_id,
-        )
-        self.assertEqual(po_line.company_id, self.test_wh.company_id)
+        self._run_procurement(self.pdt_service)
+        self._check_po_line()

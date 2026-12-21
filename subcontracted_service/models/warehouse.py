@@ -35,12 +35,12 @@ class StockWarehouse(models.Model):
                 limit=1,
             )
         return {
-            "name": "%s: Subcontracting service rule" % self.name,
+            "name": f"{self.name}: Subcontracting service rule",
             "company_id": self.company_id.id,
             "action": "buy",
             "picking_type_id": picking_type.id,
             "route_id": self._get_buy_route(),
-            "location_id": picking_type.default_location_dest_id.id,
+            "location_dest_id": picking_type.default_location_dest_id.id,
         }
 
     def _set_subcontracting_service_proc_rule(self):
@@ -51,9 +51,8 @@ class StockWarehouse(models.Model):
                 rec.subcontracting_service_proc_rule_id = rule.id
         return True
 
-    @api.model
-    @api.returns("self", lambda value: value.id)
-    def create(self, vals):
-        res = super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        res = super().create(vals_list)
         res._set_subcontracting_service_proc_rule()
         return res
