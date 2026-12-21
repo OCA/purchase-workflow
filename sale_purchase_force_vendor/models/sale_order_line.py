@@ -19,11 +19,7 @@ class SaleOrderLine(models.Model):
     vendor_id = fields.Many2one(
         comodel_name="res.partner",
     )
-    vendor_id_domain = fields.Binary(
-        compute="_compute_vendor_id_domain",
-        readonly=True,
-        store=False,
-    )
+    vendor_id_domain = fields.Json(compute="_compute_vendor_id_domain")
 
     @api.depends("product_id")
     def _compute_vendor_id_domain(self):
@@ -47,20 +43,20 @@ class SaleOrderLine(models.Model):
         }
 
     def _get_force_vendor_supplierinfo(self):
-        suppinfo = self.product_id.with_company(self.company_id.id)._select_seller(
+        seller_info = self.product_id.with_company(self.company_id.id)._select_seller(
             partner_id=self.vendor_id,
             quantity=self.product_uom_qty,
             uom_id=self.product_uom_id,
         )
-        if not suppinfo:
-            # By default user with group_sale_salesman group can not creates
-            # supplierinfo records.
-            suppinfo = (
-                self.env["product.supplierinfo"]
-                .sudo()
-                .create(self._prepare_force_vendor_product_supplierinfo_vals())
-            )
-        return suppinfo
+        if seller_info:
+            return seller_info["supplierinfo"]
+        # By default user with group_sale_salesman group can not creates
+        # supplierinfo records.
+        return (
+            self.env["product.supplierinfo"]
+            .sudo()
+            .create(self._prepare_force_vendor_product_supplierinfo_vals())
+        )
 
     def _prepare_procurement_values(self):
         """Inject in the procurement values the preferred vendor if any, and create
@@ -73,5 +69,5 @@ class SaleOrderLine(models.Model):
 
     def _purchase_service_match_supplier(self, warning=True):
         if self.vendor_id:
-            return self._get_force_vendor_supplierinfo()
+            return self._get_force_vendor_supplierinfo()._get_seller_info()
         return super()._purchase_service_match_supplier(warning=warning)
