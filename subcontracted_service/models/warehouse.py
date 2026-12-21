@@ -54,6 +54,6 @@ class StockWarehouse(models.Model):
     @api.model
     @api.returns("self", lambda value: value.id)
     def create(self, vals):
-        res = super(StockWarehouse, self).create(vals)
+        res = super().create(vals)
         res._set_subcontracting_service_proc_rule()
         return res

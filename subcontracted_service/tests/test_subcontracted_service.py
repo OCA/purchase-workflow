@@ -9,7 +9,7 @@ from odoo.tests.common import TransactionCase
 
 class TestSubcontractedService(TransactionCase):
     def setUp(self):
-        super(TestSubcontractedService, self).setUp()
+        super().setUp()
         self.procurement_group_obj = self.env["procurement.group"]
         self.obj_warehouse = self.env["stock.warehouse"]
 
@@ -51,7 +51,7 @@ class TestSubcontractedService(TransactionCase):
         self.assertNotEqual(
             wh.subcontracting_service_proc_rule_id,
             False,
-            "Subcontracting Service Rule not assigned to the " "Warehouse.",
+            "Subcontracting Service Rule not assigned to the Warehouse.",
         )
         picking_wh = wh.subcontracting_service_proc_rule_id.picking_type_id.warehouse_id
         self.assertEqual(picking_wh, wh, "Rule wrongly configured.")
