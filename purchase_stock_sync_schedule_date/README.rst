@@ -28,13 +28,24 @@ Purchase Stock Sync Schedule Date
 
 |badge1| |badge2| |badge3| |badge4| |badge5|
 
-This module inherits from purchase_order_line to modify the date field
-when we modify the field date_planned from PO
+When the planned date of a purchase order line is changed, Odoo only
+updates the deadline (``date_deadline``) of the related stock moves.
+
+This module also updates the scheduled date (``date``) of the moves, so
+that the scheduled date of the incoming picking follows the planned date
+of the purchase order.
 
 **Table of contents**
 
 .. contents::
    :local:
+
+Usage
+=====
+
+1. Open a purchase order with an incoming picking.
+2. Change the planned date of the order.
+3. The scheduled date of the related pickings is updated accordingly.
 
 Bug Tracker
 ===========

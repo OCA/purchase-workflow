@@ -1,5 +1,5 @@
 # Copyright 2024 Akretion (https://www.akretion.com).
-# @author Mathieu Delva <mathieu.delva@akretion.com>
+# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
 from odoo import models
 
@@ -9,6 +9,8 @@ class PurchaseOrderLine(models.Model):
 
     def _update_move_date_deadline(self, new_date):
         res = super()._update_move_date_deadline(new_date)
+        # Also update the scheduled date, so that the incoming picking
+        # follows the planned date of the purchase order line.
         moves_to_update = self.move_ids.filtered(
             lambda m: m.state not in ("done", "cancel")
         )
