@@ -32,8 +32,8 @@ Purchase Deposit - Analytic
 
 |badge1| |badge2| |badge3| |badge4| |badge5|
 
-This module allow purchase order to register deposit with analytic
-account and analytic tag
+This module allows to set an analytic distribution when registering a
+deposit on a purchase order.
 
 **Table of contents**
 

@@ -11,8 +11,14 @@
             <xpath expr="//group" position="after">
                 <group name="account_analytic">
                     <group>
-                        <field name="account_analytic_id" />
-                        <field name="analytic_tag_ids" widget="many2many_tags" />
+                        <field name="company_id" invisible="1" />
+                        <field name="analytic_precision" invisible="1" />
+                        <field
+                            name="analytic_distribution"
+                            widget="analytic_distribution"
+                            groups="analytic.group_analytic_accounting"
+                            options="{'business_domain': 'purchase_order'}"
+                        />
                     </group>
                     <group />
                 </group>

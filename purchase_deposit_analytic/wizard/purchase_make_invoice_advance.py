@@ -7,42 +7,37 @@ from odoo import api, fields, models
 class PurchaseAdvancePaymentInv(models.TransientModel):
     _inherit = "purchase.advance.payment.inv"
 
-    account_analytic_id = fields.Many2one(
-        comodel_name="account.analytic.account",
-        string="Analytic Account",
+    analytic_distribution = fields.Json()
+    analytic_precision = fields.Integer(
+        store=False,
+        default=lambda self: self.env["decimal.precision"].precision_get(
+            "Percentage Analytic"
+        ),
     )
-    analytic_tag_ids = fields.Many2many(
-        comodel_name="account.analytic.tag",
-        string="Analytic Tags",
+    company_id = fields.Many2one(
+        comodel_name="res.company",
+        default=lambda self: self.env.company,
     )
 
     @api.model
     def default_get(self, field_list):
-        """Default analytic account, tags if there is 1 value in order line"""
+        """Default the analytic distribution when every product line of the
+        order shares the same one"""
         res = super().default_get(field_list)
-        active_id = self._context.get("active_id")
-        order = self.env["purchase.order"].browse(active_id)
-        order_line = order.order_line
-        account_analytics = order_line.mapped("account_analytic_id")
-        analytic_tags = order_line.mapped("analytic_tag_ids")
-        val_default = {}
-        val_default["account_analytic_id"] = (
-            account_analytics.id if len(account_analytics) == 1 else False
-        )
-        val_default["analytic_tag_ids"] = (
-            analytic_tags.ids
-            if analytic_tags == order_line[0].analytic_tag_ids
-            else False
-        )
-        res.update(val_default)
+        active_id = self.env.context.get("active_id")
+        order = self.env["purchase.order"].browse(active_id).exists()
+        if not order:
+            return res
+        res["company_id"] = order.company_id.id
+        distributions = order.order_line.filtered(
+            lambda line: not line.display_type and not line.is_deposit
+        ).mapped("analytic_distribution")
+        if distributions and all(dist == distributions[0] for dist in distributions):
+            res["analytic_distribution"] = distributions[0] or False
         return res
 
     def _prepare_advance_purchase_line(self, order, product, tax_ids, amount):
         res = super()._prepare_advance_purchase_line(order, product, tax_ids, amount)
-        res.update(
-            {
-                "account_analytic_id": self.account_analytic_id.id,
-                "analytic_tag_ids": [(6, 0, self.analytic_tag_ids.ids)],
-            }
-        )
+        # Also when empty, so that no analytic distribution model applies
+        res["analytic_distribution"] = self.analytic_distribution
         return res
