@@ -17,8 +17,7 @@ class PurchaseOrder(models.Model):
 
     def display_expected_arrival(self):
         self.ensure_one()
-        if (
-            self.company_id.hide_expected_arrival_when_eta and self.date_eta
-        ) or not self.date_planned:
-            return False
-        return True
+        return not (
+            (self.company_id.hide_expected_arrival_when_eta and self.date_eta)
+            or not self.date_planned
+        )
