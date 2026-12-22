@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="purchase_secondary_uom_qty">
+        <t t-if="line.get_secondary_uom_display_mode() == 'secondary'">
+            <span t-field="line.secondary_uom_qty" />
+            <span t-field="line.secondary_uom_id.name" groups="uom.group_uom" />
+        </t>
+        <t t-if="line.get_secondary_uom_display_mode() == 'both'">
+            <br />
+            <span class="text-muted">
+                (<span t-field="line.secondary_uom_qty" />
+                <span t-field="line.secondary_uom_id.name" groups="uom.group_uom" />)
+            </span>
+        </t>
+    </template>
+    <template id="purchase_uom_price">
+        <t t-if="line.report_show_price_uom()" groups="uom.group_uom">
+            / <span t-field="line.product_uom.name" />
+        </t>
+        <t t-if="line.get_secondary_uom_display_mode() == 'secondary'">
+            <span t-field="line.secondary_uom_price" />
+        </t>
+        <t t-if="line.get_secondary_uom_display_mode() == 'both'">
+            <br />
+            <span class="text-muted">
+                (<span t-field="line.secondary_uom_price" />
+                <t groups="uom.group_uom">/ <span
+                t-field="line.secondary_uom_id.name"
+            /></t>)
+            </span>
+        </t>
+    </template>
+    <template
+        id="purchase_order_portal_content"
+        inherit_id="purchase.purchase_order_portal_content"
+    >
+        <xpath
+            expr="//table[@id='purchase_order_table']/thead//th[normalize-space()='Quantity']"
+            position="before"
+        >
+            <th
+                class="text-end"
+                t-if="order.company_id.secondary_uom_price_display_purchase == 'default'"
+            >Second Qty</th>
+        </xpath>
+        <xpath expr="//td[@id='product_name']" position="after">
+            <td
+                class="text-end"
+                t-if="order.company_id.secondary_uom_price_display_purchase == 'default'"
+            >
+                <t t-if="line.secondary_uom_id">
+                    <span t-field="line.secondary_uom_qty" />
+                    <span t-field="line.secondary_uom_id.name" groups="uom.group_uom" />
+                </t>
+            </td>
+        </xpath>
+        <xpath expr="//div[@id='quote_qty']/span[1]" position="attributes">
+            <attribute
+                name="t-if"
+            >line.get_secondary_uom_display_mode() != 'secondary'</attribute>
+        </xpath>
+        <xpath expr="//div[@id='quote_qty']/span[2]" position="attributes">
+            <attribute
+                name="t-if"
+            >line.get_secondary_uom_display_mode() != 'secondary'</attribute>
+        </xpath>
+        <xpath expr="//div[@id='quote_qty']" position="inside">
+            <t
+                t-call="purchase_order_secondary_unit_report_config.purchase_secondary_uom_qty"
+            />
+        </xpath>
+        <xpath expr="//div[@t-field='line.price_unit']" position="attributes">
+            <attribute name="class">text-end d-inline</attribute>
+            <attribute
+                name="t-if"
+            >line.get_secondary_uom_display_mode() != 'secondary'</attribute>
+        </xpath>
+        <xpath expr="//div[@t-field='line.price_unit']" position="after">
+            <t
+                t-call="purchase_order_secondary_unit_report_config.purchase_uom_price"
+            />
+        </xpath>
+    </template>
+</odoo>
