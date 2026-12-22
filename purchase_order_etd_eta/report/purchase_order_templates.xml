@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <template id="purchase_etd_eta_info">
         <div id="etd_eta_info" class="row mb-4">
