@@ -13,3 +13,11 @@ class PurchaseOrderLine(models.Model):
         if product_lang.description_purchase:
             name = product_lang.description_purchase
         return name
+
+    def _prepare_account_move_line(self, move=False):
+        res = super()._prepare_account_move_line(move=move)
+        # Odoo prepends the product name when the description doesn't contain it:
+        # keep the description of the order line
+        if res.get("display_type") == "product" and not self.is_downpayment:
+            res["name"] = self.name
+        return res
