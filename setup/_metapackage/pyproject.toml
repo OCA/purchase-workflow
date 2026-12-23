@@ -1,6 +1,6 @@
 [project]
 name = "odoo-addons-oca-purchase-workflow"
-version = "20.0.20261223.1"
+version = "20.0.20261223.2"
 dependencies = [
     "odoo-addon-product_supplierinfo_purchase_contact==20.0.*",
     "odoo-addon-purchase_advance_payment==20.0.*",
@@ -13,6 +13,7 @@ dependencies = [
     "odoo-addon-purchase_order_line_menu==20.0.*",
     "odoo-addon-purchase_order_line_price_unit_digits==20.0.*",
     "odoo-addon-purchase_order_uninvoiced_amount==20.0.*",
+    "odoo-addon-purchase_uom_discrete==20.0.*",
 ]
 classifiers=[
     "Programming Language :: Python",
