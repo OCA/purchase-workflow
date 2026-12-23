@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_purchase_order_cancel_reason_user,access_purchase_order_cancel_reason user,purchase.order.cancel.reason,purchase.group_purchase_user,r,
+access_purchase_order_cancel_reason_manager,access_purchase_order_cancel_reason manager,purchase.order.cancel.reason,purchase.group_purchase_manager,crud,
+access_purchase_order_cancel_user,access_purchase_order_cancel,purchase.order.cancel,purchase.group_purchase_user,crud,

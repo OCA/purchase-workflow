@@ -3,6 +3,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 from odoo import fields
 from odoo.exceptions import ValidationError
+from odoo.tests import new_test_user
 
 from odoo.addons.base.tests.common import BaseCommon
 
@@ -20,6 +21,11 @@ class TestPurchaseCancelReason(BaseCommon):
         # Create test reasons
         cls.reason = cls.CancelReason.create({"name": "Test Cancellation"})
         cls.reason_2 = cls.CancelReason.create({"name": "Another Reason"})
+
+        # Create test user
+        cls.purchase_user = new_test_user(
+            cls.env, login="purchase_user", groups="purchase.group_purchase_user"
+        )
 
         # Create test partner
         cls.partner = cls.env["res.partner"].create(
@@ -48,7 +54,7 @@ class TestPurchaseCancelReason(BaseCommon):
                             "name": "Test Line",
                             "product_id": cls.product.id,
                             "product_qty": 1.0,
-                            "product_uom": cls.product.uom_po_id.id,
+                            "uom_id": cls.product.uom_id.id,
                             "price_unit": 100.00,
                             "date_planned": fields.Datetime.now(),
                         },
@@ -64,15 +70,14 @@ class TestPurchaseCancelReason(BaseCommon):
         cls.po_purchase = cls.purchase_order.copy()
         cls.po_purchase.write({"state": "purchase"})
 
-        cls.po_done = cls.purchase_order.copy()
-        cls.po_done.write({"state": "done"})
-
         cls.po_cancel = cls.purchase_order.copy()
         cls.po_cancel.write({"state": "cancel"})
 
     def test_purchase_order_cancel_reason(self):
         """Test basic purchase order cancellation with reason"""
-        wizard = self.PurchaseOrderCancel.create({"reason_id": self.reason.id})
+        wizard = self.PurchaseOrderCancel.with_user(self.purchase_user).create(
+            {"reason_id": self.reason.id}
+        )
         wizard.with_context(
             active_model="purchase.order", active_ids=[self.purchase_order.id]
         ).confirm_cancel()
@@ -89,7 +94,9 @@ class TestPurchaseCancelReason(BaseCommon):
     def test_multiple_order_cancellation(self):
         """Test cancelling multiple purchase orders simultaneously"""
         orders_to_cancel = self.purchase_order + self.po_sent
-        wizard = self.PurchaseOrderCancel.create({"reason_id": self.reason.id})
+        wizard = self.PurchaseOrderCancel.with_user(self.purchase_user).create(
+            {"reason_id": self.reason.id}
+        )
         wizard.with_context(
             active_model="purchase.order", active_ids=orders_to_cancel.ids
         ).confirm_cancel()
@@ -104,21 +111,20 @@ class TestPurchaseCancelReason(BaseCommon):
                 f"Cancel reason should be set for order {order.name}",
             )
 
-    def test_cancel_done_order(self):
-        """Test cancellation of completed purchase order"""
-        with self.assertRaises(ValidationError):
-            self.po_done.action_open_cancel_wizard()
-
     def test_reason_update(self):
         """Test updating cancel reason"""
         # First cancel with initial reason
-        wizard = self.PurchaseOrderCancel.create({"reason_id": self.reason.id})
+        wizard = self.PurchaseOrderCancel.with_user(self.purchase_user).create(
+            {"reason_id": self.reason.id}
+        )
         wizard.with_context(
             active_model="purchase.order", active_ids=[self.purchase_order.id]
         ).confirm_cancel()
 
         # Update reason
-        self.purchase_order.write({"cancel_reason_id": self.reason_2.id})
+        self.purchase_order.with_user(self.purchase_user).write(
+            {"cancel_reason_id": self.reason_2.id}
+        )
         self.assertEqual(
             self.purchase_order.cancel_reason_id.id,
             self.reason_2.id,
@@ -127,7 +133,9 @@ class TestPurchaseCancelReason(BaseCommon):
 
     def test_wizard_context_handling(self):
         """Test wizard behavior with different contexts"""
-        wizard = self.PurchaseOrderCancel.create({"reason_id": self.reason.id})
+        wizard = self.PurchaseOrderCancel.with_user(self.purchase_user).create(
+            {"reason_id": self.reason.id}
+        )
 
         # Test missing active_ids
         result = wizard.with_context(active_model="purchase.order").confirm_cancel()
@@ -138,9 +146,13 @@ class TestPurchaseCancelReason(BaseCommon):
         )
 
         # Test wrong model
-        result = wizard.with_context(
-            active_model="res.partner", active_ids=[self.purchase_order.id]
-        ).confirm_cancel()
+        result = (
+            wizard.with_context(
+                active_model="res.partner", active_ids=[self.purchase_order.id]
+            )
+            .with_user(self.purchase_user)
+            .confirm_cancel()
+        )
         self.assertEqual(
             result["type"],
             "ir.actions.act_window_close",
@@ -149,7 +161,12 @@ class TestPurchaseCancelReason(BaseCommon):
 
     def test_cancel_wizard_action(self):
         """Test action to open cancel wizard"""
-        action = self.purchase_order.action_open_cancel_wizard()
+        with self.assertRaises(ValidationError):
+            self.po_cancel.with_user(self.purchase_user).action_open_cancel_wizard()
+
+        action = self.purchase_order.with_user(
+            self.purchase_user
+        ).action_open_cancel_wizard()
 
         self.assertEqual(action["type"], "ir.actions.act_window")
         self.assertEqual(action["res_model"], "purchase.order.cancel")
