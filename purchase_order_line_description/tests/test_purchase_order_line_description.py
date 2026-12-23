@@ -71,3 +71,12 @@ class TestPurchaseOrderLineDescription(SavepointCaseWithUserDemo):
             with order.order_line.new() as line:
                 line.product_id = self.product
                 self.assertEqual(line.name, "descripción para compras")
+
+    def test_bill_line_keeps_order_line_description(self):
+        self.product.purchase_method = "purchase"
+        self.order.order_line.name = "Manual description"
+        self.order.button_confirm()
+        self.order.action_create_invoice()
+        self.assertEqual(
+            self.order.invoice_ids.invoice_line_ids.name, "Manual description"
+        )
