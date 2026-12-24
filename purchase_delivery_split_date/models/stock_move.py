@@ -1,7 +1,7 @@
 # Copyright 2021 Jacques-Etienne Baudoux (BCIM) <je@bcim.be>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
-import pytz
+from zoneinfo import ZoneInfo
 
 from odoo import models
 from odoo.fields import Domain
@@ -12,8 +12,8 @@ class StockMove(models.Model):
 
     def _purchase_split_date_get_group_keys(self):
         tz = self.picking_type_id.warehouse_id.partner_id.tz
-        wh_tz = pytz.timezone(tz) if tz else self.env.tz
-        date_planned_tz = self.date_deadline.astimezone(pytz.utc).astimezone(wh_tz)
+        wh_tz = ZoneInfo.timezone(tz) if tz else self.env.tz
+        date_planned_tz = self.date_deadline.astimezone(ZoneInfo.utc).astimezone(wh_tz)
         date = date_planned_tz.date()
         # Split date value to obtain only the attributes year, month and day
         key = (("date_planned", date),)
@@ -65,7 +65,7 @@ class StockMove(models.Model):
     def _get_new_picking_values(self):
         vals = super()._get_new_picking_values()
         if self.env.context.get("purchase_delivery_split_date"):
-            is_dropship = all([move._is_dropshipped() for move in self])
+            is_dropship = all(move._is_dropshipped() for move in self)
             if not vals.get("partner_id") or is_dropship:
                 partners = self.purchase_line_id.partner_id
                 vals["partner_id"] = next(iter(partners), partners).id
@@ -76,7 +76,9 @@ class StockMove(models.Model):
         # The core function will remove the partner from the picking if it is
         # different than the one on the moves (Destination Address).
         # For dropshipping the partner on the pick is the contact !
-        if self.env.context.get("purchase_delivery_split_date"):
-            if "partner_id" in vals.keys():
-                vals.pop("partner_id")
+        if (
+            self.env.context.get("purchase_delivery_split_date")
+            and "partner_id" in vals
+        ):
+            vals.pop("partner_id")
         return vals

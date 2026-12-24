@@ -3,7 +3,7 @@
 # Copyright 2021 Jacques-Etienne Baudoux (BCIM) <je@bcim.be>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
-import pytz
+from zoneinfo import ZoneInfo
 
 from odoo import models
 
@@ -20,8 +20,8 @@ class PurchaseOrderLine(models.Model):
         can add additional keys or replace them by others.
         """
         tz = self.order_id.picking_type_id.warehouse_id.partner_id.tz
-        wh_tz = pytz.timezone(tz) if tz else self.env.tz
-        date_planned_tz = self.date_planned.astimezone(pytz.utc).astimezone(wh_tz)
+        wh_tz = ZoneInfo.timezone(tz) if tz else self.env.tz
+        date_planned_tz = self.date_planned.astimezone(ZoneInfo.utc).astimezone(wh_tz)
         date = date_planned_tz.date()
         # Split date value to obtain only the attributes year, month and day
         key = (("date_planned", date),)
@@ -39,7 +39,7 @@ class PurchaseOrderLine(models.Model):
         """Group the receptions in one picking per assignation domain"""
         if not picking:
             # A picking should be provided
-            return super()._create_stock_moves(picking)
+            return super()._create_stock_moves(picking=picking)
         moves = self.env["stock.move"]
         tz = picking.picking_type_id.warehouse_id.partner_id.tz
         # Group the order lines by group key
@@ -76,7 +76,7 @@ class PurchaseOrderLine(models.Model):
         If the line product quantity is changed and a seller is found,
         the date_planned is updated from the supplier (in _get_date_planned())
         """
-        date_planned_by_record = dict()
+        date_planned_by_record = {}
         for line in self:
             date_planned_by_record[line.id] = line.date_planned
         res = super()._compute_price_unit_and_date_planned_and_name()
