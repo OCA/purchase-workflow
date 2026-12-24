@@ -5,14 +5,6 @@
 from odoo import api, fields, models
 
 
-class SaleOrder(models.Model):
-    _inherit = "sale.order"
-
-    sale_purchase_force_vendor_restrict = fields.Boolean(
-        related="company_id.sale_purchase_force_vendor_restrict"
-    )
-
-
 class SaleOrderLine(models.Model):
     _inherit = "sale.order.line"
 
@@ -50,8 +42,7 @@ class SaleOrderLine(models.Model):
         )
         if seller_info:
             return seller_info["supplierinfo"]
-        # By default user with group_sale_salesman group can not creates
-        # supplierinfo records.
+        # By default, a user in group_sale_salesman cannot create supplierinfo records.
         return (
             self.env["product.supplierinfo"]
             .sudo()
