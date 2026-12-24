@@ -38,7 +38,7 @@ class TestAccountFiscalPositionAllowedJournalPurchase(TransactionCase):
                         {
                             "name": "Purchase order line 01",
                             "product_id": cls.product_01.id,
-                            "product_uom_id": cls.product_01.uom_id.id,
+                            "uom_id": cls.product_01.uom_id.id,
                             "product_qty": 1,
                             "price_unit": 1,
                             "date_planned": fields.Date.today(),
@@ -103,5 +103,10 @@ class TestAccountFiscalPositionAllowedJournalPurchase(TransactionCase):
             Command.set((self.journal_01 | self.journal_02).ids)
         ]
         self.invoice_01.purchase_id = self.purchase_order_01
+        self.invoice_01._onchange_purchase_auto_complete()
+        self.assertEqual(self.invoice_01.journal_id, self.journal_01)
+
+    def test_04(self):
+        """Calling onchange without a purchase order keeps the journal unchanged."""
         self.invoice_01._onchange_purchase_auto_complete()
         self.assertEqual(self.invoice_01.journal_id, self.journal_01)
