@@ -4,7 +4,7 @@
 from markupsafe import Markup
 
 from odoo import _, api, exceptions, fields, models
-from odoo.tools import html_escape
+from odoo.tools import format_datetime, html_escape
 
 
 class PurchaseOrder(models.Model):
@@ -34,7 +34,12 @@ class PurchaseOrder(models.Model):
                 "prl_name": html_escape(line["name"]),
                 "prl_qty": line["product_qty"],
                 "prl_uom": line["product_uom"],
-                "prl_date_planned": line["date_planned"],
+                "prl_date_planned": format_datetime(
+                    self.env,
+                    line["date_planned"],
+                    tz=self.get_order_timezone().zone,
+                    dt_format=False,
+                ),
             }
         message += "</ul>"
         return message
