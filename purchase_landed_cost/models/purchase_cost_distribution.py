@@ -235,7 +235,7 @@ class PurchaseCostDistribution(models.Model):
     def action_calculate(self):
         for distribution in self:
             # Check expense lines for amount 0
-            if any([not x.expense_amount for x in distribution.expense_lines]):
+            if any(not x.expense_amount for x in distribution.expense_lines):
                 raise UserError(
                     self.env._("Please enter an amount for all the expenses")
                 )
@@ -270,8 +270,7 @@ class PurchaseCostDistribution(models.Model):
             moves_total_qty += move.product_qty
             moves_total_diff_price += move.product_qty * price_diff
         prev_qty_available = product.qty_available - moves_total_qty
-        if prev_qty_available <= 0:
-            prev_qty_available = 0
+        prev_qty_available = max(0, prev_qty_available)
         total_available = prev_qty_available + moves_total_qty
         new_std_price = (
             total_available * product.standard_price + moves_total_diff_price
@@ -408,7 +407,7 @@ class PurchaseCostDistributionLine(models.Model):
         string="Quantity", compute="_compute_product_qty", store=True
     )
     product_uom = fields.Many2one(
-        comodel_name="uom.uom", string="Unit of measure", related="move_id.product_uom"
+        comodel_name="uom.uom", string="Unit of measure", related="move_id.uom_id"
     )
     product_price_unit = fields.Float(string="Unit price", related="move_id.price_unit")
     expense_lines = fields.One2many(
