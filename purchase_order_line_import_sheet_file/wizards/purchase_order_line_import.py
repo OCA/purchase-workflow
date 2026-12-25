@@ -1,12 +1,12 @@
 # Copyright 2026 ForgeFlow S.L. (https://www.forgeflow.com)
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
-import base64
 import io
 
 import xlsxwriter
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools.binary import BinaryBytes
 
 from odoo.addons.base_import.models.base_import import ImportValidationError
 
@@ -110,7 +110,7 @@ class PurchaseOrderLineImport(models.TransientModel):
         importer = self.env["base_import.import"].create(
             {
                 "res_model": "purchase.order.line",
-                "file": base64.b64decode(self.file),
+                "file": self.file,
                 "file_name": self.file_name,
             }
         )
@@ -294,7 +294,7 @@ class PurchaseOrderLineImport(models.TransientModel):
 
     def action_download_template(self):
         self.ensure_one()
-        self.template_file = base64.b64encode(self._generate_template())
+        self.template_file = BinaryBytes(self._generate_template())
         return {
             "type": "ir.actions.act_url",
             "url": f"/web/content/{self._name}/{self.id}/template_file/"

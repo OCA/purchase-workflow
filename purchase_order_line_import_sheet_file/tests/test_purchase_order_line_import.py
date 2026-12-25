@@ -1,6 +1,5 @@
 # Copyright 2026 ForgeFlow S.L. (https://www.forgeflow.com)
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
-import base64
 import io
 
 import xlsxwriter
@@ -8,6 +7,7 @@ import xlsxwriter
 from odoo import Command
 from odoo.exceptions import UserError
 from odoo.tests.common import TransactionCase, tagged
+from odoo.tools.binary import BinaryBytes
 
 HEADER = [
     "Internal Reference",
@@ -77,7 +77,7 @@ class TestPurchaseOrderLineImport(TransactionCase):
             for col_index, value in enumerate(row):
                 worksheet.write(row_index, col_index, value)
         workbook.close()
-        return base64.b64encode(output.getvalue())
+        return BinaryBytes(output.getvalue())
 
     def _create_wizard(self, rows=None, order=None, **kwargs):
         vals = {"order_id": (order or self.order).id}
@@ -214,7 +214,7 @@ class TestPurchaseOrderLineImport(TransactionCase):
     def test_import_csv(self):
         content = "default_code;product_qty;price_unit\nTST-IMP-001;4;1.234,56\n"
         wizard = self._create_wizard(
-            file=base64.b64encode(content.encode()), file_name="lines.csv"
+            file=BinaryBytes(content.encode()), file_name="lines.csv"
         )
         wizard.action_import()
         self.assertEqual(self.order.order_line.product_qty, 4.0)
@@ -308,6 +308,8 @@ class TestPurchaseOrderLineImport(TransactionCase):
                     self.LineImport._parse_float(value, "Number"), expected
                 )
         for value in ["abc", "1.234.567", "12-"]:
-            with self.subTest(value=value):
-                with self.assertRaisesRegex(UserError, "is not a valid number"):
-                    self.LineImport._parse_float(value, "Number")
+            with (
+                self.subTest(value=value),
+                self.assertRaisesRegex(UserError, "is not a valid number"),
+            ):
+                self.LineImport._parse_float(value, "Number")
