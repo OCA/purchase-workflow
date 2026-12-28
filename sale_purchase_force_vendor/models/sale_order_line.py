@@ -37,7 +37,8 @@ class SaleOrderLine(models.Model):
 
     def _prepare_force_vendor_product_supplierinfo_vals(self):
         """We use this method so that we can overwrite it if we need to modify or
-        add a value.
+        add a value. The record is not saved: only the partner, currency, delay and
+        unit of measure are used.
         """
         return {
             "product_tmpl_id": self.product_id.product_tmpl_id.id,
@@ -53,19 +54,15 @@ class SaleOrderLine(models.Model):
             uom_id=self.product_uom_id,
         )
         if not suppinfo:
-            # By default user with group_sale_salesman group can not creates
-            # supplierinfo records.
-            suppinfo = (
-                self.env["product.supplierinfo"]
-                .sudo()
-                .create(self._prepare_force_vendor_product_supplierinfo_vals())
+            # Unsaved: a stored zero-price supplierinfo would take precedence over
+            # the vendors' real prices in later sales.
+            suppinfo = self.env["product.supplierinfo"].new(
+                self._prepare_force_vendor_product_supplierinfo_vals()
             )
         return suppinfo
 
     def _prepare_procurement_values(self):
-        """Inject in the procurement values the preferred vendor if any, and create
-        supplierinfo record for it if it doesn't exist.
-        """
+        """Inject in the procurement values the preferred vendor if any."""
         res = super()._prepare_procurement_values()
         if self.vendor_id:
             res["supplierinfo_id"] = self._get_force_vendor_supplierinfo()
