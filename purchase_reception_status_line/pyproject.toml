@@ -1,0 +1,10 @@
+[build-system]
+requires = ["whool"]
+build-backend = "whool.buildapi"
+
+[project]
+name = "odoo-addons-oca-purchase-workflow"
+version = "20.0.20261218.0"
+dependencies = [
+    "odoo-addon-purchase_reception_status @ git+https://github.com/OCA/purchase-workflow.git@refs/pull/3222/head#subdirectory=purchase_reception_status",
+]
