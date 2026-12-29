@@ -34,10 +34,13 @@ class TestSaleProductByPackagingOnly(Common):
     def test_error_purchase_packaging(self):
         # If qty does not match a packaging qty, an exception should be raised
         self.product.purchase_only_by_packaging = True
-        with self.assertRaises(ValidationError), Form(self.order) as so:
-            with so.order_line.new() as so_line:
-                so_line.product_id = self.product
-                so_line.product_qty = 2
+        with (
+            self.assertRaises(ValidationError),
+            Form(self.order) as so,
+            so.order_line.new() as so_line,
+        ):
+            so_line.product_id = self.product
+            so_line.product_qty = 2
 
     @mute_logger("odoo.tests.common.onchange")
     def test_convert_packaging_qty(self):
@@ -60,21 +63,23 @@ class TestSaleProductByPackagingOnly(Common):
 
         # Now force the qty on the packaging
         packaging.force_purchase_qty = True
-        with Form(self.order) as purchase_order:
-            with purchase_order.order_line.edit(0) as so_line:
-                so_line.product_packaging_id = packaging
-                so_line.product_qty = 52
-                self.assertAlmostEqual(so_line.product_qty, 60, places=self.precision)
-                so_line.product_qty = 40
-                self.assertAlmostEqual(so_line.product_qty, 40, places=self.precision)
-                so_line.product_qty = 38
-                self.assertAlmostEqual(so_line.product_qty, 40, places=self.precision)
-                so_line.product_qty = 22
-                self.assertAlmostEqual(so_line.product_qty, 40, places=self.precision)
-                so_line.product_qty = 72
-                self.assertAlmostEqual(so_line.product_qty, 80, places=self.precision)
-                so_line.product_qty = 209.98
-                self.assertAlmostEqual(so_line.product_qty, 220, places=self.precision)
+        with (
+            Form(self.order) as purchase_order,
+            purchase_order.order_line.edit(0) as so_line,
+        ):
+            so_line.product_packaging_id = packaging
+            so_line.product_qty = 52
+            self.assertAlmostEqual(so_line.product_qty, 60, places=self.precision)
+            so_line.product_qty = 40
+            self.assertAlmostEqual(so_line.product_qty, 40, places=self.precision)
+            so_line.product_qty = 38
+            self.assertAlmostEqual(so_line.product_qty, 40, places=self.precision)
+            so_line.product_qty = 22
+            self.assertAlmostEqual(so_line.product_qty, 40, places=self.precision)
+            so_line.product_qty = 72
+            self.assertAlmostEqual(so_line.product_qty, 80, places=self.precision)
+            so_line.product_qty = 209.98
+            self.assertAlmostEqual(so_line.product_qty, 220, places=self.precision)
 
     def test_onchange_qty_is_not_pack_multiple(self):
         """Check package when qantity is not a multiple of package quantity.

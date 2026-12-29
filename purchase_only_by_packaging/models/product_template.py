@@ -1,7 +1,7 @@
 # Copyright 2023 Camptocamp SA
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl)
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
 
@@ -43,33 +43,30 @@ class ProductTemplate(models.Model):
         for product in self:
             if product.purchase_only_by_packaging and not product.purchase_ok:
                 raise ValidationError(
-                    _(
-                        "Product %s cannot be defined to be purchased only by "
-                        "packaging if it cannot be purchased."
+                    self.env._(
+                        "Product %(product)s cannot be defined to be purchased only by "
+                        "packaging if it cannot be purchased.",
+                        product=product.name,
                     )
-                    % product.name
                 )
 
     @api.constrains("purchase_only_by_packaging", "packaging_ids")
     def _check_purchase_only_by_packaging_can_be_purchased_packaging_ids(self):
         for product in self:
-            if product.purchase_only_by_packaging:
-                if (
-                    # Product template only condition
-                    len(product.product_variant_ids) == 1
-                    and not any(pack.can_be_purchased for pack in product.packaging_ids)
-                    # Product variants condition
-                    or len(product.product_variant_ids) > 1
-                    and not any(
-                        pack.can_be_purchased
-                        for pack in product.product_variant_ids.mapped("packaging_ids")
+            if product.purchase_only_by_packaging and (
+                len(product.product_variant_ids) == 1
+                and not any(pack.can_be_purchased for pack in product.packaging_ids)
+                or len(product.product_variant_ids) > 1
+                and not any(
+                    pack.can_be_purchased
+                    for pack in product.product_variant_ids.mapped("packaging_ids")
+                )
+            ):
+                raise ValidationError(
+                    self.env._(
+                        "Product %(product)s cannot be defined to be purchased only by "
+                        "packaging if it does not have any packaging that "
+                        "can be purchased defined.",
+                        product=product.name,
                     )
-                ):
-                    raise ValidationError(
-                        _(
-                            "Product %s cannot be defined to be purchased only by "
-                            "packaging if it does not have any packaging that "
-                            "can be purchased defined."
-                        )
-                        % product.name
-                    )
+                )

@@ -1,7 +1,7 @@
 # Copyright 2023 Camptocamp SA
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
-from odoo import _, api, exceptions, models
+from odoo import api, exceptions, models
 
 
 class ProductPackagingLevel(models.Model):
@@ -18,9 +18,10 @@ class ProductPackagingLevel(models.Model):
                 templates._check_purchase_only_by_packaging_can_be_purchased_packaging_ids()
             except exceptions.ValidationError as e:
                 raise exceptions.ValidationError(
-                    _(
-                        'Packaging level "{}" must stay with "Can be purchased",'
+                    self.env._(
+                        'Packaging level "%(name)s" must stay with "Can be purchased",'
                         ' at least one product configured as "purchase only'
-                        ' by packaging" is using it.'
-                    ).format(record.display_name)
+                        ' by packaging" is using it.',
+                        name=record.display_name,
+                    )
                 ) from e

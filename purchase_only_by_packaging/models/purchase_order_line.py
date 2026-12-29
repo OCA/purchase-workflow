@@ -3,7 +3,7 @@
 
 from math import ceil
 
-from odoo import _, api, models
+from odoo import api, models
 from odoo.exceptions import ValidationError
 from odoo.tools import float_compare
 
@@ -29,11 +29,11 @@ class PurchaseOrderLine(models.Model):
                 != 0
             ):
                 raise ValidationError(
-                    _(
-                        "Product %s can only be purchased with a packaging and a "
-                        "packaging quantity."
+                    self.env._(
+                        "Product %(name)s can only be purchased with a packaging and a "
+                        "packaging quantity.",
+                        name=line.product_id.name,
                     )
-                    % line.product_id.name
                 )
 
     def _force_qty_with_package(self):
