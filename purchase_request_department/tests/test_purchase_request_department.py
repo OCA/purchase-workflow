@@ -1,7 +1,12 @@
 # Copyright 2017-2020 Forgeflow S.L.
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+from unittest.mock import patch
+
+from odoo.exceptions import ValidationError
 from odoo.tests.common import TransactionCase
+
+from ..hooks import post_init_hook
 
 
 class TestPurchaseRequest(TransactionCase):
@@ -85,3 +90,14 @@ class TestPurchaseRequest(TransactionCase):
             self.department_test2,
             "Invalid department found in the purchase request",
         )
+
+    def test_post_init_hook(self):
+        """The existing requests get the department, even the locked ones"""
+        self.purchase_request.department_id = False
+        self.assertFalse(self.purchase_request_line.department_id)
+        with patch.object(
+            type(self.pr_model), "write", side_effect=ValidationError("locked")
+        ):
+            post_init_hook(self.env)
+        self.assertEqual(self.purchase_request.department_id, self.department_test)
+        self.assertEqual(self.purchase_request_line.department_id, self.department_test)
