@@ -8,16 +8,14 @@ from .common import PL_PRODUCT_QTY, TU_PRODUCT_QTY, Common
 
 class TestPackaging(Common):
     def test_compute_qties(self):
-        with Form(self.order) as po:
-            with po.order_line.edit(0) as line:
-                line.product_packaging_id = self.packaging_tu
-                line.product_packaging_qty = 31
+        with Form(self.order) as po, po.order_line.edit(0) as line:
+            line.product_packaging_id = self.packaging_tu
+            line.product_packaging_qty = 31
         # (20*30)+20 = 31*20 = 620
         expected_qty = TU_PRODUCT_QTY + PL_PRODUCT_QTY
         self.assertEqual(self.order_line.product_qty, expected_qty)
-        with Form(self.order) as po:
-            with po.order_line.edit(0) as line:
-                line.product_packaging_qty = 30
+        with Form(self.order) as po, po.order_line.edit(0) as line:
+            line.product_packaging_qty = 30
         # 20*30 = 600
         expected_qty = PL_PRODUCT_QTY
         self.assertEqual(self.order_line.product_qty, expected_qty)

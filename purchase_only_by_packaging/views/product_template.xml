@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <!-- Copyright 2023 Camptocamp License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
 <odoo>
     <record id="product_template_form_view" model="ir.ui.view">
@@ -13,7 +13,7 @@
                 </div>
             </div>
             <group name="group_general" position="inside">
-              <field name="min_purchasable_qty" />
+                <field name="min_purchasable_qty" />
             </group>
         </field>
     </record>
@@ -23,7 +23,7 @@
         <field name="inherit_id" ref="product.product_template_tree_view" />
         <field name="arch" type="xml">
             <field name="standard_price" position="after">
-              <field name="purchase_only_by_packaging" invisible="1" />
+                <field name="purchase_only_by_packaging" invisible="1" />
                 <field name="min_purchasable_qty" optional="show" />
             </field>
         </field>

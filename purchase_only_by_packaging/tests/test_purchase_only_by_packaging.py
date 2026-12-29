@@ -34,11 +34,10 @@ class TestSaleProductByPackagingOnly(Common):
     def test_error_purchase_packaging(self):
         # If qty does not match a packaging qty, an exception should be raised
         self.product.purchase_only_by_packaging = True
-        with self.assertRaises(ValidationError):
-            with Form(self.order) as so:
-                with so.order_line.new() as so_line:
-                    so_line.product_id = self.product
-                    so_line.product_qty = 2
+        with self.assertRaises(ValidationError), Form(self.order) as so:
+            with so.order_line.new() as so_line:
+                so_line.product_id = self.product
+                so_line.product_qty = 2
 
     @mute_logger("odoo.tests.common.onchange")
     def test_convert_packaging_qty(self):

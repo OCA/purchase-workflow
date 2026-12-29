@@ -9,7 +9,6 @@ from odoo.tools import float_compare
 
 
 class PurchaseOrderLine(models.Model):
-
     _inherit = "purchase.order.line"
 
     @api.constrains(
