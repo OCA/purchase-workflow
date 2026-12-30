@@ -7,6 +7,7 @@
     "category": "Purchases",
     "website": "https://github.com/OCA/purchase-workflow",
     "author": "Tecnativa, Odoo Community Association (OCA)",
+    "maintainers": ["sergio-teruel", "carlosdauden"],
     "license": "AGPL-3",
     "application": False,
     "installable": True,

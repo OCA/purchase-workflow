@@ -19,7 +19,8 @@ class PurchaseOrderRecommendation(models.TransientModel):
             and vals["product_id"].purchase_secondary_uom_id
         )
         secondary_uom_qty = False
-        if not order_line and secondary_uom_id:
+        # Without a factor there is no conversion: keep the quantity in product UoM
+        if not order_line and secondary_uom_id and secondary_uom_id.factor:
             secondary_uom_qty = ceil(
                 res.get("units_included", 0) / secondary_uom_id.factor
             )

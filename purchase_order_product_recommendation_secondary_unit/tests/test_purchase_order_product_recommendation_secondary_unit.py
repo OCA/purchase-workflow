@@ -1,5 +1,6 @@
 # Copyright 2023 Tecnativa - Pilar Vargas
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+from odoo import Command
 from odoo.tests import Form, tagged
 
 from odoo.addons.base.tests.common import BaseCommon
@@ -59,3 +60,36 @@ class TestPurchaseOrderProductRecommendationSecondaryUnit(BaseCommon):
         self.assertEqual(
             wizard.line_ids.secondary_uom_id, self.product.secondary_uom_ids
         )
+
+    def test_recommendation_secondary_unit_zero_factor(self):
+        """A secondary unit with factor 0 recommends the plain needed quantity"""
+        product = self._create_product_with_secondary_unit()
+        product.write(
+            {
+                "is_storable": True,
+                "seller_ids": [Command.create({"partner_id": self.partner.id})],
+                "purchase_secondary_uom_id": product.secondary_uom_ids.id,
+            }
+        )
+        product.secondary_uom_ids.factor = 0
+        self.env["stock.move"].create(
+            {
+                "name": product.name,
+                "product_id": product.id,
+                "product_uom_qty": 4,
+                "location_id": self.env.ref("stock.stock_location_stock").id,
+                "location_dest_id": self.env.ref("stock.stock_location_customers").id,
+            }
+        )._action_confirm()
+        wizard_form = Form(
+            self.env["purchase.order.recommendation"].with_context(
+                active_id=self.new_po.id, active_model="purchase.order"
+            )
+        )
+        wizard_form.show_all_partner_products = True
+        wizard = wizard_form.save()
+        line = wizard.line_ids.filtered(lambda x: x.product_id == product)
+        self.assertEqual(line.units_included, 4)
+        wizard.action_accept()
+        self.assertEqual(self.new_po.order_line.product_id, product)
+        self.assertEqual(self.new_po.order_line.product_qty, 4)
