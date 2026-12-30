@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template
+        id="report_purchasequotation_document"
+        inherit_id="purchase_order_secondary_unit.report_purchasequotation_document"
+    >
+        <xpath expr="//th[@name='secondary_unit']" position="attributes">
+            <attribute
+                name="t-if"
+            >o.company_id.secondary_uom_price_display_purchase == 'default'</attribute>
+        </xpath>
+        <xpath expr="//td[@id='secondary_unit']" position="attributes">
+            <attribute
+                name="t-if"
+            >o.company_id.secondary_uom_price_display_purchase == 'default'</attribute>
+        </xpath>
+        <xpath expr="//span[@t-field='order_line.product_qty']" position="attributes">
+            <attribute
+                name="t-if"
+            >order_line.get_secondary_uom_display_mode() != 'secondary'</attribute>
+        </xpath>
+        <xpath expr="//span[@t-field='order_line.product_uom']" position="attributes">
+            <attribute
+                name="t-if"
+            >order_line.get_secondary_uom_display_mode() != 'secondary'</attribute>
+        </xpath>
+        <xpath expr="//span[@t-field='order_line.product_uom']" position="after">
+            <t
+                t-call="purchase_order_secondary_unit_report_config.purchase_secondary_uom_qty"
+            >
+                <t t-set="line" t-value="order_line" />
+            </t>
+        </xpath>
+    </template>
+</odoo>
