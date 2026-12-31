@@ -8,3 +8,4 @@
 - Mallory Marcot \<<contact@mallory-marcot.com>\>
 - Denis Roussel \<<denis.roussel@acsone.eu>\>
 - Jacques-Etienne Baudoux (BCIM) \<<je@bcim.be>\>
+- Dhiren Narola \<<hello@dhirennarola.com>\>
