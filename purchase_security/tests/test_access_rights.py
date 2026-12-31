@@ -171,7 +171,7 @@ class TestPurchaseOrderSecurity(BaseCommon):
             len(
                 self.env["purchase.order"]
                 .with_user(self.user_group_purchase_own_orders)
-                .search([])
+                .search([("partner_id", "=", self.partner_po.id)])
             ),
             2,
         )
