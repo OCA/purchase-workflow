@@ -44,16 +44,17 @@ class TestSubcontractedService(BaseCommon):
         )
         cls.reference = cls.env["stock.reference"].create({"name": "TEST-REF"})
 
-    def _run_procurement(self, product):
+    def _run_procurement(self, product, rule_obj=None):
+        rule_obj = rule_obj or self.stock_rule_obj
         values = {
             "warehouse_id": self.test_wh,
             "company_id": self.test_wh.company_id,
             "date_planned": fields.Datetime.now(),
             "reference_ids": self.reference,
         }
-        self.stock_rule_obj.run(
+        rule_obj.run(
             [
-                self.stock_rule_obj.Procurement(
+                rule_obj.Procurement(
                     product,
                     1,
                     product.uom_id,
@@ -123,4 +124,13 @@ class TestSubcontractedService(BaseCommon):
         self.pdt_service.property_subcontracted_service = True
         self.pdt_service.route_ids = False
         self._run_procurement(self.pdt_service)
+        self._check_po_line()
+
+    def test_subcontracted_service_procurement_company(self):
+        """The flag is read in the procurement's company, not the active one."""
+        company = self.test_wh.company_id
+        other_company = self.env["res.company"].create({"name": "Other Company"})
+        self.pdt_service.with_company(company).property_subcontracted_service = True
+        rule_obj = self.stock_rule_obj.with_company(other_company)
+        self._run_procurement(self.pdt_service.with_env(rule_obj.env), rule_obj)
         self._check_po_line()
