@@ -4,7 +4,7 @@ from datetime import datetime
 
 import pytz
 
-from odoo import api, fields, models
+from odoo import Command, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import get_lang
 
@@ -83,11 +83,25 @@ class PurchaseRequestLineMakePurchaseOrder(models.TransientModel):
                 picking_type = line_picking_type
 
     @api.model
+    def _get_purchase_request_references(self, request_lines):
+        requests = request_lines.request_id
+        references = requests.reference_ids
+        if any(
+            request.reference_ids and request.reference_ids != references
+            for request in requests
+        ):
+            raise UserError(
+                self.env._("Select purchase requests with the same stock references.")
+            )
+        return references
+
+    @api.model
     def get_items(self, request_line_ids):
         request_line_obj = self.env["purchase.request.line"]
         items = []
         request_lines = request_line_obj.browse(request_line_ids)
         self._check_valid_request_line(request_line_ids)
+        self._get_purchase_request_references(request_lines)
         for line in request_lines:
             items.append([0, 0, self._prepare_item(line)])
         return items
@@ -118,6 +132,7 @@ class PurchaseRequestLineMakePurchaseOrder(models.TransientModel):
         if not self.supplier_id:
             raise UserError(self.env._("Enter a supplier."))
         supplier = self.supplier_id
+        references = self.item_ids.line_id.request_id.reference_ids
         data = {
             "origin": origin,
             "partner_id": self.supplier_id.id,
@@ -127,6 +142,7 @@ class PurchaseRequestLineMakePurchaseOrder(models.TransientModel):
             or False,
             "picking_type_id": picking_type.id,
             "company_id": company.id,
+            "reference_ids": [Command.set(references.ids)],
         }
         return data
 
@@ -214,6 +230,20 @@ class PurchaseRequestLineMakePurchaseOrder(models.TransientModel):
         return order_line_data
 
     def make_purchase_order(self):
+        self.ensure_one()
+        references = self._get_purchase_request_references(self.item_ids.line_id)
+        existing_order = self.purchase_order_id
+        if (
+            references
+            and existing_order.reference_ids
+            and existing_order.reference_ids != references
+        ):
+            raise UserError(
+                self.env._(
+                    "Select a request for quotation with the same stock references "
+                    "or create a new one."
+                )
+            )
         res = []
         purchase_obj = self.env["purchase.order"]
         po_line_obj = self.env["purchase.order.line"]
@@ -289,6 +319,8 @@ class PurchaseRequestLineMakePurchaseOrder(models.TransientModel):
 
         purchase_requests = self.item_ids.mapped("request_id")
         purchase_requests.button_in_progress()
+        if existing_order and res and references and not existing_order.reference_ids:
+            existing_order.reference_ids = [Command.set(references.ids)]
         return {
             "domain": [("id", "in", res)],
             "name": self.env._("RFQ"),

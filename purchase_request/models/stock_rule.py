@@ -1,7 +1,7 @@
 # Copyright 2018-2020 ForgeFlow, S.L.
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0)
 
-from odoo import api, fields, models
+from odoo import Command, api, fields, models
 
 
 class StockRule(models.Model):
@@ -31,12 +31,14 @@ class StockRule(models.Model):
 
     @api.model
     def _prepare_purchase_request(self, origin, values):
+        references = values.get("reference_ids")
         return {
             "origin": origin,
             "company_id": values["company_id"].id,
             "picking_type_id": self.picking_type_id.id,
             "requested_by": self.env.context.get("uid", self.env.uid),
             "assigned_to": False,
+            "reference_ids": [Command.set(references.ids if references else [])],
         }
 
     @api.model
@@ -52,7 +54,15 @@ class StockRule(models.Model):
             ("picking_type_id", "=", self.picking_type_id.id),
             ("company_id", "=", values["company_id"].id),
         )
-        return domain
+        references = values.get("reference_ids")
+        if not references:
+            return domain + (("reference_ids", "=", False),)
+        reference_ids = tuple(sorted(references.ids))
+        return (
+            domain
+            + tuple(("reference_ids", "in", (ref_id,)) for ref_id in reference_ids)
+            + (("reference_ids", "not any", (("id", "not in", reference_ids),)),)
+        )
 
     def is_create_purchase_request_allowed(self, procurement):
         """
