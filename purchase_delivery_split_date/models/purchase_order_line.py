@@ -79,9 +79,16 @@ class PurchaseOrderLine(models.Model):
 
     def _update_move_dates(self, date_planned=False, date_promised=False):
         """Split the receptions again when the scheduled date of a line changes"""
-        res = super()._update_move_dates(date_planned, date_promised)
+        if self.env.context.get("purchase_delivery_split_date_running"):
+            # Odoo writes the date of a move back on its line, so the split
+            # would start again from inside itself and create extra receptions
+            return super()._update_move_dates(date_planned, date_promised)
+        lines = self.with_context(purchase_delivery_split_date_running=True)
+        res = super(PurchaseOrderLine, lines)._update_move_dates(
+            date_planned, date_promised
+        )
         if date_planned:
-            self.move_ids._purchase_split_by_date(date_planned)
+            lines.move_ids._purchase_split_by_date(date_planned)
         return res
 
     def _compute_price_unit_and_date_planned_and_name(self):

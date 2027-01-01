@@ -563,3 +563,24 @@ class TestDeliverySingle(PurchaseTestCommon):
         receipts.button_validate()
         transfers = receipts.move_ids.move_dest_ids.picking_id
         self.assertEqual(len(transfers), 1)
+
+    def _all_receipts(self):
+        """Also the cancelled receipts, that are not linked to the order anymore"""
+        return self.env["stock.picking"].search([("origin", "=", self.po.name)])
+
+    def test_20_date_change_keeps_the_other_receipts(self):
+        self.po.button_confirm()
+        receipt = self.po.picking_ids
+        other_lines = self.po.order_line[1:]
+        self.po.order_line[0].date_planned = self.date_later
+        self.assertEqual(other_lines.move_ids.picking_id, receipt)
+        self.assertEqual(len(self.po.picking_ids), 2)
+        self.assertEqual(self._all_receipts(), self.po.picking_ids)
+
+    def test_21_rescheduled_receipt_stays_in_one_piece(self):
+        self.po.button_confirm()
+        self.po.picking_ids.scheduled_date = self.date_later
+        self.assertEqual(len(self.po.picking_ids), 1)
+        for move in self.po.picking_ids.move_ids:
+            self.assertEqual(move.date, Datetime.to_datetime(self.date_later))
+            self.assertEqual(move.purchase_line_id.date_planned, move.date)
