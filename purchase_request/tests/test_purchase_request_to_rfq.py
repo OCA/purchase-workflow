@@ -3,7 +3,7 @@
 
 import pytz
 
-from odoo import SUPERUSER_ID
+from odoo import SUPERUSER_ID, Command
 from odoo.tests import common
 
 
@@ -425,3 +425,35 @@ class TestPurchaseRequestToRfq(common.TransactionCase):
         wiz_id.make_purchase_order()
         po_line = purchase_request["line_ids"][0].purchase_lines[0]
         self.assertEqual(po_line.analytic_distribution, analytic_distribution)
+
+    def test_confirm_message_planned_date_in_user_timezone(self):
+        # Midnight in Istanbul (UTC+3) is stored as 21:00 UTC of the day before
+        self.env.user.tz = "Europe/Istanbul"
+        purchase_request = self.purchase_request_obj.create(
+            {
+                "picking_type_id": self.env.ref("stock.picking_type_in").id,
+                "requested_by": SUPERUSER_ID,
+                "line_ids": [
+                    Command.create(
+                        {
+                            "name": "Test line",
+                            "product_id": self.product_product.id,
+                            "product_uom_id": self.product_product.uom_id.id,
+                            "product_qty": 1.0,
+                            "date_required": "2030-05-15",
+                        }
+                    )
+                ],
+            }
+        )
+        purchase_request.button_approved()
+        wizard = self.wiz.with_context(
+            active_model="purchase.request", active_ids=purchase_request.ids
+        ).create({"supplier_id": self.env.ref("base.res_partner_1").id})
+        wizard.make_purchase_order()
+        purchase_request.line_ids.purchase_lines.order_id.button_confirm()
+        message = purchase_request.message_ids.filtered(
+            lambda m: m.subtype_id
+            == self.env.ref("purchase_request.mt_request_po_confirmed")
+        )
+        self.assertIn("Planned date 05/15/2030 00:00:00", message.body)
