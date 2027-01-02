@@ -108,6 +108,7 @@ class WorkAcceptance(models.Model):
         self._unlink_zero_quantity()
         date_accept = force or fields.Datetime.now()
         self.write({"state": "accept", "date_accept": date_accept})
+        self._update_qty_received()
 
     def button_draft(self):
         wa_ids = self.env["stock.picking"].search_count([("wa_id", "in", self.ids)])
@@ -119,9 +120,20 @@ class WorkAcceptance(models.Model):
                 )
             )
         self.write({"state": "draft"})
+        self._update_qty_received()
 
     def button_cancel(self):
         self.write({"state": "cancel"})
+        self._update_qty_received()
+
+    def _update_qty_received(self):
+        """Services have no receipt: their received qty is the accepted one.
+        Lines received by stock moves are left to the receipts."""
+        lines = self.wa_line_ids.purchase_line_id.filtered(
+            lambda line: line.qty_received_method == "manual"
+        )
+        for line in lines:
+            line.qty_received = line.qty_accepted
 
     def _unlink_zero_quantity(self):
         wa_line_zero_quantity = self.wa_line_ids.filtered(

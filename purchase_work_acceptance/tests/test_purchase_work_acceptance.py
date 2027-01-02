@@ -278,6 +278,13 @@ class TestPurchaseWorkAcceptance(BaseCommon):
         work_acceptance.button_accept()
         self.assertEqual(work_acceptance.state, "accept")
         self.assertEqual(purchase_order.wa_count, 1)
+        # The received qty of the service follows the accepted qty
+        self.assertEqual(purchase_order.order_line.qty_received, qty)
+        work_acceptance.button_cancel()
+        self.assertEqual(purchase_order.order_line.qty_received, 0.0)
+        work_acceptance.button_draft()
+        work_acceptance.button_accept()
+        self.assertEqual(purchase_order.order_line.qty_received, qty)
         # Create Vendor Bill
         f = Form(self.move_model.with_context(default_move_type="in_invoice"))
         f.partner_id = purchase_order.partner_id
